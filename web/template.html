@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutual Fund X-Ray</title>
+<meta name="claude:search" content="A mutual fund X-ray dashboard that scores every stock in a fund portfolio for Weinstein trend stage, P/E against its own normalized history, management-guided earnings growth and quality, then rolls them up into an expected 3-year return. Tabs cover an overview with insights, a sortable holdings table, a per-stock deep dive with concall guidance, a valuation-versus-growth bubble chart, and side-by-side fund comparison. Similar to a fund portfolio analyzer or holdings screener.">
+<style>
+.viz-root{
+  color-scheme:light;
+  --surface-0:#f6f6f4; --surface-1:#ffffff; --surface-2:#f0f0ee; --border:#e2e2df;
+  --text-primary:#191919; --text-secondary:#666666; --text-muted:#8a8a8a;
+  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600; --series-5:#6a4ce2;
+  --neutral:#c4c4c4; --grid:#ececea;
+  --div-pos:#2370cd; --div-neg:#dc3c3d; --div-mid:#efefef;
+  --good:#0aac23; --good-text:#006c10; --warning:#fbb315; --critical:#dc3c3d; --critical-text:#b3261e;
+  --accent:#257de0;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --surface-0:#111111; --surface-1:#191919; --surface-2:#222222; --border:#333333;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --text-muted:#7a7a7a;
+    --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --series-5:#9887ef;
+    --neutral:#555555; --grid:#2a2a2a; --div-pos:#338ced; --div-neg:#eb6263; --div-mid:#383838;
+    --good-text:#4fd068; --critical-text:#ff8a80; --accent:#338ced;
+  }
+}
+:root[data-theme="dark"] .viz-root{
+  color-scheme:dark;
+  --surface-0:#111111; --surface-1:#191919; --surface-2:#222222; --border:#333333;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --text-muted:#7a7a7a;
+  --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --series-5:#9887ef;
+  --neutral:#555555; --grid:#2a2a2a; --div-pos:#338ced; --div-neg:#eb6263; --div-mid:#383838;
+  --good-text:#4fd068; --critical-text:#ff8a80; --accent:#338ced;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body.viz-root{background:var(--surface-0);color:var(--text-primary);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+header{padding:20px 28px 0;max-width:1320px;margin:0 auto}
+.top{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:22px;margin:0 0 2px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--text-secondary);font-size:13px}
+select,input,button{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}
+nav{display:flex;gap:2px;margin-top:16px;border-bottom:1px solid var(--border);overflow-x:auto}
+nav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--text-secondary);white-space:nowrap}
+nav button.on{color:var(--text-primary);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:20px 28px 60px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.card h2{font-size:14px;margin:0 0 2px;font-weight:620}
+.card .hint{color:var(--text-secondary);font-size:12px;margin-bottom:12px}
+.tile .lbl{color:var(--text-secondary);font-size:12px}
+.tile .val{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:2px 0}
+.tile .ctx{color:var(--text-secondary);font-size:12px}
+.pos{color:var(--good-text)} .neg{color:var(--critical-text)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:560;font-size:12px;position:sticky;top:0;background:var(--surface-1);cursor:pointer;user-select:none}
+th.sorted{color:var(--text-primary)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+.tbl-wrap{max-height:640px;overflow:auto}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--border);color:var(--text-primary)}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+ul.ins{margin:0;padding-left:18px} ul.ins li{margin:6px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 18px}
+.kv div{border-bottom:1px solid var(--grid);padding-bottom:6px}
+.kv .k{color:var(--text-secondary);font-size:11.5px} .kv .v{font-weight:600;font-size:15px}
+.bar-row{display:grid;grid-template-columns:200px 1fr 56px;align-items:center;gap:10px;font-size:12.5px;margin:5px 0}
+.bar-row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{height:14px;position:relative}
+.bar-fill{height:100%;border-radius:0 4px 4px 0;background:var(--series-1)}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;z-index:9;max-width:280px}
+.note{color:var(--text-secondary);font-size:12px;line-height:1.55}
+.muted{color:var(--text-muted)}
+.hide{display:none}
+.seg{display:flex;height:22px;gap:2px}
+.seg div{height:100%}
+.seg div:first-child{border-radius:4px 0 0 4px}.seg div:last-child{border-radius:0 4px 4px 0}
+.sec-title{font-size:15px;font-weight:620;margin:26px 0 10px}
+.pill{font-size:11px;padding:1px 7px;border-radius:6px;background:var(--surface-2);color:var(--text-secondary)}
+@media (max-width:640px){header,main{padding-left:14px;padding-right:14px}.g2{grid-template-columns:1fr}.bar-row{grid-template-columns:120px 1fr 48px}}
+</style>
+</head>
+<body class="viz-root">
+<header>
+  <div class="top">
+    <div>
+      <h1 id="fundName">Mutual Fund X-Ray</h1>
+      <div class="sub" id="fundSub"></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <label class="sub" for="fundSel">Fund</label>
+      <select id="fundSel"></select>
+    </div>
+  </div>
+  <nav id="tabs">
+    <button data-t="overview" class="on">Overview</button>
+    <button data-t="holdings">Holdings</button>
+    <button data-t="deep">Stock deep dive</button>
+    <button data-t="forecast">Forward view</button>
+    <button data-t="compare">Compare funds</button>
+    <button data-t="method">Method</button>
+  </nav>
+</header>
+<main>
+  <section id="t-overview"></section>
+  <section id="t-holdings" class="hide"></section>
+  <section id="t-deep" class="hide"></section>
+  <section id="t-forecast" class="hide"></section>
+  <section id="t-compare" class="hide"></section>
+  <section id="t-method" class="hide"></section>
+</main>
+<div id="tip"></div>
+<script>
+const FUNDS = /*__DATA__*/[];
+const STAGES = {
+  S2:{label:"Stage 2 · advancing", short:"Stage 2", c:"var(--series-1)"},
+  S2L:{label:"Stage 2 · lagging market", short:"Stage 2 (lag)", c:"var(--series-3)"},
+  S1:{label:"Stage 1 · basing", short:"Stage 1", c:"var(--series-4)"},
+  S3:{label:"Stage 3 · topping", short:"Stage 3", c:"var(--series-5)"},
+  S4:{label:"Stage 4 · declining", short:"Stage 4", c:"var(--series-2)"},
+  NA:{label:"Not enough history", short:"n/a", c:"var(--neutral)"}
+};
+const STAGE_ORDER = ["S2","S2L","S1","S3","S4","NA"];
+let F = FUNDS[0], sortKey = "weight", sortDir = -1, selTk = null;
+
+const $ = (s,el=document)=>el.querySelector(s);
+const fmt = (v,d=1,suf="")=> v==null||isNaN(v) ? "—" : Number(v).toFixed(d)+suf;
+const sgn = (v,d=1,suf="%")=> v==null ? "—" : (v>0?"+":"")+Number(v).toFixed(d)+suf;
+const cls = v => v==null ? "" : v>0 ? "pos" : v<0 ? "neg" : "";
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const byTk = tk => F.holdings.find(h=>h.tk===tk);
+const chip = st => `<span class="chip"><i style="background:${STAGES[st].c}"></i>${STAGES[st].short}</span>`;
+const tip = $("#tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";const x=Math.min(e.clientX+14,innerWidth-300);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"}
+function hideTip(){tip.style.display="none"}
+document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-tip]");if(t)showTip(e,t.dataset.tip)});
+document.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");if(t)showTip(e,t.dataset.tip);else hideTip()});
+
+/* ---------------- Overview ---------------- */
+function insights(){
+  const s=F.summary, H=F.holdings, out=[];
+  const banks=H.filter(h=>h.sector==="Banks");
+  const bw=banks.reduce((a,h)=>a+h.weight,0);
+  const bS2=banks.filter(h=>h.stage==="S2");
+  out.push(`<b>Bank-heavy core:</b> banks are ${fmt(bw)}% of the fund (${banks.length} names). ${bS2.map(h=>h.name).join(", ")} are in Stage 2; ${banks.filter(h=>h.stage!=="S2").map(h=>h.name+" ("+STAGES[h.stage].short+")").join(", ")} are not.`);
+  const trims=F.activity.trims.slice(0,5).map(byTk).filter(Boolean);
+  const bankTrims=trims.filter(h=>h.sector==="Banks");
+  const bankAdd=F.activity.adds.map(byTk).find(h=>h&&h.sector==="Banks");
+  if(bankTrims.length>=2&&bankAdd) out.push(`<b>Rotation inside banks:</b> the manager trimmed ${bankTrims.map(h=>`${h.name} (1Y ${sgn(h.r1y,0)})`).join(", ")} and added ${(bankAdd.chg_shares/1e6).toFixed(1)}M shares of ${bankAdd.name} (1Y ${sgn(bankAdd.r1y,0)}, ${STAGES[bankAdd.stage].short}, P/E ${sgn(bankAdd.pe_gap,0)} vs normalized). That is a contrarian, valuation-led move toward the laggard${bankAdd.guidance?": "+esc(bankAdd.guidance.points[0])+".":"."}`);
+  out.push(`<b>Valuation is neutral, not cheap:</b> weighted P/E ${fmt(s.pe)} vs normalized ${fmt(s.npe)} (gap ${sgn(s.pe_gap)}), covering ${fmt(s.pe_coverage,0)}% of the fund. Banks at 15-20x offset expensive pharma/healthcare.`);
+  const s4=H.filter(h=>h.stage==="S4").sort((a,b)=>b.weight-a.weight);
+  out.push(`<b>Trend health:</b> ${fmt(s.stage2_share,0)}% of equity is in confirmed Stage 2 and ${fmt(s.near_high_share,0)}% sits within 10% of its 52-week high. Stage 4 drag is ${fmt(s4.reduce((a,h)=>a+h.weight,0))}%, led by ${s4.slice(0,4).map(h=>h.name).join(", ")}.`);
+  const rich=H.filter(h=>h.pe_gap!=null&&h.weight>=0.5).sort((a,b)=>b.pe_gap-a.pe_gap).slice(0,3);
+  const cheap=H.filter(h=>h.pe_gap!=null&&h.weight>=0.5).sort((a,b)=>a.pe_gap-b.pe_gap).slice(0,3);
+  out.push(`<b>Richest vs own history:</b> ${rich.map(h=>`${h.name} (${sgn(h.pe_gap,0)})`).join(", ")}. <b>Cheapest:</b> ${cheap.map(h=>`${h.name} (${sgn(h.pe_gap,0)}${h.cyclical?", cyclical":""})`).join(", ")}.`);
+  out.push(`<b>Smart-money flows:</b> over the last year, FIIs cut their stake in this fund's stocks by ${fmt(Math.abs(s.fii1y),1)} pp (weighted) while DIIs added ${fmt(s.dii1y,1)} pp, so domestic flows are carrying these names.`);
+  out.push(`<b>New bets:</b> ${F.activity.new.map(t=>byTk(t)?.name).filter(Boolean).join(", ")}. <b>Exited:</b> ${F.activity.exits.map(x=>x.name).join(", ")||"none"}.`);
+  return out;
+}
+function renderOverview(){
+  const s=F.summary;
+  const tiles=[
+    ["Stage 2 share",fmt(s.stage2_share,0)+"%","of listed equity in confirmed uptrends"],
+    ["P/E vs normalized",`${fmt(s.pe)} / ${fmt(s.npe)}`,`gap ${sgn(s.pe_gap)} · harmonic, ${fmt(s.pe_coverage,0)}% covered`],
+    ["Est. earnings growth",fmt(s.g)+"%","weighted forward EPS CAGR (FY27-29)"],
+    ["Expected return (3Y)",fmt(s.exp3y)+"% p.a.",`growth × P/E reversion · ${fmt(s.exp_coverage,0)}% covered`],
+    ["Composite score",fmt(s.score,0)+" / 100","trend, RS, valuation, growth, quality"],
+    ["Concentration",fmt(s.top10,0)+"%",`top 10 · top 20 = ${fmt(s.top20,0)}% · ${s.n_stocks} stocks`],
+    ["Weighted ROE",fmt(s.roe)+"%","quality of the underlying businesses"],
+    ["Holdings 1Y return",fmt(s.holdings_r1y)+"%","weighted price return of current stocks"],
+  ];
+  const sw=Object.entries(s.sector_weights);
+  const maxS=sw[0][1];
+  const top=sw.slice(0,12), rest=sw.slice(12).reduce((a,[,v])=>a+v,0);
+  if(rest) top.push(["Other ("+(sw.length-12)+" sectors)",rest]);
+  const segs=STAGE_ORDER.filter(k=>s.stage_weights[k]).map(k=>`<div style="width:${100*s.stage_weights[k]/s.listed_weight}%;background:${STAGES[k].c}" data-tip="<b>${STAGES[k].label}</b><br>${fmt(s.stage_weights[k])}% of fund"></div>`).join("");
+  const act=(list,label)=>list.map(t=>{const h=byTk(t);if(!h)return"";return `<tr data-tk="${t}"><td>${esc(h.name)}</td><td>${label==="new"?"NEW":sgn(h.chg_pct,0)}</td><td>${fmt(h.weight,2)}%</td><td>${chip(h.stage)}</td></tr>`}).join("");
+  $("#t-overview").innerHTML=`
+  <div class="grid g4">${tiles.map(t=>`<div class="card tile"><div class="lbl">${t[0]}</div><div class="val">${t[1]}</div><div class="ctx">${t[2]}</div></div>`).join("")}</div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Key insights</h2><div class="hint">Generated from the holdings model; hover any chart for detail</div><ul class="ins">${insights().map(i=>`<li>${i}</li>`).join("")}</ul></div>
+    <div class="card"><h2>Trend stage mix (Weinstein)</h2><div class="hint">Share of listed equity by stage</div>
+      <div class="seg">${segs}</div>
+      <div class="legend">${STAGE_ORDER.filter(k=>s.stage_weights[k]).map(k=>`<span><i style="background:${STAGES[k].c}"></i>${STAGES[k].short} ${fmt(s.stage_weights[k])}%</span>`).join("")}</div>
+      <h2 style="margin-top:22px">Sector allocation</h2><div class="hint">% of fund</div>
+      ${top.map(([k,v])=>`<div class="bar-row" data-tip="<b>${esc(k)}</b><br>${fmt(v,2)}% of fund"><div class="lab">${esc(k)}</div><div class="bar-track"><div class="bar-fill" style="width:${100*v/maxS}%"></div></div><div style="text-align:right">${fmt(v)}%</div></div>`).join("")}
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Biggest adds &amp; new entries</h2><div class="hint">vs ${F.prev_disclosure} disclosure · % change in shares held</div>
+      <table><thead><tr><th>Stock</th><th>Δ shares</th><th>Weight</th><th>Stage</th></tr></thead><tbody>${act(F.activity.new,"new")}${act(F.activity.adds,"add")}</tbody></table></div>
+    <div class="card"><h2>Biggest trims &amp; exits</h2><div class="hint">Ranked by ₹ value sold</div>
+      <table><thead><tr><th>Stock</th><th>Δ shares</th><th>Weight</th><th>Stage</th></tr></thead><tbody>${act(F.activity.trims,"trim")}${F.activity.exits.map(x=>`<tr><td>${esc(x.name)}</td><td>EXIT</td><td>0%</td><td class="muted">sold ≈ ₹${x.value_cr} cr</td></tr>`).join("")}</tbody></table></div>
+  </div>`;
+  bindRows("#t-overview");
+}
+
+/* ---------------- Holdings table ---------------- */
+const COLS=[
+ ["name","Stock",h=>esc(h.name)],["weight","Wt %",h=>fmt(h.weight,2)],["action","Activity",h=>h.action==="HOLD"?'<span class="muted">hold</span>':h.action==="NEW"?"NEW":`<span class="${cls(h.chg_shares)}">${sgn(h.chg_pct,0)}</span>`],
+ ["stage","Stage",h=>chip(h.stage)],["rs","RS",h=>fmt(h.rs,0)],["h52","Off 52W high",h=>fmt(h.h52,1,"%")],["r1y","1Y",h=>`<span class="${cls(h.r1y)}">${sgn(h.r1y,0)}</span>`],
+ ["pe","P/E",h=>fmt(h.pe)],["npe","Norm. P/E",h=>fmt(h.npe)],["pe_gap","vs norm.",h=>`<span class="${cls(h.pe_gap==null?null:-h.pe_gap)}">${sgn(h.pe_gap,0)}</span>`],
+ ["roe","ROE",h=>fmt(h.roe,1,"%")],["g","Est. g",h=>fmt(h.g,0,"%")+(h.g_src==="guidance"?" ●":"")],["exp3y","Exp. 3Y",h=>`<span class="${cls(h.exp3y)}">${fmt(h.exp3y,1,"%")}</span>`],["score","Score",h=>fmt(h.score,0)]
+];
+function renderHoldings(){
+  const sectors=[...new Set(F.holdings.map(h=>h.sector))].sort();
+  $("#t-holdings").innerHTML=`<div class="card">
+   <div class="filters">
+     <input id="q" placeholder="Search stock…" style="width:200px">
+     <select id="fSector"><option value="">All sectors</option>${sectors.map(s=>`<option>${esc(s)}</option>`).join("")}</select>
+     <select id="fStage"><option value="">All stages</option>${STAGE_ORDER.map(k=>`<option value="${k}">${STAGES[k].label}</option>`).join("")}</select>
+     <select id="fAct"><option value="">All activity</option><option>NEW</option><option>ADD</option><option>TRIM</option><option>HOLD</option></select>
+     <span class="sub" id="hCount"></span>
+   </div>
+   <div class="tbl-wrap"><table><thead><tr>${COLS.map(c=>`<th data-k="${c[0]}">${c[1]}</th>`).join("")}</tr></thead><tbody id="hBody"></tbody></table></div>
+   <div class="note" style="margin-top:10px">● = growth estimate read from management guidance; otherwise extrapolated from history (haircut). Click a row to open the deep dive. Normalized P/E = average of the stock's own 3- and 5-year median P/E.</div></div>`;
+  ["q","fSector","fStage","fAct"].forEach(id=>$("#"+id).addEventListener("input",fillHoldings));
+  $("#t-holdings thead").addEventListener("click",e=>{const k=e.target.dataset.k;if(!k)return;sortDir=(sortKey===k)?-sortDir:-1;sortKey=k;fillHoldings()});
+  fillHoldings();
+}
+function fillHoldings(){
+  const q=$("#q").value.toLowerCase(), sec=$("#fSector").value, st=$("#fStage").value, ac=$("#fAct").value;
+  let rows=F.holdings.filter(h=>(!q||h.name.toLowerCase().includes(q)||h.tk.toLowerCase().includes(q))&&(!sec||h.sector===sec)&&(!st||h.stage===st)&&(!ac||h.action===ac));
+  const ord=k=>k==="stage"?(h=>STAGE_ORDER.indexOf(h.stage)):(h=>h[k]);
+  rows.sort((a,b)=>{const x=ord(sortKey)(a),y=ord(sortKey)(b);if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortDir});
+  $("#hBody").innerHTML=rows.map(h=>`<tr data-tk="${h.tk}">${COLS.map(c=>`<td>${c[2](h)}</td>`).join("")}</tr>`).join("");
+  $("#hCount").textContent=`${rows.length} stocks · ${fmt(rows.reduce((a,h)=>a+h.weight,0))}% of fund`;
+  document.querySelectorAll("#t-holdings th").forEach(th=>th.classList.toggle("sorted",th.dataset.k===sortKey));
+  bindRows("#t-holdings");
+}
+function bindRows(scope){document.querySelectorAll(scope+" tr[data-tk]").forEach(tr=>tr.onclick=()=>{selTk=tr.dataset.tk;go("deep")})}
+
+/* ---------------- Deep dive ---------------- */
+function renderDeep(){
+  const opts=[...F.holdings].sort((a,b)=>b.weight-a.weight);
+  if(!selTk) selTk=opts[0].tk;
+  const h=byTk(selTk);
+  const pes=[["Current",h.pe],["3Y median",h.pe3],["5Y median",h.pe5],["10Y median",h.pe10],["Industry",h.indpe]].filter(x=>x[1]!=null&&x[1]>0);
+  const pmax=Math.max(...pes.map(x=>x[1]),1);
+  const ma=[["Close",h.close],["10W",h.sma10w],["30W",h.sma30w],["40W",h.sma40w]];
+  const kv=(k,v)=>`<div><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const parts=h.score_parts, pmaxs={trend:25,rs:15,valuation:20,growth:25,quality:15};
+  const gd=h.guidance;
+  $("#t-deep").innerHTML=`
+  <div class="filters"><select id="stockSel">${opts.map(o=>`<option value="${o.tk}" ${o.tk===selTk?"selected":""}>${esc(o.name)} · ${fmt(o.weight,2)}%</option>`).join("")}</select>
+   <span class="sub">${esc(h.sector)} · ${esc(h.industry)} · NSE:${h.tk}</span></div>
+  <div class="grid g4">
+   <div class="card tile"><div class="lbl">Weight in fund</div><div class="val">${fmt(h.weight,2)}%</div><div class="ctx">₹${h.value_cr.toLocaleString("en-IN")} cr · ${h.action==="HOLD"?"unchanged":h.action+" "+sgn(h.chg_pct,0)} last month</div></div>
+   <div class="card tile"><div class="lbl">Trend stage</div><div class="val" style="font-size:20px">${chip(h.stage)}</div><div class="ctx">${STAGES[h.stage].label} · RS ${fmt(h.rs,0)}/100</div></div>
+   <div class="card tile"><div class="lbl">P/E vs normalized</div><div class="val">${fmt(h.pe)} <span class="muted" style="font-size:16px">/ ${fmt(h.npe)}</span></div><div class="ctx">${h.pe_gap==null?"not meaningful (loss or extreme P/E)":sgn(h.pe_gap,0)+" vs own history"}${h.cyclical?" · cyclical: no re-rating credit":""}</div></div>
+   <div class="card tile"><div class="lbl">Expected 3Y return</div><div class="val ${cls(h.exp3y)}">${fmt(h.exp3y,1,"%")}</div><div class="ctx">g ${fmt(h.g,0)}% (${h.g_src}) ${h.rerate!=null?"· P/E drift "+sgn(h.rerate,1)+"/yr":""}</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h2>Management guidance &amp; catalysts</h2><div class="hint">${gd?esc(gd.src)+" · tone: "+esc(gd.tone):"No concall digest loaded for this holding yet"}</div>
+    ${gd?`<ul class="ins">${gd.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><p class="note"><b>Watch:</b> ${esc(gd.watch)}</p>`:`<p class="note">Growth estimate is extrapolated from 3Y EPS/PAT CAGR and TTM EPS growth, haircut 20% and capped at 25%. Concall guidance for this stock can be added to <code>data/raw/guidance_*.json</code>.</p>`}
+   </div>
+   <div class="card"><h2>P/E against its own history</h2><div class="hint">Normalized P/E = average of the 3Y and 5Y medians (10Y shown for context)</div>
+    ${pes.map(([k,v])=>`<div class="bar-row" data-tip="<b>${k}</b> P/E ${fmt(v)}"><div class="lab">${k}</div><div class="bar-track"><div class="bar-fill" style="width:${100*v/pmax}%;background:${k==="Current"?"var(--series-2)":"var(--series-1)"}"></div></div><div style="text-align:right">${fmt(v)}</div></div>`).join("")||'<p class="note">No P/E history.</p>'}
+    <h2 style="margin-top:18px">Price vs weekly averages</h2><div class="hint">Stage 2 needs close &gt; 30W &gt; 40W, a 10/30W golden cross, and outperformance vs the Nifty 500</div>
+    <div class="kv">${ma.map(([k,v])=>kv(k,fmt(v,1))).join("")}${kv("10/30W cross",h.gc?h.gc+" wks ago":"none")}${kv("RS vs N500 (26W)",sgn(h.crs26,0,""))}${kv("Off 52W high",fmt(h.h52,1,"%"))}</div>
+   </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h2>Fundamentals</h2><div class="hint">Latest values from StockScans</div>
+    <div class="kv">${kv("Market cap","₹"+(h.mcap?Math.round(h.mcap).toLocaleString("en-IN"):"—")+" cr")}${kv("ROE",fmt(h.roe,1,"%"))}${kv("ROCE",fmt(h.roce,1,"%"))}${kv("Revenue CAGR 3Y",fmt(h.rev3,1,"%"))}${kv("PAT CAGR 3Y",fmt(h.pat3,1,"%"))}${kv("EPS growth TTM",sgn(h.epsttm))}${kv("PAT growth YoY",sgn(h.patyoy))}${kv("EPS CAGR 3Y",fmt(h.eps3,1,"%"))}${kv("P/B",fmt(h.pb))}${kv("EV/EBITDA",h.fin?"n/a (financial)":fmt(h.evebitda))}${kv("Debt/Equity",fmt(h.de,2))}${kv("CFO/PAT",fmt(h.cfopat,0,"%"))}${kv("FII Δ 1Y",sgn(h.fii1y,1," pp"))}${kv("DII Δ 1Y",sgn(h.dii1y,1," pp"))}${kv("Return 6M",sgn(h.r6m))}${kv("Return 1Y",sgn(h.r1y))}</div>
+   </div>
+   <div class="card"><h2>Composite score · ${h.score}/100</h2><div class="hint">How each pillar contributes</div>
+    ${Object.entries(parts).map(([k,v])=>`<div class="bar-row" data-tip="<b>${k}</b> ${v} of ${pmaxs[k]}"><div class="lab">${{trend:"Trend",rs:"Relative strength",valuation:"Valuation",growth:"Growth",quality:"Quality"}[k]}</div><div class="bar-track" style="background:var(--surface-2);border-radius:4px"><div class="bar-fill" style="width:${100*v/pmaxs[k]}%"></div></div><div style="text-align:right">${v}/${pmaxs[k]}</div></div>`).join("")}
+    <p class="note">Trend 25 (stage) · relative strength 15 · valuation 20 (P/E gap from −30% → full marks to +50% → zero) · growth 25 (est. EPS CAGR from −5% to 30%) · quality 15 (ROE for financials, max(ROE, ROCE) otherwise, 30% = full).</p>
+   </div>
+  </div>`;
+  $("#stockSel").onchange=e=>{selTk=e.target.value;renderDeep()};
+}
+
+/* ---------------- Forecast ---------------- */
+function renderForecast(){
+  const s=F.summary;
+  const pts=F.holdings.filter(h=>h.pe_gap!=null&&h.g!=null);
+  const W=760,H=430,m={l:56,r:20,t:16,b:44};
+  const xs=v=>m.l+(Math.max(-80,Math.min(100,v))+80)/180*(W-m.l-m.r);
+  const ys=v=>m.t+(1-(Math.max(-10,Math.min(42,v))+10)/52)*(H-m.t-m.b);
+  const r=w=>4+Math.sqrt(w)*5;
+  const grpC=h=>h.stage==="S2"||h.stage==="S2L"?"var(--series-1)":h.stage==="S4"?"var(--series-2)":"var(--neutral)";
+  const grpN=h=>h.stage==="S2"||h.stage==="S2L"?"Stage 2":h.stage==="S4"?"Stage 4":"Stage 1/3/n.a.";
+  const xt=[-80,-40,0,40,80], yt=[-10,0,10,20,30,40];
+  const label=new Set([...pts].sort((a,b)=>b.weight-a.weight).slice(0,16).map(h=>h.tk));
+  const svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Valuation gap vs estimated growth">
+   ${xt.map(v=>`<line x1="${xs(v)}" x2="${xs(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/><text x="${xs(v)}" y="${H-m.b+16}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${v>0?"+":""}${v}%</text>`).join("")}
+   ${yt.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${v}%</text>`).join("")}
+   <line x1="${xs(0)}" x2="${xs(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--text-muted)" stroke-dasharray="3 3"/>
+   <text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">P/E vs own normalized P/E  (← cheaper · richer →)</text>
+   <text transform="translate(14 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">Estimated EPS growth (p.a.)</text>
+   <text x="${m.l+8}" y="${m.t+14}" font-size="11" fill="var(--text-muted)">cheap + growing</text>
+   <text x="${W-m.r-8}" y="${H-m.b-8}" text-anchor="end" font-size="11" fill="var(--text-muted)">rich + slow</text>
+   ${[...pts].sort((a,b)=>b.weight-a.weight).map(h=>`<circle cx="${xs(h.pe_gap)}" cy="${ys(h.g)}" r="${r(h.weight)}" fill="${grpC(h)}" fill-opacity=".8" stroke="var(--surface-1)" stroke-width="2" data-tk="${h.tk}" data-tip="<b>${esc(h.name)}</b><br>${grpN(h)} · weight ${fmt(h.weight,2)}%<br>P/E ${fmt(h.pe)} vs norm ${fmt(h.npe)} (${sgn(h.pe_gap,0)})<br>Est. growth ${fmt(h.g,0)}% (${h.g_src})<br>Exp. 3Y ${fmt(h.exp3y)}% p.a." style="cursor:pointer"/>`).join("")}
+   ${(()=>{const placed=[];return [...pts].sort((a,b)=>b.weight-a.weight).filter(h=>label.has(h.tk)).map(h=>{const x=xs(h.pe_gap)+r(h.weight)+3,y=ys(h.g)+4,w=h.tk.length*6.6;const box=[x,y-10,x+w,y+2];if(placed.some(b=>!(box[2]<b[0]||box[0]>b[2]||box[3]<b[1]||box[1]>b[3]))||box[2]>W)return"";placed.push(box);return `<text x="${x}" y="${y}" font-size="11" fill="var(--text-primary)" pointer-events="none">${h.tk}</text>`}).join("")})()}
+  </svg>`;
+  const contrib=F.holdings.filter(h=>h.exp3y!=null).map(h=>({...h,c:h.weight*h.exp3y/s.exp_coverage})).sort((a,b)=>b.c-a.c);
+  const rows=list=>list.map(h=>`<tr data-tk="${h.tk}"><td>${esc(h.name)}</td><td>${fmt(h.weight,2)}</td><td>${fmt(h.g,0)}%</td><td>${sgn(h.rerate)}</td><td class="${cls(h.exp3y)}">${fmt(h.exp3y)}%</td><td>${sgn(h.c,2," pp")}</td></tr>`).join("");
+  const hd=`<thead><tr><th>Stock</th><th>Wt %</th><th>Est. g</th><th>P/E drift/yr</th><th>Exp. 3Y</th><th>Contribution</th></tr></thead>`;
+  const nm=F.holdings.filter(h=>h.exp3y==null).sort((a,b)=>b.weight-a.weight);
+  $("#t-forecast").innerHTML=`
+  <div class="grid g4">
+   <div class="card tile"><div class="lbl">Expected portfolio return</div><div class="val">${fmt(s.exp3y)}% p.a.</div><div class="ctx">next ~3 years, before costs · ${fmt(s.exp_coverage,0)}% of fund modelled</div></div>
+   <div class="card tile"><div class="lbl">From earnings growth</div><div class="val">${fmt(s.g)}%</div><div class="ctx">weighted est. EPS CAGR · ${fmt(s.guidance_coverage,0)}% read from guidance</div></div>
+   <div class="card tile"><div class="lbl">From P/E reversion</div><div class="val ${cls(s.exp3y-s.g)}">${sgn(s.exp3y-s.g)}</div><div class="ctx">fund is ${sgn(s.pe_gap)} vs normalized P/E</div></div>
+   <div class="card tile"><div class="lbl">Not modelled</div><div class="val">${fmt(nm.reduce((a,h)=>a+h.weight,0))}%</div><div class="ctx">${nm.slice(0,4).map(h=>h.name).join(", ")}… (loss-making or extreme P/E)</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Where the fund's future growth comes from</h2><div class="hint">Each bubble is a holding sized by weight. The top-left quadrant (cheaper than history, faster growth) is where future outperformance usually comes from.</div>${svg}
+   <div class="legend"><span><i style="background:var(--series-1)"></i>Stage 2</span><span><i style="background:var(--neutral)"></i>Stage 1 / 3 / n.a.</span><span><i style="background:var(--series-2)"></i>Stage 4</span><span class="muted">P/E gap clipped at −80% / +100%</span></div></div>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h2>Top contributors to expected return</h2><div class="hint">weight × expected 3Y return</div><table>${hd}<tbody>${rows(contrib.slice(0,12))}</tbody></table></div>
+   <div class="card"><h2>Biggest drags</h2><div class="hint">Weakest expected returns, by contribution</div><table>${hd}<tbody>${rows(contrib.slice(-10).reverse())}</tbody></table></div>
+  </div>`;
+  document.querySelectorAll("#t-forecast circle[data-tk]").forEach(c=>c.onclick=()=>{selTk=c.dataset.tk;go("deep")});
+  bindRows("#t-forecast");
+}
+
+/* ---------------- Compare ---------------- */
+function renderCompare(){
+  const met=[["Category",f=>f.category],["Stocks",f=>f.summary.n_stocks],["Top 10 %",f=>fmt(f.summary.top10)],["Stage 2 share",f=>fmt(f.summary.stage2_share,0)+"%"],["Stage 4 share",f=>fmt((f.summary.stage_weights.S4||0),1)+"%"],["P/E",f=>fmt(f.summary.pe)],["Normalized P/E",f=>fmt(f.summary.npe)],["P/E gap",f=>sgn(f.summary.pe_gap)],["Est. EPS growth",f=>fmt(f.summary.g)+"%"],["Expected 3Y return",f=>fmt(f.summary.exp3y)+"%"],["Weighted ROE",f=>fmt(f.summary.roe)+"%"],["Composite score",f=>fmt(f.summary.score,0)],["Within 10% of 52W high",f=>fmt(f.summary.near_high_share,0)+"%"],["FII Δ 1Y (pp)",f=>sgn(f.summary.fii1y,2,"")],["DII Δ 1Y (pp)",f=>sgn(f.summary.dii1y,2,"")],["Top sector",f=>Object.keys(f.summary.sector_weights)[0]+" "+fmt(Object.values(f.summary.sector_weights)[0])+"%"]];
+  $("#t-compare").innerHTML=`<div class="card"><h2>Fund comparison</h2><div class="hint">Every fund is scored with the same holdings-based model, so funds in a category compare like for like</div>
+   <div class="tbl-wrap"><table><thead><tr><th>Metric</th>${FUNDS.map(f=>`<th>${esc(f.name)}</th>`).join("")}</tr></thead><tbody>${met.map(([k,fn])=>`<tr style="cursor:default"><td>${k}</td>${FUNDS.map(f=>`<td>${fn(f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+   <p class="note" style="margin-top:12px">${FUNDS.length<2?"Only one fund is loaded so far. Adding peers (e.g. Parag Parikh Flexi Cap, Kotak Flexicap, ICICI Pru Flexicap) takes three files each in <code>data/raw/</code>: a portfolio, a ratios pull, and optional guidance. Then run <code>python3 scripts/build.py</code>.":""}</p></div>`;
+}
+
+/* ---------------- Method ---------------- */
+function renderMethod(){
+  $("#t-method").innerHTML=`<div class="card" style="max-width:860px"><h2>How the numbers are built</h2>
+  <div class="note" style="font-size:13px;color:var(--text-primary)">
+  <p><b>Data.</b> Holdings from the fund's monthly disclosure (as of ${F.as_of}, vs ${F.prev_disclosure}). Prices, technicals, ratios, concall summaries and growth catalysts from StockScans (prices to ${F.prices_as_of}). Only listed equity is modelled (${fmt(F.summary.listed_weight)}% of the fund); cash, debt and overseas stocks are excluded.</p>
+  <p><b>Stage (Weinstein).</b> Stage 2 = close &gt; 30-week SMA, 30W &gt; 40W, a 10/30-week golden cross in force, and outperformance vs the Nifty 500 over 26 weeks. If the uptrend structure holds but relative strength or the cross is missing, the stock is "Stage 2 (lagging)". Close below a falling 30W = Stage 4; close above a flat or falling 30W = Stage 1; close below a still-rising 30W = Stage 3.</p>
+  <p><b>Normalized P/E.</b> The average of the stock's own 3- and 5-year median P/E (falls back to the 10-year). Recent regimes get the weight because mergers, demergers and business-mix changes make older multiples less comparable. The fund P/E is weight-harmonic (earnings yield averaged, then inverted). Loss-makers and P/Es above 200 are "not meaningful" and left out.</p>
+  <p><b>Earnings growth (g).</b> For the largest holdings (${fmt(F.summary.guidance_coverage,0)}% of the fund), g is our reading of management's guidance and catalysts from the latest concall. For the rest it is the median of 3Y EPS CAGR, 3Y PAT CAGR and TTM EPS growth, capped by revenue growth, haircut 20% and capped at 25%. <b>These are not sell-side consensus estimates.</b></p>
+  <p><b>Expected 3-year return</b> = (1 + g) × (normalized P/E ÷ current P/E)<sup>1/3</sup> − 1, with the yearly re-rating capped at −15% / +12%. Cyclicals (steel, refining, cement, mining, trading) get no upward re-rating, because a low P/E there usually reflects peak earnings. Dividends, costs and the expense ratio are ignored.</p>
+  <p><b>Composite score (0-100)</b> = trend 25 + relative strength 15 + valuation 20 + growth 25 + quality 15.</p>
+  <p><b>Limits.</b> A model of where the earnings and multiples of today's holdings could go, not a forecast of NAV. The manager will trade and the portfolio will change. Use it to compare funds and to see where the risk sits, not as a buy/sell signal.</p></div></div>`;
+}
+
+/* ---------------- shell ---------------- */
+const R={overview:renderOverview,holdings:renderHoldings,deep:renderDeep,forecast:renderForecast,compare:renderCompare,method:renderMethod};
+function go(t){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));Object.keys(R).forEach(k=>$("#t-"+k).classList.toggle("hide",k!==t));R[t]();scrollTo(0,0)}
+$("#tabs").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+$("#fundSel").innerHTML=FUNDS.map((f,i)=>`<option value="${i}">${esc(f.name)}</option>`).join("");
+$("#fundSel").onchange=e=>{F=FUNDS[+e.target.value];selTk=null;head();go("overview")};
+function head(){$("#fundName").textContent=F.name;$("#fundSub").textContent=`${F.category} · ${F.amc} · portfolio as of ${F.as_of} · ₹${F.equity_value_cr.toLocaleString("en-IN")} cr in ${F.summary.n_stocks} listed stocks · prices to ${F.prices_as_of}`}
+head();go("overview");
+</script>
+</body>
+</html>

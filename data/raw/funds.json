@@ -1,0 +1,13 @@
+{
+  "hdfc_flexi": {
+    "name": "HDFC Flexi Cap Fund",
+    "amc": "HDFC Mutual Fund",
+    "category": "Flexi Cap",
+    "as_of": "2026-11-30",
+    "prev_disclosure": "2026-10-31",
+    "prices_as_of": "2026-12-18",
+    "equity_value_cr": 122697,
+    "exits": [{"tk": "BAJAJ-AUTO", "name": "Bajaj Auto", "value_cr": 524}],
+    "sources": ["StockScans fund-portfolio disclosure (monthly)", "StockScans ratios, technicals, concall summaries and growth-catalyst reports"]
+  }
+}

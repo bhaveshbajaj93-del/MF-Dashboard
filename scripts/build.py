@@ -321,6 +321,12 @@ def main():
     payload = json.dumps(funds, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     navp = RAW / "nav_metrics.json"
     nav = json.load(open(navp)) if navp.exists() else None
+    mgrp = RAW / "managers.json"
+    if nav and mgrp.exists():
+        mgr = json.load(open(mgrp))
+        for code, fd in nav["funds"].items():
+            if code in mgr:
+                fd["mgr"] = mgr[code]
     nav_payload = json.dumps(nav, separators=(",", ":")).replace("</", "<\\/")
     (SITE / "index.html").write_text(tpl.replace("/*__DATA__*/[]", payload).replace("/*__NAV__*/null", nav_payload))
     print("wrote site/index.html")

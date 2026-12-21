@@ -37,27 +37,6 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def stage(r):
-    """Weinstein stage from weekly averages (StockScans 'Stage Analysis' conditions).
-    S2  : close > 30W, 30W > 40W, 10/30W golden cross in force, outperforming Nifty 500 (26W)
-    S2L : uptrend structure but lagging the market / no cross (early or weak Stage 2)
-    S1  : price back above a flat-or-falling 30W (basing / recovery attempt)
-    S3  : price slipped below a still-rising 30W (topping / distribution)
-    S4  : price below a falling 30W (declining)
-    """
-    c, s30, s40 = r["close"], r["sma30w"], r["sma40w"]
-    if None in (c, s30, s40):
-        return "NA"
-    gc, crs = r["gc"], r["crs26"]
-    if c > s30 and s30 > s40:
-        return "S2" if (gc and gc >= 1 and crs is not None and crs > 0) else "S2L"
-    if c < s30 and s30 < s40:
-        return "S4"
-    if c >= s30:
-        return "S1"
-    return "S3"
-
-
 def normalized_pe(r):
     """Average of the 3Y and 5Y median P/E (recent regimes); fall back to the 10Y median."""
     meds = [r[k] for k in ("pe3", "pe5") if r[k] and r[k] > 0]
@@ -83,7 +62,6 @@ def base_growth(r):
 
 
 TW_STAGE = {"1": "S1", "2": "S2", "3": "S3", "4": "S4"}
-STAGE_FAMILY = {"S2L": "S2"}
 
 
 def load_csv(path):
@@ -136,21 +114,12 @@ def build_fund(slug, meta):
         r["chg_pct"] = None if prev <= 0 else round(100 * r["chg_shares"] / prev, 1)
         r["action"] = ("NEW" if prev <= 0 else "ADD" if r["chg_shares"] > 0
                        else "TRIM" if r["chg_shares"] < 0 else "HOLD")
-        # Stage: TheWrap's weekly classification is primary; our price-structure model is the
-        # cross-check and the fallback where TheWrap has no stage.
+        # Stage: TheWrap's weekly Weinstein classification (NA where TheWrap has none)
         t = tw.get(tk, {})
-        r["stage_tech"] = stage(r)
-        if TW_STAGE.get(t.get("tw_stage", "")):
-            r["stage"], r["stage_src"] = TW_STAGE[t["tw_stage"]], "TheWrap"
-            r["stage_weeks"] = int(t["tw_weeks"]) if t.get("tw_weeks") else None
-            r["stage_conf"] = t.get("tw_conf") or None
-            r["momentum"] = t.get("tw_mom") or None
-            r["stage_agree"] = STAGE_FAMILY.get(r["stage_tech"], r["stage_tech"]) == r["stage"]
-        else:
-            r["stage"], r["stage_src"] = r["stage_tech"], "price model"
-            r["stage_weeks"] = r["stage_conf"] = None
-            r["momentum"] = t.get("tw_mom") or None
-            r["stage_agree"] = None
+        r["stage"] = TW_STAGE.get(t.get("tw_stage", ""), "NA")
+        r["stage_weeks"] = int(t["tw_weeks"]) if t.get("tw_weeks") else None
+        r["stage_conf"] = t.get("tw_conf") or None
+        r["momentum"] = t.get("tw_mom") or None
         # Street (sell-side) view from TheWrap broker-report digests
         bn = f(t.get("brk_n"))
         r["brk_n"] = int(bn) if bn else 0
@@ -197,7 +166,7 @@ def build_fund(slug, meta):
             r["exp3y"] = r["rerate"] = None
 
         # Composite score (0-100): trend 20, RS 10, valuation 20, growth 20, quality 15, street 15
-        trend = {"S2": 20, "S2L": 13, "S1": 10, "S3": 5, "S4": 0, "NA": 8}[r["stage"]]
+        trend = {"S2": 20, "S1": 10, "S3": 5, "S4": 0, "NA": 8}[r["stage"]]
         if r["stage"] == "S2" and r["stage_conf"] == "Mature":
             trend = 16  # late-stage advance: less runway left
         rs = 10 * r["rs"] / 100 if r["rs"] is not None else 5
@@ -236,13 +205,10 @@ def build_fund(slug, meta):
                 den += h["weight"] / v
         return num / den if den else None, num
 
-    stages, stages_tech = {}, {}
+    stages = {}
     for h in holdings:
         stages[h["stage"]] = round(stages.get(h["stage"], 0) + h["weight"], 2)
-        stages_tech[h["stage_tech"]] = round(stages_tech.get(h["stage_tech"], 0) + h["weight"], 2)
-    tw_cov = [h for h in holdings if h["stage_src"] == "TheWrap"]
-    tw_w = sum(h["weight"] for h in tw_cov)
-    agree_w = sum(h["weight"] for h in tw_cov if h["stage_agree"])
+    tw_w = sum(h["weight"] for h in holdings if h["stage"] != "NA")
     up_avg, up_cov = wsum(lambda h: clamp(h["brk_upside"], -30, 60) if h["brk_upside"] is not None else None)
     rev_net, _ = wsum(lambda h: (h["brk_raised"] - h["brk_cut"]) if h["brk_n"] else None)
     tones = {}
@@ -284,9 +250,6 @@ def build_fund(slug, meta):
         "holdings_r1y": round(r1y, 1), "r1y_coverage": round(r1y_cov, 1),
         "guidance_coverage": round(sum(h["weight"] for h in holdings if h["g_src"] == "guidance"), 1),
         "stage_src_coverage": round(tw_w, 1),
-        "stage_weights_tech": stages_tech,
-        "stage2_share_tech": round(100 * stages_tech.get("S2", 0) / total_w, 1),
-        "stage_agree_share": round(100 * agree_w / tw_w, 1) if tw_w else None,
         "s2_avg_weeks": round(s2_wk, 1) if s2_wk else None,
         "street_upside": round(up_avg, 1) if up_avg is not None else None,
         "street_coverage": round(up_cov, 1),
@@ -315,7 +278,7 @@ def main():
         funds.append(model)
         s = model["summary"]
         print(f"{meta['name']}: {s['n_stocks']} stocks | PE {s['pe']} vs normalized {s['npe']} | "
-              f"Stage2 {s['stage2_share']}% (price model {s['stage2_share_tech']}%, agree {s['stage_agree_share']}%) | "
+              f"Stage2 {s['stage2_share']}% | Stage4 {s['stage_weights'].get('S4', 0)}% | "
               f"street {s['street_upside']}% | g {s['g']}% | exp3y {s['exp3y']}% | score {s['score']}")
     tpl = (ROOT / "web" / "template.html").read_text()
     payload = json.dumps(funds, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

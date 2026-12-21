@@ -6,6 +6,8 @@ Inputs (data/raw/):
   ratios_<fund>.csv     - per-stock metrics (StockScans getRatios)
   guidance_<fund>.json  - condensed management guidance + our forward EPS growth estimate
   funds.json            - fund registry (name, category, disclosure dates, exits)
+  thewrap_stage_street_<fund>.csv - TheWrap stage (weeks, confidence, momentum) + broker targets
+  thewrap_calls_<fund>.csv        - TheWrap earnings-call signals (tone, guidance, promises kept)
 
 Outputs:
   data/funds/<fund>.json - computed model per fund
@@ -80,10 +82,44 @@ def base_growth(r):
     return clamp(g * 0.8 if g > 0 else g, -5, 25)
 
 
+TW_STAGE = {"1": "S1", "2": "S2", "3": "S3", "4": "S4"}
+STAGE_FAMILY = {"S2L": "S2"}
+
+
+def load_csv(path):
+    return {row["tk"]: row for row in csv.DictReader(open(path))} if path.exists() else {}
+
+
+def credibility_adjust(g, src, calls):
+    """Adjust growth for what the latest earnings call says. Our own guidance reads already
+    reflect tone, so only history-based estimates get the tone/trend nudge; every estimate gets
+    a haircut when management has kept fewer than 60% of its due promises."""
+    notes = []
+    if g is None or not calls:
+        return g, notes
+    if src == "history":
+        sig = calls.get("growth_signal") or ""
+        d = {"Accelerating": 1.5, "Turning up": 1.0, "Slowing": -1.5, "Turning down": -2.5}.get(sig, 0)
+        if d:
+            g += d; notes.append(f"call trend '{sig}' {d:+.1f}pp")
+        if calls.get("tone") == "Negative":
+            g -= 2; notes.append("negative call tone -2pp")
+        if calls.get("guide_change") == "Cut":
+            g -= 2; notes.append("revenue guidance cut -2pp")
+        elif calls.get("guide_change") == "Raised":
+            g += 1; notes.append("revenue guidance raised +1pp")
+    pk = calls.get("promises_kept")
+    if pk is not None and pk < 60 and g > 0:
+        g *= 0.85; notes.append(f"promises kept {pk:.0f}% -> growth x0.85")
+    return clamp(g, -5, 40), notes
+
+
 def build_fund(slug, meta):
     port = list(csv.DictReader(open(RAW / f"portfolio_{slug}.csv")))
     ratios = {row["tk"]: row for row in csv.DictReader(open(RAW / f"ratios_{slug}.csv"))}
     guide = json.load(open(RAW / f"guidance_{slug}.json"))
+    tw = load_csv(RAW / f"thewrap_stage_street_{slug}.csv")
+    twc = load_csv(RAW / f"thewrap_calls_{slug}.csv")
     total_w = sum(float(p["weight"]) for p in port)
 
     holdings = []
@@ -100,7 +136,34 @@ def build_fund(slug, meta):
         r["chg_pct"] = None if prev <= 0 else round(100 * r["chg_shares"] / prev, 1)
         r["action"] = ("NEW" if prev <= 0 else "ADD" if r["chg_shares"] > 0
                        else "TRIM" if r["chg_shares"] < 0 else "HOLD")
-        r["stage"] = stage(r)
+        # Stage: TheWrap's weekly classification is primary; our price-structure model is the
+        # cross-check and the fallback where TheWrap has no stage.
+        t = tw.get(tk, {})
+        r["stage_tech"] = stage(r)
+        if TW_STAGE.get(t.get("tw_stage", "")):
+            r["stage"], r["stage_src"] = TW_STAGE[t["tw_stage"]], "TheWrap"
+            r["stage_weeks"] = int(t["tw_weeks"]) if t.get("tw_weeks") else None
+            r["stage_conf"] = t.get("tw_conf") or None
+            r["momentum"] = t.get("tw_mom") or None
+            r["stage_agree"] = STAGE_FAMILY.get(r["stage_tech"], r["stage_tech"]) == r["stage"]
+        else:
+            r["stage"], r["stage_src"] = r["stage_tech"], "price model"
+            r["stage_weeks"] = r["stage_conf"] = None
+            r["momentum"] = t.get("tw_mom") or None
+            r["stage_agree"] = None
+        # Street (sell-side) view from TheWrap broker-report digests
+        bn = f(t.get("brk_n"))
+        r["brk_n"] = int(bn) if bn else 0
+        r["brk_target"] = f(t.get("brk_target"))
+        r["brk_upside"] = f(t.get("brk_upside")) if r["brk_n"] else None
+        r["brk_raised"] = int(f(t.get("brk_raised90")) or 0)
+        c = twc.get(tk, {})
+        r["brk_cut"] = int(f(c.get("brk_cut90")) or 0)
+        r["calls"] = {k: (c.get(k) or None) for k in ("tone", "guide_change", "margin_change", "growth_signal")}
+        for k in ("guided_growth", "promises_kept", "profit_growth"):
+            r["calls"][k] = f(c.get(k))
+        if not any(v is not None for v in r["calls"].values()):
+            r["calls"] = None
         r["fin"] = r["sector"] in FIN_SECTORS
 
         npe = normalized_pe(r)
@@ -110,6 +173,7 @@ def build_fund(slug, meta):
         r["pe_gap"] = round(100 * (r["pe"] / npe - 1), 1) if pe_ok else None
 
         g_info = guide.get(tk)
+        calls = r["calls"]
         if g_info:
             r["g"], r["g_src"] = g_info["g"], "guidance"
             r["guidance"] = {k: g_info[k] for k in ("src", "tone", "points", "watch")}
@@ -117,6 +181,9 @@ def build_fund(slug, meta):
             bg = base_growth(r)
             r["g"], r["g_src"] = (round(bg, 1) if bg is not None else None), "history"
             r["guidance"] = None
+        r["g_base"] = r["g"]
+        g_adj, r["g_notes"] = credibility_adjust(r["g"], r["g_src"], calls)
+        r["g"] = round(g_adj, 1) if g_adj is not None else None
 
         # Expected 3Y CAGR = earnings growth x annualised P/E reversion to normalized P/E.
         if pe_ok and r["g"] is not None:
@@ -129,16 +196,22 @@ def build_fund(slug, meta):
         else:
             r["exp3y"] = r["rerate"] = None
 
-        # Composite score (0-100): trend 25, relative strength 15, valuation 20, growth 25, quality 15
-        trend = {"S2": 25, "S2L": 15, "S1": 12, "S3": 6, "S4": 0, "NA": 10}[r["stage"]]
-        rs = 15 * r["rs"] / 100 if r["rs"] is not None else 7.5
+        # Composite score (0-100): trend 20, RS 10, valuation 20, growth 20, quality 15, street 15
+        trend = {"S2": 20, "S2L": 13, "S1": 10, "S3": 5, "S4": 0, "NA": 8}[r["stage"]]
+        if r["stage"] == "S2" and r["stage_conf"] == "Mature":
+            trend = 16  # late-stage advance: less runway left
+        rs = 10 * r["rs"] / 100 if r["rs"] is not None else 5
         val = (20 * clamp((50 - r["pe_gap"]) / 80, 0, 1)) if r["pe_gap"] is not None else 6
-        gro = 25 * clamp(((r["g"] if r["g"] is not None else 5) + 5) / 35, 0, 1)
+        gro = 20 * clamp(((r["g"] if r["g"] is not None else 5) + 5) / 35, 0, 1)
         q = r["roe"] if r["fin"] else max(r["roe"] or -99, r["roce"] or -99)
         qual = 15 * clamp((q if q > -99 else 10) / 30, 0, 1)
-        r["score"] = round(trend + rs + val + gro + qual)
+        if r["brk_upside"] is not None:
+            street = 11 * clamp((r["brk_upside"] + 10) / 40, 0, 1) + 4 * clamp((r["brk_raised"] - r["brk_cut"] + 4) / 8, 0, 1)
+        else:
+            street = 7.5
+        r["score"] = round(trend + rs + val + gro + qual + street)
         r["score_parts"] = {"trend": round(trend, 1), "rs": round(rs, 1), "valuation": round(val, 1),
-                            "growth": round(gro, 1), "quality": round(qual, 1)}
+                            "growth": round(gro, 1), "quality": round(qual, 1), "street": round(street, 1)}
         holdings.append(r)
 
     # ---------- fund aggregates ----------
@@ -163,9 +236,21 @@ def build_fund(slug, meta):
                 den += h["weight"] / v
         return num / den if den else None, num
 
-    stages = {}
+    stages, stages_tech = {}, {}
     for h in holdings:
         stages[h["stage"]] = round(stages.get(h["stage"], 0) + h["weight"], 2)
+        stages_tech[h["stage_tech"]] = round(stages_tech.get(h["stage_tech"], 0) + h["weight"], 2)
+    tw_cov = [h for h in holdings if h["stage_src"] == "TheWrap"]
+    tw_w = sum(h["weight"] for h in tw_cov)
+    agree_w = sum(h["weight"] for h in tw_cov if h["stage_agree"])
+    up_avg, up_cov = wsum(lambda h: clamp(h["brk_upside"], -30, 60) if h["brk_upside"] is not None else None)
+    rev_net, _ = wsum(lambda h: (h["brk_raised"] - h["brk_cut"]) if h["brk_n"] else None)
+    tones = {}
+    for h in holdings:
+        t = (h["calls"] or {}).get("tone") or "n/a"
+        tones[t] = round(tones.get(t, 0) + h["weight"], 2)
+    pk_avg, pk_cov = wsum(lambda h: (h["calls"] or {}).get("promises_kept"))
+    s2_wk, _ = wsum(lambda h: h["stage_weeks"] if h["stage"] == "S2" else None)
     sectors = {}
     for h in holdings:
         sectors[h["sector"] or "Unclassified"] = round(sectors.get(h["sector"] or "Unclassified", 0) + h["weight"], 2)
@@ -198,6 +283,16 @@ def build_fund(slug, meta):
         "near_high_share": round(near_high, 1),
         "holdings_r1y": round(r1y, 1), "r1y_coverage": round(r1y_cov, 1),
         "guidance_coverage": round(sum(h["weight"] for h in holdings if h["g_src"] == "guidance"), 1),
+        "stage_src_coverage": round(tw_w, 1),
+        "stage_weights_tech": stages_tech,
+        "stage2_share_tech": round(100 * stages_tech.get("S2", 0) / total_w, 1),
+        "stage_agree_share": round(100 * agree_w / tw_w, 1) if tw_w else None,
+        "s2_avg_weeks": round(s2_wk, 1) if s2_wk else None,
+        "street_upside": round(up_avg, 1) if up_avg is not None else None,
+        "street_coverage": round(up_cov, 1),
+        "street_rev_net": round(rev_net, 2) if rev_net is not None else None,
+        "tone_weights": tones,
+        "promises_kept": round(pk_avg, 1) if pk_avg is not None else None, "promises_coverage": round(pk_cov, 1),
     }
     activity = {
         "new": [h["tk"] for h in holdings if h["action"] == "NEW"],
@@ -220,7 +315,8 @@ def main():
         funds.append(model)
         s = model["summary"]
         print(f"{meta['name']}: {s['n_stocks']} stocks | PE {s['pe']} vs normalized {s['npe']} | "
-              f"Stage2 {s['stage2_share']}% | g {s['g']}% | exp3y {s['exp3y']}% | score {s['score']}")
+              f"Stage2 {s['stage2_share']}% (price model {s['stage2_share_tech']}%, agree {s['stage_agree_share']}%) | "
+              f"street {s['street_upside']}% | g {s['g']}% | exp3y {s['exp3y']}% | score {s['score']}")
     tpl = (ROOT / "web" / "template.html").read_text()
     payload = json.dumps(funds, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     navp = RAW / "nav_metrics.json"

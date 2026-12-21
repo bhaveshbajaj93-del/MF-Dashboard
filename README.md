@@ -18,6 +18,8 @@ data/raw/funds.json                 fund registry (name, category, dates, exits)
 data/raw/portfolio_<slug>.csv       holdings: weight, value, shares, change in shares
 data/raw/ratios_<slug>.csv          per-stock metrics (StockScans getRatios)
 data/raw/guidance_<slug>.json       concall/catalyst digest + our forward EPS growth estimate
+data/raw/thewrap_stage_street_<slug>.csv  TheWrap stage, weeks in stage, confidence, momentum, broker targets
+data/raw/thewrap_calls_<slug>.csv  TheWrap earnings-call signals (tone, guidance change, promises kept, targets cut)
 scripts/nav.py                      NAV history + peer risk/return metrics (api.mfapi.in / AMFI)
 scripts/build.py                    model: stage, normalized P/E, growth, expected return, score
 web/template.html                   dashboard UI (vanilla JS/SVG, light + dark)
@@ -29,6 +31,8 @@ site/index.html                     generated dashboard with data embedded
 1. Pull its portfolio (StockScans `getFundPortfolio`, limit 100) into `portfolio_<slug>.csv`.
 2. Pull the ratio set (see the CSV header) for every holding into `ratios_<slug>.csv`.
 3. Optionally add guidance for the largest holdings to `guidance_<slug>.json`.
+   Pull TheWrap `custom_scan` for the holdings into the two `thewrap_*_<slug>.csv` files
+   (stage, stage_weeks, stage_confidence, momentum_band, brk_* and calls_* columns; 8 columns per call).
 4. Register it in `funds.json`, add its scheme code to `PEERS`/`FUND_SLUGS` in `scripts/nav.py`, then run `python3 scripts/nav.py && python3 scripts/build.py`.
 
 ## Caveats

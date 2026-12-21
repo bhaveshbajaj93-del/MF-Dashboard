@@ -123,6 +123,7 @@ ul.ins{margin:0;padding-left:18px} ul.ins li{margin:6px 0}
 <div id="tip"></div>
 <script>
 const FUNDS = /*__DATA__*/[];
+const NAV = /*__NAV__*/null;
 const STAGES = {
   S2:{label:"Stage 2 · advancing", short:"Stage 2", c:"var(--series-1)"},
   S2L:{label:"Stage 2 · lagging market", short:"Stage 2 (lag)", c:"var(--series-3)"},
@@ -197,6 +198,7 @@ function renderOverview(){
       ${top.map(([k,v])=>`<div class="bar-row" data-tip="<b>${esc(k)}</b><br>${fmt(v,2)}% of fund"><div class="lab">${esc(k)}</div><div class="bar-track"><div class="bar-fill" style="width:${100*v/maxS}%"></div></div><div style="text-align:right">${fmt(v)}%</div></div>`).join("")}
     </div>
   </div>
+  ${trackRecord()}
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h2>Biggest adds &amp; new entries</h2><div class="hint">vs ${F.prev_disclosure} disclosure · % change in shares held</div>
       <table><thead><tr><th>Stock</th><th>Δ shares</th><th>Weight</th><th>Stage</th></tr></thead><tbody>${act(F.activity.new,"new")}${act(F.activity.adds,"add")}</tbody></table></div>
@@ -204,6 +206,74 @@ function renderOverview(){
       <table><thead><tr><th>Stock</th><th>Δ shares</th><th>Weight</th><th>Stage</th></tr></thead><tbody>${act(F.activity.trims,"trim")}${F.activity.exits.map(x=>`<tr><td>${esc(x.name)}</td><td>EXIT</td><td>0%</td><td class="muted">sold ≈ ₹${x.value_cr} cr</td></tr>`).join("")}</tbody></table></div>
   </div>`;
   bindRows("#t-overview");
+  bindNav();
+}
+
+
+/* ---------------- Track record (NAV) ---------------- */
+const navOf = f => NAV && Object.values(NAV.funds).find(x=>x.slug===f.slug);
+const pct = (v,d=1)=> v==null?"—":(v*100).toFixed(d)+"%";
+const spct = (v,d=1)=> v==null?"—":(v>0?"+":"")+(v*100).toFixed(d)+"%";
+function navChart(n){
+  const a=n.nav_series, b=NAV.benchmark.nav_series; if(!a||!b) return "";
+  const t0=a[0][0], bm=new Map(b.map(x=>[x[0],x[1]]));
+  const b0=b.find(x=>x[0]>=t0)?.[1]||b[0][1];
+  const A=a.map(([d,v])=>[new Date(d),100*v/a[0][1]]), B=b.filter(x=>x[0]>=t0).map(([d,v])=>[new Date(d),100*v/b0]);
+  const W=760,H=260,m={l:44,r:120,t:12,b:26};
+  const x0=+A[0][0],x1=+A[A.length-1][0], ys=[...A,...B].map(p=>p[1]), y0=Math.min(...ys)*0.95,y1=Math.max(...ys)*1.03;
+  const X=d=>m.l+(+d-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>m.t+(1-(v-y0)/(y1-y0))*(H-m.t-m.b);
+  const path=P=>P.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+  const yt=[]; for(let v=Math.ceil(y0/50)*50;v<=y1;v+=50) yt.push(v);
+  const yrs=[]; for(let y=new Date(x0).getFullYear()+1;y<=new Date(x1).getFullYear();y++) yrs.push(new Date(y,0,1));
+  const la=A[A.length-1], lb=B[B.length-1];
+  let ya=Y(la[1]), yb=Y(lb[1]); if(Math.abs(ya-yb)<16){ if(ya<yb){ya-=8;yb+=8}else{ya+=8;yb-=8} }
+  const pts=A.map(p=>p[0]);
+  return `<svg id="navSvg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Growth of 100 invested, fund vs Nifty 500">
+   ${yt.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${v}</text>`).join("")}
+   ${yrs.map(d=>`<text x="${X(d)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${d.getFullYear()}</text>`).join("")}
+   <path d="${path(B)}" fill="none" stroke="var(--series-2)" stroke-width="2"/>
+   <path d="${path(A)}" fill="none" stroke="var(--series-1)" stroke-width="2"/>
+   <text x="${X(la[0])+8}" y="${ya+4}" font-size="12" fill="var(--text-primary)">Fund ${la[1].toFixed(0)}</text>
+   <text x="${X(lb[0])+8}" y="${yb+4}" font-size="12" fill="var(--text-primary)">Nifty 500 ${lb[1].toFixed(0)}</text>
+   <line id="navX" y1="${m.t}" y2="${H-m.b}" stroke="var(--text-muted)" stroke-dasharray="3 3" style="display:none"/>
+   <rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="navHit"
+     data-ax='${JSON.stringify({x0,x1,l:m.l,w:W-m.l-m.r,W})}'/>
+  </svg>`;
+}
+function bindNav(){
+  const hit=$("#navHit"); if(!hit) return; const n=navOf(F), ax=JSON.parse(hit.dataset.ax);
+  const A=n.nav_series, B=NAV.benchmark.nav_series, t0=A[0][0], b0=B.find(x=>x[0]>=t0)?.[1]||B[0][1];
+  hit.addEventListener("mousemove",e=>{
+    const r=$("#navSvg").getBoundingClientRect(), sx=(e.clientX-r.left)*ax.W/r.width;
+    const t=ax.x0+(sx-ax.l)/ax.w*(ax.x1-ax.x0); let i=A.findIndex(p=>+new Date(p[0])>=t); if(i<0)i=A.length-1;
+    const d=A[i][0], fb=[...B].reverse().find(x=>x[0]<=d);
+    const ln=$("#navX"); ln.style.display=""; ln.setAttribute("x1",sx); ln.setAttribute("x2",sx);
+    showTip(e,`<b>${d}</b><br>Fund ${(100*A[i][1]/A[0][1]).toFixed(1)}<br>Nifty 500 ${fb?(100*fb[1]/b0).toFixed(1):"—"}`);
+  });
+  hit.addEventListener("mouseleave",()=>{$("#navX").style.display="none";hideTip()});
+}
+function peerRank(key,dir=-1){
+  const n=navOf(F); if(!n||n[key]==null) return "";
+  const vals=Object.values(NAV.funds).map(x=>x[key]).filter(v=>v!=null).sort((a,b)=>dir*(a-b));
+  return `#${vals.indexOf(n[key])+1} of ${vals.length}`;
+}
+function trackRecord(){
+  const n=navOf(F); if(!n) return "";
+  const bm=NAV.benchmark;
+  const tiles=[
+    ["5Y CAGR",pct(n.r5y),`Nifty 500 ${pct(bm.r5y)} · peers ${peerRank("r5y")}`],
+    ["3Y CAGR",pct(n.r3y),`Nifty 500 ${pct(bm.r3y)} · peers ${peerRank("r3y")}`],
+    ["1Y return",pct(n.r1y),`Nifty 500 ${pct(bm.r1y)} · peers ${peerRank("r1y")}`],
+    ["Sharpe (5Y)",fmt(n.sharpe,2),`Sortino ${fmt(n.sortino,2)} · peers ${peerRank("sharpe")}`],
+    ["Alpha (5Y, p.a.)",spct(n.alpha),`beta ${fmt(n.beta,2)} · info ratio ${fmt(n.info_ratio,2)}`],
+    ["Capture ratio",`${fmt(n.up_capture,0)} / ${fmt(n.down_capture,0)}`,`up / down vs Nifty 500 · beat it in ${fmt(n.hit_rate,0)}% of months`],
+    ["Max drawdown (5Y)",pct(n.max_dd),`volatility ${pct(n.vol)} p.a.`],
+    ["Rolling 3Y returns",pct(n.roll3y_median),`median since launch · worst ${pct(n.roll3y_min)} · >12% in ${fmt(n.roll3y_pct_above12,0)}% of windows`],
+  ];
+  return `<div class="sec-title">Track record · direct plan NAV to ${n.nav_date}</div>
+  <div class="grid g4">${tiles.map(t=>`<div class="card tile"><div class="lbl">${t[0]}</div><div class="val">${t[1]}</div><div class="ctx">${t[2]}</div></div>`).join("")}</div>
+  <div class="card" style="margin-top:16px"><h2>Growth of ₹100 over 5 years</h2><div class="hint">Direct-growth NAV vs a Nifty 500 index fund (benchmark proxy, after its small expense ratio); hover for values</div>${navChart(n)}</div>
+  <div class="sec-title">Portfolio today</div>`;
 }
 
 /* ---------------- Holdings table ---------------- */
@@ -330,7 +400,11 @@ function renderForecast(){
 /* ---------------- Compare ---------------- */
 function renderCompare(){
   const met=[["Category",f=>f.category],["Stocks",f=>f.summary.n_stocks],["Top 10 %",f=>fmt(f.summary.top10)],["Stage 2 share",f=>fmt(f.summary.stage2_share,0)+"%"],["Stage 4 share",f=>fmt((f.summary.stage_weights.S4||0),1)+"%"],["P/E",f=>fmt(f.summary.pe)],["Normalized P/E",f=>fmt(f.summary.npe)],["P/E gap",f=>sgn(f.summary.pe_gap)],["Est. EPS growth",f=>fmt(f.summary.g)+"%"],["Expected 3Y return",f=>fmt(f.summary.exp3y)+"%"],["Weighted ROE",f=>fmt(f.summary.roe)+"%"],["Composite score",f=>fmt(f.summary.score,0)],["Within 10% of 52W high",f=>fmt(f.summary.near_high_share,0)+"%"],["FII Δ 1Y (pp)",f=>sgn(f.summary.fii1y,2,"")],["DII Δ 1Y (pp)",f=>sgn(f.summary.dii1y,2,"")],["Top sector",f=>Object.keys(f.summary.sector_weights)[0]+" "+fmt(Object.values(f.summary.sector_weights)[0])+"%"]];
-  $("#t-compare").innerHTML=`<div class="card"><h2>Fund comparison</h2><div class="hint">Every fund is scored with the same holdings-based model, so funds in a category compare like for like</div>
+  const peers=NAV?Object.values(NAV.funds).sort((a,b)=>(b.sharpe??-9)-(a.sharpe??-9)):[];
+  const pc=[["Fund",x=>`${esc(x.name)}${x.slug?' <span class="pill">loaded</span>':""}`],["1Y",x=>pct(x.r1y)],["3Y",x=>pct(x.r3y)],["5Y",x=>pct(x.r5y)],["Vol",x=>pct(x.vol)],["Sharpe",x=>fmt(x.sharpe,2)],["Sortino",x=>fmt(x.sortino,2)],["Alpha",x=>spct(x.alpha)],["Beta",x=>fmt(x.beta,2)],["Up/Down capture",x=>`${fmt(x.up_capture,0)} / ${fmt(x.down_capture,0)}`],["Max DD",x=>pct(x.max_dd)],["Roll 3Y median",x=>pct(x.roll3y_median)]];
+  const peerHtml=NAV?`<div class="card" style="margin-bottom:16px"><h2>Flexi Cap category · track record</h2><div class="hint">Direct-growth NAVs from AMFI (via mfapi.in) to ${Object.values(NAV.funds)[0].nav_date}; 5-year monthly risk stats vs the Nifty 500 index fund proxy; risk-free ${(NAV.rf*100).toFixed(1)}%; sorted by Sharpe</div>
+   <div class="tbl-wrap"><table><thead><tr>${pc.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${peers.map(x=>`<tr style="cursor:default">${pc.map(c=>`<td>${c[1](x)}</td>`).join("")}</tr>`).join("")}<tr style="cursor:default"><td class="muted">${esc(NAV.benchmark.name)}</td><td>${pct(NAV.benchmark.r1y)}</td><td>${pct(NAV.benchmark.r3y)}</td><td>${pct(NAV.benchmark.r5y)}</td><td colspan="8"></td></tr></tbody></table></div></div>`:"";
+  $("#t-compare").innerHTML=peerHtml+`<div class="card"><h2>Holdings-model comparison</h2><div class="hint">Every fund is scored with the same holdings-based model, so funds in a category compare like for like</div>
    <div class="tbl-wrap"><table><thead><tr><th>Metric</th>${FUNDS.map(f=>`<th>${esc(f.name)}</th>`).join("")}</tr></thead><tbody>${met.map(([k,fn])=>`<tr style="cursor:default"><td>${k}</td>${FUNDS.map(f=>`<td>${fn(f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
    <p class="note" style="margin-top:12px">${FUNDS.length<2?"Only one fund is loaded so far. Adding peers (e.g. Parag Parikh Flexi Cap, Kotak Flexicap, ICICI Pru Flexicap) takes three files each in <code>data/raw/</code>: a portfolio, a ratios pull, and optional guidance. Then run <code>python3 scripts/build.py</code>.":""}</p></div>`;
 }
@@ -345,6 +419,7 @@ function renderMethod(){
   <p><b>Earnings growth (g).</b> For the largest holdings (${fmt(F.summary.guidance_coverage,0)}% of the fund), g is our reading of management's guidance and catalysts from the latest concall. For the rest it is the median of 3Y EPS CAGR, 3Y PAT CAGR and TTM EPS growth, capped by revenue growth, haircut 20% and capped at 25%. <b>These are not sell-side consensus estimates.</b></p>
   <p><b>Expected 3-year return</b> = (1 + g) × (normalized P/E ÷ current P/E)<sup>1/3</sup> − 1, with the yearly re-rating capped at −15% / +12%. Cyclicals (steel, refining, cement, mining, trading) get no upward re-rating, because a low P/E there usually reflects peak earnings. Dividends, costs and the expense ratio are ignored.</p>
   <p><b>Composite score (0-100)</b> = trend 25 + relative strength 15 + valuation 20 + growth 25 + quality 15.</p>
+  <p><b>Track record.</b> Daily direct-plan NAVs from AMFI via mfapi.in. CAGRs are point-to-point. Volatility, Sharpe, Sortino, beta, alpha (Jensen), information ratio, capture ratios and hit rate use 5 years of monthly returns against a Nifty 500 index fund (Motilal Oswal, direct), with a risk-free rate of 6.5%. Rolling 3-year returns are sampled monthly since launch.</p>
   <p><b>Limits.</b> A model of where the earnings and multiples of today's holdings could go, not a forecast of NAV. The manager will trade and the portfolio will change. Use it to compare funds and to see where the risk sits, not as a buy/sell signal.</p></div></div>`;
 }
 

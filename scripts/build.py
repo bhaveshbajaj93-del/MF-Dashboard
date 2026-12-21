@@ -223,7 +223,10 @@ def main():
               f"Stage2 {s['stage2_share']}% | g {s['g']}% | exp3y {s['exp3y']}% | score {s['score']}")
     tpl = (ROOT / "web" / "template.html").read_text()
     payload = json.dumps(funds, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    (SITE / "index.html").write_text(tpl.replace("/*__DATA__*/[]", payload))
+    navp = RAW / "nav_metrics.json"
+    nav = json.load(open(navp)) if navp.exists() else None
+    nav_payload = json.dumps(nav, separators=(",", ":")).replace("</", "<\\/")
+    (SITE / "index.html").write_text(tpl.replace("/*__DATA__*/[]", payload).replace("/*__NAV__*/null", nav_payload))
     print("wrote site/index.html")
 
 

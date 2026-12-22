@@ -290,6 +290,12 @@ def main():
         for code, fd in nav["funds"].items():
             if code in mgr:
                 fd["mgr"] = mgr[code]
+    mbp = RAW / "multibagg.json"
+    if nav and mbp.exists():
+        mb = json.load(open(mbp))
+        for code, fd in nav["funds"].items():
+            if code in mb:
+                fd["mb"] = mb[code]
     nav_payload = json.dumps(nav, separators=(",", ":")).replace("</", "<\\/")
     (SITE / "index.html").write_text(tpl.replace("/*__DATA__*/[]", payload).replace("/*__NAV__*/null", nav_payload))
     print("wrote site/index.html")

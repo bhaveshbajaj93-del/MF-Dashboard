@@ -5,9 +5,8 @@ import json, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "raw" / "multibagg"
-CODES = {"hdfc-flexi": "118955", "parag-parikh": "122639", "kotak-flexi": "120166", "franklin-india": "118535",
-         "sbi-flexi": "119718", "uti-flexi": "120662", "dsp-flexi": "119076", "hsbc-flexi": "120046",
-         "bandhan-flexi": "118424", "union-flexi": "119292", "lic-mf": "120264", "jm-flexi": "120492"}
+UNIVERSE = json.load(open(ROOT / "data" / "raw" / "flexicap_universe.json"))
+SLUG2CODE = {v["mb"]: k for k, v in UNIVERSE.items()}
 
 
 def num(s):
@@ -26,7 +25,7 @@ def field(md, label):
 def parse(md):
     out = {k: field(md, lab) for k, lab in [("alpha", "Alpha"), ("beta", "Beta"), ("sharpe", "Sharpe"),
            ("std", "Standard Deviation"), ("r2", "R Squared"), ("treynor", "Treynor"),
-           ("turnover", "Portfolio Turnover"), ("ter", "Expense Ratio")]}
+           ("turnover", "Portfolio Turnover"), ("ter", "Expense Ratio"), ("aum", "Fund Size")]}
     m = re.search(r"Fund Benchmark \[([^\]]+)\]", md)
     out["benchmark"] = m.group(1) if m else None
     m = re.search(r"\nInception Date\n+([^\n]+)", md)
@@ -59,11 +58,15 @@ def parse(md):
 
 res = {}
 for f in sorted(SRC.glob("*.md")):
-    code = next((c for k, c in CODES.items() if f.name.startswith(k)), None)
+    code = SLUG2CODE.get(f.stem)
     if code:
         d = parse(f.read_text())
         d["url"] = "https://www.multibagg.ai/mutual-funds/" + f.stem
         res[code] = d
 json.dump(res, open(ROOT / "data" / "raw" / "multibagg.json", "w"), indent=1, ensure_ascii=False)
+missing = sorted(set(UNIVERSE) - set(res))
+print(f"parsed {len(res)} of {len(UNIVERSE)} funds; missing pages: {missing or 'none'}")
 for c, d in res.items():
-    print(c, d["turnover"], d["r2"], d["benchmark"], d["vs_benchmark"].get("5Y"), d.get("cat_avg"), d["ten_long"], d["alloc"])
+    gaps = [k for k in ("turnover", "r2", "benchmark", "n_mgr") if d.get(k) is None]
+    if gaps or not d["alloc"]:
+        print("  incomplete", c, UNIVERSE[c]["name"], gaps, "no alloc" if not d["alloc"] else "")

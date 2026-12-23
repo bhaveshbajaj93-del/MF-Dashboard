@@ -37,3 +37,6 @@ site/index.html                     generated dashboard with data embedded
 
 ## Caveats
 Growth estimates for the top holdings are our reading of management guidance, not sell-side consensus. The rest are extrapolated from history with a haircut. Expected return models today's holdings only. It ignores manager trading, costs and cash, and is not investment advice.
+
+### Flexi Cap universe
+`data/raw/flexicap_universe.json` maps every direct-growth Flexi Cap fund (AMFI scheme code) to its name and multibagg.ai page. `scripts/nav.py` fetches NAVs for all of them; `scripts/multibagg.py` parses the saved pages in `data/raw/multibagg/`. To add a new fund: add it to the universe file, save its multibagg page as markdown, then run `nav.py`, `multibagg.py` and `build.py`.

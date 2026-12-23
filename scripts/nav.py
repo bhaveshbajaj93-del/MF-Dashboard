@@ -10,12 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "raw" / "nav_metrics.json"
 RF = 0.065  # risk-free rate (approx. 1Y T-bill), annual
 BENCH = (147625, "Nifty 500 (Motilal Oswal index fund proxy)")
-PEERS = {  # Flexi Cap category, direct-growth plans
-    118955: "HDFC Flexi Cap", 122639: "Parag Parikh Flexi Cap", 120166: "Kotak Flexi Cap",
-    118535: "Franklin India Flexi Cap", 119718: "SBI Flexicap", 120662: "UTI Flexi Cap",
-    119076: "DSP Flexi Cap", 120046: "HSBC Flexi Cap", 118424: "Bandhan Flexi Cap",
-    119292: "Union Flexi Cap", 120264: "LIC MF Flexi Cap", 120492: "JM Flexi Cap",
-}
+# Flexi Cap category, direct-growth plans: every fund in data/raw/flexicap_universe.json
+PEERS = {int(k): v["name"] for k, v in json.load(open(ROOT / "data" / "raw" / "flexicap_universe.json")).items()}
 FUND_SLUGS = {118955: "hdfc_flexi"}
 
 
@@ -131,8 +127,9 @@ def main():
             "roll3y": roll[-60:] if code in FUND_SLUGS else None,
             "nav_series": [(d.isoformat(), v) for d, v in s if d >= s[-1][0] - dt.timedelta(days=round(365.25 * 5))][::5] if code in FUND_SLUGS else None,
         }
-        print(f"{name:26} 1Y {funds[str(code)]['r1y']:.1%}  3Y {funds[str(code)]['r3y'] or 0:.1%}  "
-              f"5Y {funds[str(code)]['r5y'] or 0:.1%}  Sharpe {m.get('sharpe', 0):.2f}  alpha {m.get('alpha', 0):.1%}")
+        fx = funds[str(code)]
+        print(f"{name:30} 1Y {fx['r1y'] or 0:6.1%}  3Y {fx['r3y'] or 0:6.1%}  5Y {fx['r5y'] or 0:6.1%}  "
+              f"Sharpe {m.get('sharpe') or 0:5.2f}  since {fx['inception']}")
     bm = {"name": BENCH[1], "r1y": cagr(bench, 1), "r3y": cagr(bench, 3), "r5y": cagr(bench, 5),
           "nav_series": [(d.isoformat(), v) for d, v in bench if d >= bench[-1][0] - dt.timedelta(days=round(365.25 * 5))][::5]}
     json.dump({"rf": RF, "benchmark": bm, "funds": funds, "fetched": dt.date.today().isoformat()},

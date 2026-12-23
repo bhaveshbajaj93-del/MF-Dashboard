@@ -124,8 +124,8 @@ def main():
             "roll3y_median": statistics.median(rv) if rv else None,
             "roll3y_min": min(rv) if rv else None,
             "roll3y_pct_above12": 100 * sum(v > 0.12 for v in rv) / len(rv) if rv else None,
-            "roll3y": roll[-60:] if code in FUND_SLUGS else None,
-            "nav_series": [(d.isoformat(), v) for d, v in s if d >= s[-1][0] - dt.timedelta(days=round(365.25 * 5))][::5] if code in FUND_SLUGS else None,
+            "roll3y": roll[-60:],
+            "nav_series": [(d.isoformat(), v) for d, v in s if d >= s[-1][0] - dt.timedelta(days=round(365.25 * 5))][::5],
         }
         fx = funds[str(code)]
         print(f"{name:30} 1Y {fx['r1y'] or 0:6.1%}  3Y {fx['r3y'] or 0:6.1%}  5Y {fx['r5y'] or 0:6.1%}  "

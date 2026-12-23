@@ -1,0 +1,4432 @@
+{
+ "120166": {
+  "summary": "3 stocks added to, 6 reduced, 1 new, 0 exited; 56 stocks held; net stock buying ₹120.8 Cr.",
+  "rows": []
+ },
+ "120662": {
+  "summary": "11 stocks added to, 18 reduced, 1 new, 0 exited; 53 stocks held; net stock buying -₹111.5 Cr.",
+  "rows": []
+ },
+ "119718": {
+  "summary": "10 stocks added to, 6 reduced, 2 new, 7 exited; 56 stocks held; net stock buying -₹155.9 Cr.",
+  "rows": [
+   {
+    "name": "ICICI Bank Limited",
+    "w": 8.31,
+    "prev_w": 7.45,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HDFC Bank Limited",
+    "w": 6.54,
+    "prev_w": 5.6,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 3.8,
+    "prev_w": 3.78,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Larsen & Toubro Limited",
+    "w": 3.51,
+    "prev_w": 3.49,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Reliance Industries Limited",
+    "w": 2.95,
+    "prev_w": 0.99,
+    "chg": 3150000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Multi Commodity Exchange of India Limited",
+    "w": 2.88,
+    "prev_w": 2.42,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Coforge Limited",
+    "w": 2.82,
+    "prev_w": 2.97,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bajaj Finance Limited",
+    "w": 2.71,
+    "prev_w": 2.5,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "JSW Infrastructure Limited",
+    "w": 2.65,
+    "prev_w": 2.54,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Eicher Motors Limited",
+    "w": 2.63,
+    "prev_w": 2.54,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hindustan Aeronautics Limited",
+    "w": 2.51,
+    "prev_w": 2.28,
+    "chg": 97812.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Titan Company Limited",
+    "w": 2.35,
+    "prev_w": 2.39,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Urban Company Limited",
+    "w": 2.34,
+    "prev_w": 2.06,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kotak Mahindra Bank Limited",
+    "w": 2.29,
+    "prev_w": 1.87,
+    "chg": 1700000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Adani Ports and Special Economic Zone Limited",
+    "w": 2.28,
+    "prev_w": 2.46,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ETERNAL LIMITED",
+    "w": 2.23,
+    "prev_w": 2.17,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "FSN E-Commerce Ventures Limited",
+    "w": 2.16,
+    "prev_w": 2.26,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sun Pharmaceutical Industries Limited",
+    "w": 2.15,
+    "prev_w": 2.1,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Solar Industries India Limited",
+    "w": 2.14,
+    "prev_w": 2.16,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 1.97,
+    "prev_w": 1.87,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Varun Beverages Limited",
+    "w": 1.95,
+    "prev_w": 1.88,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Adani Energy Solutions Limited",
+    "w": 1.93,
+    "prev_w": 0.86,
+    "chg": 2009376.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Tata Motors Limited",
+    "w": 1.86,
+    "prev_w": 1.86,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Pearl Global Industries Limited",
+    "w": 1.85,
+    "prev_w": 1.56,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Vedanta Aluminium Metal Limited",
+    "w": 1.68,
+    "prev_w": 1.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Apollo Hospitals Enterprise Limited",
+    "w": 1.67,
+    "prev_w": 1.18,
+    "chg": 127996.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Indian Bank",
+    "w": 1.58,
+    "prev_w": 1.28,
+    "chg": 654203.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Samvardhana Motherson International Limited",
+    "w": 1.43,
+    "prev_w": 1.4,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Divi's Laboratories Limited",
+    "w": 1.4,
+    "prev_w": 1.22,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Adani Power Limited",
+    "w": 1.39,
+    "prev_w": 0.61,
+    "chg": 9173165.0,
+    "note": "Increased"
+   },
+   {
+    "name": "State Bank of India",
+    "w": 1.28,
+    "prev_w": 1.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "DLF Limited",
+    "w": 1.27,
+    "prev_w": 1.17,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "The Federal Bank Limited",
+    "w": 1.26,
+    "prev_w": 1.23,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sona BLW Precision Forgings Limited",
+    "w": 1.24,
+    "prev_w": 1.3,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Nuvoco Vistas Corporation Limited",
+    "w": 1.23,
+    "prev_w": 1.16,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Aurobindo Pharma Limited",
+    "w": 1.22,
+    "prev_w": 1.74,
+    "chg": -700000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Zydus Lifesciences Limited",
+    "w": 1.1,
+    "prev_w": 0.17,
+    "chg": 1890567.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Biocon Limited",
+    "w": 1.09,
+    "prev_w": 1.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kingfa Science & Technology (India) Limited",
+    "w": 0.95,
+    "prev_w": 1.08,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bandhan Bank Limited",
+    "w": 0.92,
+    "prev_w": 0.91,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Pine Labs Limited",
+    "w": 0.8,
+    "prev_w": 0.79,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Carborundum Universal Limited",
+    "w": 0.78,
+    "prev_w": 0.84,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "AIA Engineering Limited",
+    "w": 0.78,
+    "prev_w": 0.91,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Power Mech Projects Limited",
+    "w": 0.74,
+    "prev_w": 0.71,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Swiggy Limited",
+    "w": 0.67,
+    "prev_w": 0.72,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Navin Fluorine International Limited",
+    "w": 0.63,
+    "prev_w": 0.57,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Star Cement Limited",
+    "w": 0.54,
+    "prev_w": 0.65,
+    "chg": -1002042.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "CCL Products (India) Limited",
+    "w": 0.44,
+    "prev_w": 0.49,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Lemon Tree Hotels Limited",
+    "w": 0.43,
+    "prev_w": 0.0,
+    "chg": 7957718.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Bharat Heavy Electricals Limited",
+    "w": 0.41,
+    "prev_w": 0.0,
+    "chg": 2185172.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Grindwell Norton Limited",
+    "w": 0.29,
+    "prev_w": 0.35,
+    "chg": -19771.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "VIP Industries Limited",
+    "w": 0.23,
+    "prev_w": 0.34,
+    "chg": -760530.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Vedanta Limited",
+    "w": 0.2,
+    "prev_w": 0.92,
+    "chg": -6448187.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Fractal Analytics Limited",
+    "w": 0.2,
+    "prev_w": 0.17,
+    "chg": 97292.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Karur Vysya Bank Limited",
+    "w": 0.16,
+    "prev_w": 0.15,
+    "chg": 166154.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Aptus Value Housing Finance India Limited",
+    "w": 0.0,
+    "prev_w": 0.07,
+    "chg": -825535.0,
+    "note": "Decreased"
+   }
+  ]
+ },
+ "118955": {
+  "summary": "20 stocks added to, 12 reduced, 6 new, 1 exited; 88 stocks held; net stock buying ₹1,363.2 Cr.",
+  "rows": []
+ },
+ "122639": {
+  "summary": "10 stocks added to, 17 reduced, 1 new, 0 exited; 57 stocks held; net stock buying ₹1,481.7 Cr.",
+  "rows": []
+ },
+ "118535": {
+  "summary": "5 stocks added to, 7 reduced, 2 new, 1 exited; 57 stocks held; net stock buying -₹27.0 Cr.",
+  "rows": [
+   {
+    "name": "ICICI Bank Limited",
+    "w": 7.37,
+    "prev_w": 6.82,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HDFC Bank Limited",
+    "w": 5.79,
+    "prev_w": 5.11,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 5.57,
+    "prev_w": 5.43,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Larsen & Toubro Limited",
+    "w": 3.82,
+    "prev_w": 3.93,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "State Bank of India",
+    "w": 3.74,
+    "prev_w": 3.45,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kotak Mahindra Bank Limited",
+    "w": 3.67,
+    "prev_w": 3.7,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 3.63,
+    "prev_w": 3.72,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ETERNAL LIMITED",
+    "w": 3.42,
+    "prev_w": 3.43,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Mahindra & Mahindra Limited",
+    "w": 3.28,
+    "prev_w": 2.96,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Reliance Industries Limited",
+    "w": 3.06,
+    "prev_w": 2.87,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Apollo Hospitals Enterprise Limited",
+    "w": 2.72,
+    "prev_w": 2.82,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Infosys Limited",
+    "w": 2.71,
+    "prev_w": 3.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Marico Limited",
+    "w": 2.16,
+    "prev_w": 2.11,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HCL Technologies Limited",
+    "w": 2.06,
+    "prev_w": 2.28,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Electronics Limited",
+    "w": 1.99,
+    "prev_w": 1.99,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cipla Limited",
+    "w": 1.85,
+    "prev_w": 1.96,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "InterGlobe Aviation Limited",
+    "w": 1.84,
+    "prev_w": 1.77,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "UltraTech Cement Limited",
+    "w": 1.62,
+    "prev_w": 1.5,
+    "chg": 8842.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Hindustan Aeronautics Limited",
+    "w": 1.62,
+    "prev_w": 1.9,
+    "chg": -89519.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Tata Steel Limited",
+    "w": 1.6,
+    "prev_w": 1.81,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "NTPC Limited",
+    "w": 1.6,
+    "prev_w": 1.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kirloskar Oil Engines Limited",
+    "w": 1.57,
+    "prev_w": 1.82,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tata Power Company Limited",
+    "w": 1.53,
+    "prev_w": 1.82,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Trent Limited",
+    "w": 1.48,
+    "prev_w": 1.5,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Britannia Industries Limited",
+    "w": 1.48,
+    "prev_w": 1.54,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Grasim Industries Limited",
+    "w": 1.37,
+    "prev_w": 1.4,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "360 ONE WAM LIMITED",
+    "w": 1.32,
+    "prev_w": 1.16,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Prestige Estates Projects Limited",
+    "w": 1.26,
+    "prev_w": 1.08,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Havells India Limited",
+    "w": 1.21,
+    "prev_w": 1.21,
+    "chg": 50000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Tube Investments of India Limited",
+    "w": 1.18,
+    "prev_w": 1.19,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tata Capital Limited",
+    "w": 1.16,
+    "prev_w": 1.22,
+    "chg": 7762.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Hindalco Industries Limited",
+    "w": 1.11,
+    "prev_w": 1.18,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Petroleum Corporation Limited",
+    "w": 1.1,
+    "prev_w": 1.13,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "GE Vernova T&D India Limited",
+    "w": 1.09,
+    "prev_w": 0.78,
+    "chg": 145000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "ITC Hotels Limited",
+    "w": 1.02,
+    "prev_w": 0.0,
+    "chg": 10523547.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Asian Paints Limited",
+    "w": 1.01,
+    "prev_w": 1.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Eris Lifesciences Limited",
+    "w": 0.98,
+    "prev_w": 0.96,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bajaj Finance Limited",
+    "w": 0.97,
+    "prev_w": 0.0,
+    "chg": 1804179.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Pine Labs Limited",
+    "w": 0.96,
+    "prev_w": 1.1,
+    "chg": -1436704.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "United Spirits Limited",
+    "w": 0.92,
+    "prev_w": 0.93,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Exide Industries Limited",
+    "w": 0.89,
+    "prev_w": 0.85,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Meesho Limited",
+    "w": 0.86,
+    "prev_w": 0.9,
+    "chg": -650000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "PG Electroplast Limited",
+    "w": 0.73,
+    "prev_w": 0.76,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Divi's Laboratories Limited",
+    "w": 0.72,
+    "prev_w": 0.64,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Shaily Engineering Plastics Limited",
+    "w": 0.66,
+    "prev_w": 0.68,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Syrma SGS Technology Limited",
+    "w": 0.57,
+    "prev_w": 0.04,
+    "chg": 680819.0,
+    "note": "Increased"
+   },
+   {
+    "name": "SBFC Finance Limited",
+    "w": 0.56,
+    "prev_w": 0.62,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Medplus Health Services Limited",
+    "w": 0.52,
+    "prev_w": 0.54,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kalyan Jewellers India Limited",
+    "w": 0.49,
+    "prev_w": 0.83,
+    "chg": -1540000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Lemon Tree Hotels Limited",
+    "w": 0.47,
+    "prev_w": 0.46,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "CESC Limited",
+    "w": 0.38,
+    "prev_w": 0.45,
+    "chg": -419856.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "PB Fintech Limited",
+    "w": 0.36,
+    "prev_w": 0.35,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Intellect Design Arena Limited",
+    "w": 0.36,
+    "prev_w": 0.38,
+    "chg": -72870.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Syngene International Limited",
+    "w": 0.28,
+    "prev_w": 0.28,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Ashok Leyland Limited",
+    "w": 0.23,
+    "prev_w": 1.3,
+    "chg": -13222917.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Metropolis Healthcare Limited",
+    "w": 0.13,
+    "prev_w": 0.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Teamlease Services Limited",
+    "w": 0.09,
+    "prev_w": 0.11,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   }
+  ]
+ },
+ "120046": {
+  "summary": "6 stocks added to, 5 reduced, 1 new, 1 exited; 85 stocks held; net stock buying ₹12.6 Cr.",
+  "rows": [
+   {
+    "name": "ICICI Bank Limited",
+    "w": 4.62,
+    "prev_w": 4.21,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Reliance Industries Limited",
+    "w": 2.68,
+    "prev_w": 2.48,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kotak Mahindra Bank Limited",
+    "w": 2.22,
+    "prev_w": 2.52,
+    "chg": -389335.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Coforge Limited",
+    "w": 2.18,
+    "prev_w": 2.34,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 2.14,
+    "prev_w": 1.67,
+    "chg": 178093.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 2.04,
+    "prev_w": 2.06,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Samvardhana Motherson International Limited",
+    "w": 1.88,
+    "prev_w": 1.87,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "State Bank of India",
+    "w": 1.81,
+    "prev_w": 1.64,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Radico Khaitan Limited",
+    "w": 1.78,
+    "prev_w": 1.66,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ETERNAL LIMITED",
+    "w": 1.78,
+    "prev_w": 1.76,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "The Karnataka Bank Limited",
+    "w": 1.77,
+    "prev_w": 2.06,
+    "chg": -505797.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Multi Commodity Exchange of India Limited",
+    "w": 1.75,
+    "prev_w": 1.5,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tech Mahindra Limited",
+    "w": 1.63,
+    "prev_w": 1.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "TD Power Systems Limited",
+    "w": 1.62,
+    "prev_w": 1.95,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hindalco Industries Limited",
+    "w": 1.56,
+    "prev_w": 1.64,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Larsen & Toubro Limited",
+    "w": 1.56,
+    "prev_w": 1.58,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tata Steel Limited",
+    "w": 1.54,
+    "prev_w": 1.71,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Ather Energy Limited",
+    "w": 1.52,
+    "prev_w": 1.47,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cholamandalam Investment and Finance Company Limited",
+    "w": 1.51,
+    "prev_w": 1.46,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Motilal Oswal Financial Services Limited",
+    "w": 1.49,
+    "prev_w": 1.27,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HDFC Bank Limited",
+    "w": 1.48,
+    "prev_w": 1.29,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Mtar Technologies Limited",
+    "w": 1.48,
+    "prev_w": 1.72,
+    "chg": 15000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "TVS Motor Company Limited",
+    "w": 1.43,
+    "prev_w": 1.43,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "GE Vernova T&D India Limited",
+    "w": 1.36,
+    "prev_w": 1.35,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Wockhardt Limited",
+    "w": 1.34,
+    "prev_w": 1.22,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Heavy Electricals Limited",
+    "w": 1.32,
+    "prev_w": 1.29,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Piramal Finance Limited",
+    "w": 1.29,
+    "prev_w": 1.36,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Shriram Finance Limited",
+    "w": 1.29,
+    "prev_w": 1.24,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "UltraTech Cement Limited",
+    "w": 1.27,
+    "prev_w": 1.2,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "PNB Housing Finance Limited",
+    "w": 1.27,
+    "prev_w": 1.27,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Divi's Laboratories Limited",
+    "w": 1.25,
+    "prev_w": 1.11,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Billionbrains Garage Ventures Limited",
+    "w": 1.25,
+    "prev_w": 1.17,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "InterGlobe Aviation Limited",
+    "w": 1.2,
+    "prev_w": 1.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Lenskart Solutions Limited",
+    "w": 1.2,
+    "prev_w": 1.22,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "JINDAL STEEL LIMITED",
+    "w": 1.19,
+    "prev_w": 1.21,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "RBL Bank Limited",
+    "w": 1.16,
+    "prev_w": 1.13,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Dhoot Transmission Limited",
+    "w": 1.16,
+    "prev_w": 1.18,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "MphasiS Limited",
+    "w": 1.15,
+    "prev_w": 1.31,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "OnEMI Technology Solutions Limited",
+    "w": 1.12,
+    "prev_w": 1.12,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Endurance Technologies Limited",
+    "w": 1.11,
+    "prev_w": 1.06,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "CREDITACCESS GRAMEEN LIMITED",
+    "w": 1.1,
+    "prev_w": 1.26,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Devyani International Limited",
+    "w": 1.07,
+    "prev_w": 1.1,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HDFC Asset Management Company Limited",
+    "w": 1.07,
+    "prev_w": 1.05,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Global Health Limited",
+    "w": 1.06,
+    "prev_w": 1.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "TATA CONSUMER PRODUCTS LIMITED",
+    "w": 1.05,
+    "prev_w": 1.07,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "National Stock Exchange of India Limited",
+    "w": 1.05,
+    "prev_w": 0.65,
+    "chg": 74488.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Pitti Engineering Limited",
+    "w": 1.04,
+    "prev_w": 1.08,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Varun Beverages Limited",
+    "w": 1.04,
+    "prev_w": 1.01,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sun Pharmaceutical Industries Limited",
+    "w": 1.03,
+    "prev_w": 1.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Optiemus Infracom Limited",
+    "w": 1.03,
+    "prev_w": 1.18,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Jyoti CNC Automation Limited",
+    "w": 1.01,
+    "prev_w": 1.09,
+    "chg": -106176.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Mahindra & Mahindra Financial Services Limited",
+    "w": 0.99,
+    "prev_w": 0.99,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bonfiglioli Transmissions Limited",
+    "w": 0.98,
+    "prev_w": 0.83,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kajaria Ceramics Limited",
+    "w": 0.95,
+    "prev_w": 0.95,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Diamond Power Infrastructure Limited",
+    "w": 0.95,
+    "prev_w": 0.92,
+    "chg": 150000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Titan Company Limited",
+    "w": 0.9,
+    "prev_w": 0.93,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Juniper Green Energy Limited",
+    "w": 0.89,
+    "prev_w": 1.01,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "LTM Limited",
+    "w": 0.85,
+    "prev_w": 0.9,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Page Industries Limited",
+    "w": 0.82,
+    "prev_w": 1.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Lupin Limited",
+    "w": 0.79,
+    "prev_w": 0.83,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Paradeep Phosphates Limited",
+    "w": 0.78,
+    "prev_w": 0.8,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Maruti Suzuki India Limited",
+    "w": 0.77,
+    "prev_w": 0.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "United Spirits Limited",
+    "w": 0.76,
+    "prev_w": 0.76,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Pearl Global Industries Limited",
+    "w": 0.76,
+    "prev_w": 0.65,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Persistent Systems Limited",
+    "w": 0.76,
+    "prev_w": 0.79,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cochin Shipyard Limited",
+    "w": 0.67,
+    "prev_w": 0.72,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "EAAA India Alternatives Limited",
+    "w": 0.67,
+    "prev_w": 0.29,
+    "chg": 123190.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Atlanta Electricals Limited",
+    "w": 0.67,
+    "prev_w": 0.8,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "R R Kabel Limited",
+    "w": 0.64,
+    "prev_w": 0.8,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Bijlee Limited",
+    "w": 0.61,
+    "prev_w": 0.63,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "NTPC Limited",
+    "w": 0.6,
+    "prev_w": 0.62,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Birla Corporation Limited",
+    "w": 0.59,
+    "prev_w": 0.62,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Awfis Space Solutions Limited",
+    "w": 0.59,
+    "prev_w": 0.58,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hindustan Aeronautics Limited",
+    "w": 0.58,
+    "prev_w": 0.58,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bansal Wire Industries Limited",
+    "w": 0.57,
+    "prev_w": 0.66,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Navin Fluorine International Limited",
+    "w": 0.55,
+    "prev_w": 0.0,
+    "chg": 32450.0,
+    "note": "New entry"
+   },
+   {
+    "name": "DLF Limited",
+    "w": 0.55,
+    "prev_w": 0.51,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Electronics Limited",
+    "w": 0.54,
+    "prev_w": 0.54,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Manipal Health Enterprises Limited",
+    "w": 0.52,
+    "prev_w": 0.55,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Gokaldas Exports Limited",
+    "w": 0.47,
+    "prev_w": 0.41,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "GK Energy Limited",
+    "w": 0.46,
+    "prev_w": 0.52,
+    "chg": -165365.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Ashok Leyland Limited",
+    "w": 0.45,
+    "prev_w": 0.79,
+    "chg": -1247816.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Dishman Carbogen Amcis Limited",
+    "w": 0.41,
+    "prev_w": 0.57,
+    "chg": 204485.0,
+    "note": "Increased"
+   },
+   {
+    "name": "JSW Energy Limited",
+    "w": 0.38,
+    "prev_w": 0.44,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kaynes Technology India Limited",
+    "w": 0.17,
+    "prev_w": 0.21,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   }
+  ]
+ },
+ "120264": {
+  "summary": "0 stocks added to, 4 reduced, 1 new, 0 exited; 33 stocks held; net stock buying -₹13.6 Cr.",
+  "rows": []
+ },
+ "118424": {
+  "summary": "22 stocks added to, 14 reduced, 6 new, 3 exited; 70 stocks held; net stock buying -₹137.9 Cr.",
+  "rows": [
+   {
+    "name": "HDFC Bank Limited",
+    "w": 9.85,
+    "prev_w": 9.49,
+    "chg": -800000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "ICICI Bank Limited",
+    "w": 8.34,
+    "prev_w": 7.97,
+    "chg": -130000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Reliance Industries Limited",
+    "w": 5.54,
+    "prev_w": 5.62,
+    "chg": -250000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Maruti Suzuki India Limited",
+    "w": 3.82,
+    "prev_w": 3.9,
+    "chg": -25000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Infosys Limited",
+    "w": 3.71,
+    "prev_w": 4.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 3.7,
+    "prev_w": 4.36,
+    "chg": -205000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "ITC Limited",
+    "w": 3.5,
+    "prev_w": 3.34,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 3.48,
+    "prev_w": 3.83,
+    "chg": -250000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Bajaj Finserv Limited",
+    "w": 3.13,
+    "prev_w": 3.09,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kotak Mahindra Bank Limited",
+    "w": 2.75,
+    "prev_w": 2.77,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tata Consultancy Services Limited",
+    "w": 2.28,
+    "prev_w": 2.62,
+    "chg": -50000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "HDFC Life Insurance Company Limited",
+    "w": 2.1,
+    "prev_w": 2.05,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Coal India Limited",
+    "w": 1.91,
+    "prev_w": 1.41,
+    "chg": 1300000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Hindustan Unilever Limited",
+    "w": 1.86,
+    "prev_w": 1.8,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ICICI Life Insurance Limited",
+    "w": 1.7,
+    "prev_w": 1.58,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cipla Limited",
+    "w": 1.59,
+    "prev_w": 1.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Larsen & Toubro Limited",
+    "w": 1.58,
+    "prev_w": 1.62,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Oil & Natural Gas Corporation Limited",
+    "w": 1.51,
+    "prev_w": 1.7,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ICICI Lombard General Insurance Company Limited",
+    "w": 1.42,
+    "prev_w": 1.44,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cholamandalam Financial Holdings Limited",
+    "w": 1.4,
+    "prev_w": 1.49,
+    "chg": 10000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "SBI Life Insurance Company Limited",
+    "w": 1.36,
+    "prev_w": 1.33,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Life Insurance Corporation Of India",
+    "w": 1.33,
+    "prev_w": 1.39,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "LTM Limited",
+    "w": 1.32,
+    "prev_w": 1.19,
+    "chg": 40000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Avenue Supermarts Limited",
+    "w": 1.27,
+    "prev_w": 1.07,
+    "chg": 40000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "NTPC Limited",
+    "w": 1.26,
+    "prev_w": 1.11,
+    "chg": 500000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "V-Mart Retail Limited",
+    "w": 1.15,
+    "prev_w": 1.22,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ETERNAL LIMITED",
+    "w": 1.15,
+    "prev_w": 1.3,
+    "chg": -300000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Trent Limited",
+    "w": 1.12,
+    "prev_w": 1.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hero MotoCorp Limited",
+    "w": 1.08,
+    "prev_w": 1.08,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Emami Limited",
+    "w": 1.04,
+    "prev_w": 0.99,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sun Pharmaceutical Industries Limited",
+    "w": 0.99,
+    "prev_w": 0.99,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Info Edge (India) Limited",
+    "w": 0.99,
+    "prev_w": 0.47,
+    "chg": 368107.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Swiggy Limited",
+    "w": 0.89,
+    "prev_w": 0.89,
+    "chg": 400000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Crompton Greaves Consumer Electricals Limited",
+    "w": 0.86,
+    "prev_w": 0.77,
+    "chg": 400000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "JK Lakshmi Cement Limited",
+    "w": 0.81,
+    "prev_w": 0.74,
+    "chg": 45941.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Syngene International Limited",
+    "w": 0.8,
+    "prev_w": 0.8,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Dalmia Bharat Limited",
+    "w": 0.79,
+    "prev_w": 0.78,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "SHREE CEMENT LIMITED",
+    "w": 0.72,
+    "prev_w": 0.93,
+    "chg": -7000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Bayer Cropscience Limited",
+    "w": 0.72,
+    "prev_w": 0.73,
+    "chg": 11983.0,
+    "note": "Increased"
+   },
+   {
+    "name": "JINDAL STEEL LIMITED",
+    "w": 0.72,
+    "prev_w": 0.74,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Mahanagar Gas Limited",
+    "w": 0.71,
+    "prev_w": 0.7,
+    "chg": 50348.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Sterlite Technologies Limited",
+    "w": 0.64,
+    "prev_w": 0.92,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "KEC International Limited",
+    "w": 0.63,
+    "prev_w": 0.58,
+    "chg": 450000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Rallis India Limited",
+    "w": 0.57,
+    "prev_w": 0.42,
+    "chg": 792042.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Cera Sanitaryware Limited",
+    "w": 0.55,
+    "prev_w": 0.53,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Motherson Sumi Wiring India Limited",
+    "w": 0.54,
+    "prev_w": 0.5,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Rainbow Childrens Medicare Limited",
+    "w": 0.52,
+    "prev_w": 0.56,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Atul Limited",
+    "w": 0.47,
+    "prev_w": 0.49,
+    "chg": 5000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Indraprastha Gas Limited",
+    "w": 0.44,
+    "prev_w": 0.37,
+    "chg": 500000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Titan Company Limited",
+    "w": 0.41,
+    "prev_w": 1.55,
+    "chg": -180000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Hyundai Motor India Limited",
+    "w": 0.37,
+    "prev_w": 0.0,
+    "chg": 150000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "PI Industries Limited",
+    "w": 0.35,
+    "prev_w": 0.0,
+    "chg": 170000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "NMDC Limited",
+    "w": 0.35,
+    "prev_w": 0.0,
+    "chg": 4000000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Petronet LNG Limited",
+    "w": 0.34,
+    "prev_w": 0.32,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Finolex Industries Limited",
+    "w": 0.31,
+    "prev_w": 0.22,
+    "chg": 581563.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Greenpanel Industries Limited",
+    "w": 0.3,
+    "prev_w": 0.29,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "RHI MAGNESITA INDIA LIMITED",
+    "w": 0.28,
+    "prev_w": 0.2,
+    "chg": 220000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Dr. Reddy's Laboratories Limited",
+    "w": 0.26,
+    "prev_w": 0.47,
+    "chg": -100000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Pfizer Limited",
+    "w": 0.23,
+    "prev_w": 0.19,
+    "chg": 12715.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Sanofi India Limited",
+    "w": 0.22,
+    "prev_w": 0.24,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Varun Beverages Limited",
+    "w": 0.22,
+    "prev_w": 0.33,
+    "chg": -200000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Abbott India Limited",
+    "w": 0.21,
+    "prev_w": 0.07,
+    "chg": 4000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Power Grid Corporation of India Limited",
+    "w": 0.21,
+    "prev_w": 1.0,
+    "chg": -2100000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Dabur India Limited",
+    "w": 0.2,
+    "prev_w": 0.0,
+    "chg": 400000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "GlaxoSmithKline Pharmaceuticals Limited",
+    "w": 0.15,
+    "prev_w": 0.07,
+    "chg": 21352.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Arvind Fashions Limited",
+    "w": 0.15,
+    "prev_w": 0.01,
+    "chg": 326828.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Vinati Organics Limited",
+    "w": 0.12,
+    "prev_w": 0.1,
+    "chg": 11269.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Hexaware Technologies Limited",
+    "w": 0.12,
+    "prev_w": 0.0,
+    "chg": 200000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Page Industries Limited",
+    "w": 0.12,
+    "prev_w": 0.0,
+    "chg": 3000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "MAS Financial Services Limited",
+    "w": 0.09,
+    "prev_w": 0.11,
+    "chg": -24702.0,
+    "note": "Decreased"
+   }
+  ]
+ },
+ "120492": {
+  "summary": "16 stocks added to, 21 reduced, 3 new, 10 exited; 80 stocks held; net stock buying -₹6.9 Cr.",
+  "rows": []
+ },
+ "119076": {
+  "summary": "4 stocks added to, 9 reduced, 5 new, 5 exited; 67 stocks held; net stock buying -₹232.5 Cr.",
+  "rows": [
+   {
+    "name": "HDFC Bank Limited",
+    "w": 10.01,
+    "prev_w": 8.97,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ICICI Bank Limited",
+    "w": 8.98,
+    "prev_w": 9.95,
+    "chg": -1262987.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 6.26,
+    "prev_w": 5.61,
+    "chg": 554611.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Mahindra & Mahindra Limited",
+    "w": 4.37,
+    "prev_w": 4.0,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "State Bank of India",
+    "w": 3.74,
+    "prev_w": 3.49,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 3.12,
+    "prev_w": 3.24,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "SBI Life Insurance Company Limited",
+    "w": 2.72,
+    "prev_w": 2.7,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cholamandalam Investment and Finance Company Limited",
+    "w": 2.32,
+    "prev_w": 2.31,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cipla Limited",
+    "w": 2.23,
+    "prev_w": 2.39,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Persistent Systems Limited",
+    "w": 2.11,
+    "prev_w": 0.0,
+    "chg": 426958.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Tech Mahindra Limited",
+    "w": 2.01,
+    "prev_w": 2.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ETERNAL LIMITED",
+    "w": 1.99,
+    "prev_w": 2.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Max Financial Services Limited",
+    "w": 1.91,
+    "prev_w": 1.81,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Petroleum Corporation Limited",
+    "w": 1.82,
+    "prev_w": 1.88,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bajaj Finance Limited",
+    "w": 1.79,
+    "prev_w": 2.19,
+    "chg": -574917.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Multi Commodity Exchange of India Limited",
+    "w": 1.79,
+    "prev_w": 1.57,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "UNO Minda Limited",
+    "w": 1.69,
+    "prev_w": 1.66,
+    "chg": -179173.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Radico Khaitan Limited",
+    "w": 1.6,
+    "prev_w": 1.54,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Oberoi Realty Limited",
+    "w": 1.59,
+    "prev_w": 1.49,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Coromandel International Limited",
+    "w": 1.49,
+    "prev_w": 1.43,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Alkem Laboratories Limited",
+    "w": 1.45,
+    "prev_w": 1.58,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hero MotoCorp Limited",
+    "w": 1.42,
+    "prev_w": 1.65,
+    "chg": -44290.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "CG Power and Industrial Solutions Limited",
+    "w": 1.4,
+    "prev_w": 1.56,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Samvardhana Motherson International Limited",
+    "w": 1.39,
+    "prev_w": 1.94,
+    "chg": -3843971.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Kirloskar Oil Engines Limited",
+    "w": 1.38,
+    "prev_w": 1.5,
+    "chg": 78845.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Maruti Suzuki India Limited",
+    "w": 1.33,
+    "prev_w": 1.23,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Prudent Corporate Advisory Services Limited",
+    "w": 1.32,
+    "prev_w": 1.46,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Infosys Limited",
+    "w": 1.29,
+    "prev_w": 1.69,
+    "chg": -222138.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "The Phoenix Mills Limited",
+    "w": 1.29,
+    "prev_w": 1.22,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Indus Towers Limited",
+    "w": 1.23,
+    "prev_w": 1.39,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HCL Technologies Limited",
+    "w": 1.2,
+    "prev_w": 1.35,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HDFC Asset Management Company Limited",
+    "w": 1.14,
+    "prev_w": 1.15,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Avenue Supermarts Limited",
+    "w": 1.12,
+    "prev_w": 1.12,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Emami Limited",
+    "w": 1.06,
+    "prev_w": 1.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "TVS Motor Company Limited",
+    "w": 1.01,
+    "prev_w": 1.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Polycab India Limited",
+    "w": 0.99,
+    "prev_w": 1.0,
+    "chg": 21091.0,
+    "note": "Increased"
+   },
+   {
+    "name": "JSW Steel Limited",
+    "w": 0.94,
+    "prev_w": 0.0,
+    "chg": 922627.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Bajaj Finserv Limited",
+    "w": 0.94,
+    "prev_w": 0.14,
+    "chg": 551471.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Century Plyboards (India) Limited",
+    "w": 0.92,
+    "prev_w": 1.01,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Rainbow Childrens Medicare Limited",
+    "w": 0.92,
+    "prev_w": 1.0,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hindustan Petroleum Corporation Limited",
+    "w": 0.75,
+    "prev_w": 0.75,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Syngene International Limited",
+    "w": 0.75,
+    "prev_w": 0.76,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Aditya Birla Sun Life AMC Limited",
+    "w": 0.72,
+    "prev_w": 0.68,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Dixon Technologies (India) Limited",
+    "w": 0.69,
+    "prev_w": 0.65,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ICICI Lombard General Insurance Company Limited",
+    "w": 0.67,
+    "prev_w": 0.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Aster DM Quality Care Limited",
+    "w": 0.59,
+    "prev_w": 0.0,
+    "chg": 999566.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Cohance Lifesciences Limited",
+    "w": 0.57,
+    "prev_w": 0.76,
+    "chg": -468825.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Tube Investments of India Limited",
+    "w": 0.54,
+    "prev_w": 0.55,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "JK Cement Limited",
+    "w": 0.53,
+    "prev_w": 0.52,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Coforge Limited",
+    "w": 0.5,
+    "prev_w": 2.28,
+    "chg": -973324.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Schaeffler India Limited",
+    "w": 0.48,
+    "prev_w": 0.53,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Indigo Paints Limited",
+    "w": 0.45,
+    "prev_w": 0.51,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Canara HSBC Life Insurance Company Limited",
+    "w": 0.44,
+    "prev_w": 0.46,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "PG Electroplast Limited",
+    "w": 0.42,
+    "prev_w": 0.44,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ICICI Prudential Asset Management Company Limited",
+    "w": 0.37,
+    "prev_w": 0.39,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "IPCA Laboratories Limited",
+    "w": 0.36,
+    "prev_w": 0.45,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Atul Limited",
+    "w": 0.33,
+    "prev_w": 0.37,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Forge Limited",
+    "w": 0.24,
+    "prev_w": 0.25,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "AU Small Finance Bank Limited",
+    "w": 0.21,
+    "prev_w": 0.2,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Niva Bupa Health Insurance Company Limited",
+    "w": 0.18,
+    "prev_w": 0.3,
+    "chg": -1606289.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "The Great Eastern Shipping Company Limited",
+    "w": 0.16,
+    "prev_w": 0.0,
+    "chg": 129828.0,
+    "note": "New entry"
+   },
+   {
+    "name": "SRF Limited",
+    "w": 0.06,
+    "prev_w": 0.06,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "NTPC Limited",
+    "w": 0.06,
+    "prev_w": 0.0,
+    "chg": 218468.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Hindustan Unilever Limited",
+    "w": 0.03,
+    "prev_w": 0.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "PI Industries Limited",
+    "w": 0.03,
+    "prev_w": 0.04,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "LG Electronics India Limited",
+    "w": 0.02,
+    "prev_w": 0.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "AIA Engineering Limited",
+    "w": 0.01,
+    "prev_w": 0.01,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   }
+  ]
+ },
+ "119292": {
+  "summary": "7 stocks added to, 4 reduced, 3 new, 4 exited; 76 stocks held; net stock buying ₹30.9 Cr.",
+  "rows": [
+   {
+    "name": "ICICI Bank Limited",
+    "w": 6.87,
+    "prev_w": 6.73,
+    "chg": -60000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "HDFC Bank Limited",
+    "w": 5.01,
+    "prev_w": 4.43,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 3.73,
+    "prev_w": 3.64,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 3.42,
+    "prev_w": 2.95,
+    "chg": 65000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "State Bank of India",
+    "w": 3.21,
+    "prev_w": 2.96,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Divi's Laboratories Limited",
+    "w": 2.69,
+    "prev_w": 2.42,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ETERNAL LIMITED",
+    "w": 2.37,
+    "prev_w": 2.38,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Reliance Industries Limited",
+    "w": 2.36,
+    "prev_w": 1.92,
+    "chg": 60000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Gabriel India Limited",
+    "w": 2.0,
+    "prev_w": 2.1,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Trent Limited",
+    "w": 1.93,
+    "prev_w": 1.96,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Shadowfax Technologies Limited",
+    "w": 1.83,
+    "prev_w": 1.79,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cemindia Projects Limited",
+    "w": 1.69,
+    "prev_w": 1.81,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Torrent Pharmaceuticals Limited",
+    "w": 1.61,
+    "prev_w": 1.6,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cholamandalam Investment and Finance Company Limited",
+    "w": 1.61,
+    "prev_w": 1.58,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "One 97 Communications Limited",
+    "w": 1.61,
+    "prev_w": 1.06,
+    "chg": 75000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Bajaj Finance Limited",
+    "w": 1.53,
+    "prev_w": 1.47,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Navin Fluorine International Limited",
+    "w": 1.53,
+    "prev_w": 1.43,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HDFC Life Insurance Company Limited",
+    "w": 1.51,
+    "prev_w": 1.48,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sai Life Sciences Limited",
+    "w": 1.49,
+    "prev_w": 1.42,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Infosys Limited",
+    "w": 1.47,
+    "prev_w": 1.64,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "LG Electronics India Limited",
+    "w": 1.44,
+    "prev_w": 1.22,
+    "chg": 40000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Coforge Limited",
+    "w": 1.3,
+    "prev_w": 1.42,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Engineers India Limited",
+    "w": 1.29,
+    "prev_w": 1.21,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kotak Mahindra Bank Limited",
+    "w": 1.25,
+    "prev_w": 0.0,
+    "chg": 630000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Dr. Lal Path Labs Ltd.",
+    "w": 1.25,
+    "prev_w": 1.33,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ZF Commercial Vehicle Control Systems India Limited",
+    "w": 1.24,
+    "prev_w": 1.28,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Billionbrains Garage Ventures Limited",
+    "w": 1.22,
+    "prev_w": 1.16,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Heavy Electricals Limited",
+    "w": 1.21,
+    "prev_w": 1.21,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Dhoot Transmission Limited",
+    "w": 1.21,
+    "prev_w": 1.34,
+    "chg": -14233.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Honasa Consumer Limited",
+    "w": 1.14,
+    "prev_w": 1.05,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tech Mahindra Limited",
+    "w": 1.11,
+    "prev_w": 1.16,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Prestige Estates Projects Limited",
+    "w": 1.1,
+    "prev_w": 0.69,
+    "chg": 40000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Varun Beverages Limited",
+    "w": 1.09,
+    "prev_w": 1.09,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Delhivery Limited",
+    "w": 1.08,
+    "prev_w": 1.0,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "National Stock Exchange of India Limited",
+    "w": 1.05,
+    "prev_w": 0.91,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "GE Vernova T&D India Limited",
+    "w": 1.03,
+    "prev_w": 0.0,
+    "chg": 60000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "ICICI Prudential Asset Management Company Limited",
+    "w": 1.01,
+    "prev_w": 1.04,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Ather Energy Limited",
+    "w": 1.01,
+    "prev_w": 1.37,
+    "chg": -50000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Sona BLW Precision Forgings Limited",
+    "w": 1.0,
+    "prev_w": 0.51,
+    "chg": 147248.0,
+    "note": "Increased"
+   },
+   {
+    "name": "TATA CONSUMER PRODUCTS LIMITED",
+    "w": 0.99,
+    "prev_w": 1.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "MphasiS Limited",
+    "w": 0.99,
+    "prev_w": 1.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Inventurus Knowledge Solutions Limited",
+    "w": 0.98,
+    "prev_w": 1.15,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "JSW Infrastructure Limited",
+    "w": 0.97,
+    "prev_w": 0.96,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Electronics Limited",
+    "w": 0.96,
+    "prev_w": 0.0,
+    "chg": 600000.0,
+    "note": "New entry"
+   },
+   {
+    "name": "PNB Housing Finance Limited",
+    "w": 0.95,
+    "prev_w": 0.97,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Manipal Health Enterprises Limited",
+    "w": 0.93,
+    "prev_w": 0.98,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Titan Company Limited",
+    "w": 0.92,
+    "prev_w": 0.96,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Adani Enterprises Limited",
+    "w": 0.92,
+    "prev_w": 0.87,
+    "chg": 12257.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Sun Pharmaceutical Industries Limited",
+    "w": 0.92,
+    "prev_w": 0.92,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Aarti Industries Limited",
+    "w": 0.91,
+    "prev_w": 1.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Oil India Limited",
+    "w": 0.87,
+    "prev_w": 0.98,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Acutaas Chemicals Limited",
+    "w": 0.87,
+    "prev_w": 0.95,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Shiprocket Limited",
+    "w": 0.81,
+    "prev_w": 1.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Multi Commodity Exchange of India Limited",
+    "w": 0.8,
+    "prev_w": 0.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Ajanta Pharma Limited",
+    "w": 0.79,
+    "prev_w": 1.71,
+    "chg": -52404.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Maruti Suzuki India Limited",
+    "w": 0.75,
+    "prev_w": 0.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Gokaldas Exports Limited",
+    "w": 0.74,
+    "prev_w": 0.65,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ABB India Limited",
+    "w": 0.72,
+    "prev_w": 0.7,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "The Phoenix Mills Limited",
+    "w": 0.72,
+    "prev_w": 0.68,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hindustan Aeronautics Limited",
+    "w": 0.72,
+    "prev_w": 0.74,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Data Patterns (India) Limited",
+    "w": 0.7,
+    "prev_w": 0.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "GlaxoSmithKline Pharmaceuticals Limited",
+    "w": 0.67,
+    "prev_w": 0.66,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "AU Small Finance Bank Limited",
+    "w": 0.66,
+    "prev_w": 0.63,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "LTM Limited",
+    "w": 0.65,
+    "prev_w": 0.7,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "CG Power and Industrial Solutions Limited",
+    "w": 0.62,
+    "prev_w": 0.68,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "JSW Energy Limited",
+    "w": 0.6,
+    "prev_w": 0.7,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cyient Limited",
+    "w": 0.59,
+    "prev_w": 0.62,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Polycab India Limited",
+    "w": 0.59,
+    "prev_w": 0.68,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Dixon Technologies (India) Limited",
+    "w": 0.53,
+    "prev_w": 0.5,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "JSW Steel Limited",
+    "w": 0.52,
+    "prev_w": 0.54,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Larsen & Toubro Limited",
+    "w": 0.49,
+    "prev_w": 0.5,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Balrampur Chini Mills Limited",
+    "w": 0.45,
+    "prev_w": 0.45,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HCL Technologies Limited",
+    "w": 0.42,
+    "prev_w": 0.46,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sumitomo Chemical India Limited",
+    "w": 0.42,
+    "prev_w": 0.44,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "E2E Networks Limited",
+    "w": 0.33,
+    "prev_w": 0.36,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Aether Industries Limited",
+    "w": 0.28,
+    "prev_w": 0.28,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   }
+  ]
+ },
+ "148990": {
+  "summary": "10 stocks added to, 10 reduced, 2 new, 1 exited; 78 stocks held; net stock buying ₹21.1 Cr.",
+  "rows": [
+   {
+    "name": "TVS Motor Company Limited",
+    "w": 9.67,
+    "prev_w": 10.01,
+    "chg": -61771.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "ICICI Bank Limited",
+    "w": 7.43,
+    "prev_w": 7.23,
+    "chg": -500000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Mahindra & Mahindra Limited",
+    "w": 4.3,
+    "prev_w": 4.05,
+    "chg": -100000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Maruti Suzuki India Limited",
+    "w": 4.08,
+    "prev_w": 4.22,
+    "chg": -100000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "HDFC Bank Limited",
+    "w": 3.39,
+    "prev_w": 3.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ETERNAL LIMITED",
+    "w": 3.38,
+    "prev_w": 3.43,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Avenue Supermarts Limited",
+    "w": 3.24,
+    "prev_w": 3.48,
+    "chg": -200000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 3.07,
+    "prev_w": 3.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 2.75,
+    "prev_w": 2.85,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Lenskart Solutions Limited",
+    "w": 2.46,
+    "prev_w": 2.32,
+    "chg": 918758.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Shadowfax Technologies Limited",
+    "w": 2.12,
+    "prev_w": 1.98,
+    "chg": 1000000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Ethos Limited",
+    "w": 2.04,
+    "prev_w": 2.08,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "PB Fintech Limited",
+    "w": 2.0,
+    "prev_w": 1.53,
+    "chg": 1100000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Samvardhana Motherson International Limited",
+    "w": 1.99,
+    "prev_w": 2.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "State Bank of India",
+    "w": 1.97,
+    "prev_w": 1.93,
+    "chg": -250000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "R R Kabel Limited",
+    "w": 1.91,
+    "prev_w": 2.17,
+    "chg": 355189.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Kotak Mahindra Bank Limited",
+    "w": 1.89,
+    "prev_w": 1.92,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "InterGlobe Aviation Limited",
+    "w": 1.85,
+    "prev_w": 1.81,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sona BLW Precision Forgings Limited",
+    "w": 1.71,
+    "prev_w": 1.86,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Netweb Technologies India Limited",
+    "w": 1.63,
+    "prev_w": 1.72,
+    "chg": 59303.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Tata Motors Limited",
+    "w": 1.57,
+    "prev_w": 1.63,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "PG Electroplast Limited",
+    "w": 1.56,
+    "prev_w": 1.6,
+    "chg": 200000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Travel Food Services Limited",
+    "w": 1.34,
+    "prev_w": 1.53,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Blue Star Limited",
+    "w": 1.28,
+    "prev_w": 1.34,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Infosys Limited",
+    "w": 1.26,
+    "prev_w": 1.89,
+    "chg": -1000000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Redtape Limited",
+    "w": 1.11,
+    "prev_w": 1.24,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Neuland Laboratories Limited",
+    "w": 1.1,
+    "prev_w": 1.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "SBI Life Insurance Company Limited",
+    "w": 1.05,
+    "prev_w": 1.04,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Rubicon Research Limited",
+    "w": 0.96,
+    "prev_w": 0.93,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Trent Limited",
+    "w": 0.95,
+    "prev_w": 0.97,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Azad Engineering Limited",
+    "w": 0.93,
+    "prev_w": 1.28,
+    "chg": -230879.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Apar Industries Limited",
+    "w": 0.91,
+    "prev_w": 1.15,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Eicher Motors Limited",
+    "w": 0.85,
+    "prev_w": 0.86,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Britannia Industries Limited",
+    "w": 0.82,
+    "prev_w": 0.86,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "JINDAL STEEL LIMITED",
+    "w": 0.8,
+    "prev_w": 0.84,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Pearl Global Industries Limited",
+    "w": 0.78,
+    "prev_w": 0.69,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "360 ONE WAM LIMITED",
+    "w": 0.72,
+    "prev_w": 0.64,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Vijaya Diagnostic Centre Limited",
+    "w": 0.71,
+    "prev_w": 0.73,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Zetwerk Manufacturing Businesses Limited",
+    "w": 0.7,
+    "prev_w": 0.66,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sharda Motor Industries Limited",
+    "w": 0.69,
+    "prev_w": 0.6,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "PI Industries Limited",
+    "w": 0.68,
+    "prev_w": 0.99,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HDFC Asset Management Company Limited",
+    "w": 0.65,
+    "prev_w": 0.65,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "UltraTech Cement Limited",
+    "w": 0.63,
+    "prev_w": 0.61,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sun Pharmaceutical Industries Limited",
+    "w": 0.59,
+    "prev_w": 0.6,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "One 97 Communications Limited",
+    "w": 0.58,
+    "prev_w": 0.45,
+    "chg": 200000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "HCL Technologies Limited",
+    "w": 0.56,
+    "prev_w": 0.63,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "International Gemological Institute Limited",
+    "w": 0.55,
+    "prev_w": 0.53,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Urban Company Limited",
+    "w": 0.53,
+    "prev_w": 0.05,
+    "chg": 7296739.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Omnitech Engineering Limited",
+    "w": 0.52,
+    "prev_w": 0.63,
+    "chg": 200000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Radico Khaitan Limited",
+    "w": 0.51,
+    "prev_w": 0.49,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "SEDEMAC Mechatronics Limited",
+    "w": 0.51,
+    "prev_w": 0.53,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Max Financial Services Limited",
+    "w": 0.5,
+    "prev_w": 0.47,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Safari Industries (India) Limited",
+    "w": 0.49,
+    "prev_w": 0.42,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Rolex Rings Limited",
+    "w": 0.44,
+    "prev_w": 0.41,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "TVS Holdings Limited",
+    "w": 0.43,
+    "prev_w": 0.45,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Dr. Agarwal's Health Care Limited",
+    "w": 0.43,
+    "prev_w": 0.4,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tata Steel Limited",
+    "w": 0.42,
+    "prev_w": 0.48,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tech Mahindra Limited",
+    "w": 0.4,
+    "prev_w": 0.43,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Quality Power Electrical Equipments Limited",
+    "w": 0.38,
+    "prev_w": 0.0,
+    "chg": 685514.0,
+    "note": "New entry"
+   },
+   {
+    "name": "FSN E-Commerce Ventures Limited",
+    "w": 0.35,
+    "prev_w": 0.24,
+    "chg": 1000000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "SAGILITY LIMITED",
+    "w": 0.33,
+    "prev_w": 0.35,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Purple Style Labs Limited",
+    "w": 0.31,
+    "prev_w": 0.37,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Coforge Limited",
+    "w": 0.29,
+    "prev_w": 0.32,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Motherson Sumi Wiring India Limited",
+    "w": 0.29,
+    "prev_w": 0.27,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "MphasiS Limited",
+    "w": 0.28,
+    "prev_w": 0.33,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tata Consultancy Services Limited",
+    "w": 0.27,
+    "prev_w": 0.3,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Greenpanel Industries Limited",
+    "w": 0.23,
+    "prev_w": 0.23,
+    "chg": -7099.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "TBO Tek Limited",
+    "w": 0.21,
+    "prev_w": 0.24,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sundaram Clayton Limited",
+    "w": 0.17,
+    "prev_w": 0.19,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bosch Limited",
+    "w": 0.15,
+    "prev_w": 0.15,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "LG Electronics India Limited",
+    "w": 0.15,
+    "prev_w": 0.22,
+    "chg": -100000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "TD Power Systems Limited",
+    "w": 0.12,
+    "prev_w": 0.15,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Ratnamani Metals & Tubes Limited",
+    "w": 0.11,
+    "prev_w": 0.12,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Happy Forgings Limited",
+    "w": 0.08,
+    "prev_w": 0.0,
+    "chg": 127701.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Prudent Corporate Advisory Services Limited",
+    "w": 0.08,
+    "prev_w": 0.09,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kaynes Technology India Limited",
+    "w": 0.07,
+    "prev_w": 0.08,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Century Plyboards (India) Limited",
+    "w": 0.05,
+    "prev_w": 0.06,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Crizac Limited",
+    "w": 0.03,
+    "prev_w": 0.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   }
+  ]
+ },
+ "118883": {
+  "summary": "2 stocks added to, 4 reduced, 4 new, 5 exited; 43 stocks held; net stock buying -₹7.2 Cr.",
+  "rows": [
+   {
+    "name": "HDFC Bank Limited",
+    "w": 8.19,
+    "prev_w": 7.26,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "SIGMA ADVANCED SYSTEMS LIMITED",
+    "w": 8.08,
+    "prev_w": 8.18,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Divi's Laboratories Limited",
+    "w": 6.96,
+    "prev_w": 6.36,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ITC Limited",
+    "w": 5.38,
+    "prev_w": 5.65,
+    "chg": -70000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "ICICI Bank Limited",
+    "w": 4.63,
+    "prev_w": 4.33,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 3.42,
+    "prev_w": 3.56,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Reliance Industries Limited",
+    "w": 3.25,
+    "prev_w": 3.05,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 3.25,
+    "prev_w": 3.17,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Mahindra & Mahindra Limited",
+    "w": 3.14,
+    "prev_w": 2.86,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Samhi Hotels Limited",
+    "w": 3.08,
+    "prev_w": 3.26,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Park Medi World Limited",
+    "w": 3.06,
+    "prev_w": 3.15,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kotak Mahindra Bank Limited",
+    "w": 3.03,
+    "prev_w": 3.05,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "State Bank of India",
+    "w": 2.83,
+    "prev_w": 2.62,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Advit Jewels Limited",
+    "w": 2.75,
+    "prev_w": 3.42,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Skyways Air Services Limited",
+    "w": 2.68,
+    "prev_w": 2.76,
+    "chg": -141304.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Bajaj Holdings & Investment Limited",
+    "w": 2.61,
+    "prev_w": 2.37,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Ceigall India Limited",
+    "w": 2.59,
+    "prev_w": 3.03,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Linde India Limited",
+    "w": 2.3,
+    "prev_w": 2.14,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Ambika Cotton Mills Limited",
+    "w": 2.21,
+    "prev_w": 2.38,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Multi Commodity Exchange of India Limited",
+    "w": 2.19,
+    "prev_w": 1.93,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Power Grid Corporation of India Limited",
+    "w": 1.73,
+    "prev_w": 1.85,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "HCL Technologies Limited",
+    "w": 1.68,
+    "prev_w": 1.87,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Persistent Systems Limited",
+    "w": 1.57,
+    "prev_w": 1.68,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "GE Vernova T&D India Limited",
+    "w": 1.54,
+    "prev_w": 1.6,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Coal India Limited",
+    "w": 1.53,
+    "prev_w": 1.71,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Adani Power Limited",
+    "w": 1.52,
+    "prev_w": 1.04,
+    "chg": 108800.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Narayana Hrudayalaya Ltd.",
+    "w": 1.51,
+    "prev_w": 1.45,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Biocon Limited",
+    "w": 1.41,
+    "prev_w": 1.53,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Intellect Design Arena Limited",
+    "w": 1.1,
+    "prev_w": 1.09,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Pranav Constructions Limited",
+    "w": 0.96,
+    "prev_w": 1.2,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "UFLEX Limited",
+    "w": 0.87,
+    "prev_w": 0.0,
+    "chg": 62300.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Hyundai Motor India Limited",
+    "w": 0.79,
+    "prev_w": 0.86,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "CESC Limited",
+    "w": 0.77,
+    "prev_w": 0.0,
+    "chg": 254600.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Insolation Energy Limited",
+    "w": 0.76,
+    "prev_w": 0.85,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Steel Authority of India Limited",
+    "w": 0.64,
+    "prev_w": 0.49,
+    "chg": 50000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "UltraTech Cement Limited",
+    "w": 0.53,
+    "prev_w": 0.51,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Vedanta Power Limited",
+    "w": 0.49,
+    "prev_w": 0.53,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "NTPC Limited",
+    "w": 0.48,
+    "prev_w": 0.0,
+    "chg": 60559.0,
+    "note": "New entry"
+   },
+   {
+    "name": "A-One Steels India Limited",
+    "w": 0.48,
+    "prev_w": 0.86,
+    "chg": -43200.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "APL Apollo Tubes Limited",
+    "w": 0.47,
+    "prev_w": 0.0,
+    "chg": 12420.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Power Finance Corporation Limited",
+    "w": 0.38,
+    "prev_w": 0.4,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Veegaland Developers Limited",
+    "w": 0.31,
+    "prev_w": 0.63,
+    "chg": -89291.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Oswal Pumps Limited",
+    "w": 0.26,
+    "prev_w": 0.27,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   }
+  ]
+ },
+ "118275": {
+  "summary": "13 stocks added to, 20 reduced, 2 new, 1 exited; 91 stocks held; net stock buying -₹212.8 Cr.",
+  "rows": [
+   {
+    "name": "HDFC Bank Limited",
+    "w": 7.09,
+    "prev_w": 6.34,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ICICI Bank Limited",
+    "w": 6.74,
+    "prev_w": 7.01,
+    "chg": -640000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Bharti Airtel Limited",
+    "w": 4.17,
+    "prev_w": 4.32,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ETERNAL LIMITED",
+    "w": 2.98,
+    "prev_w": 3.22,
+    "chg": -700000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Bajaj Finance Limited",
+    "w": 2.94,
+    "prev_w": 2.91,
+    "chg": -100000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Larsen & Toubro Limited",
+    "w": 2.84,
+    "prev_w": 3.09,
+    "chg": -42500.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Reliance Industries Limited",
+    "w": 2.78,
+    "prev_w": 2.78,
+    "chg": -150000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Axis Bank Limited",
+    "w": 2.72,
+    "prev_w": 2.63,
+    "chg": 50000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "State Bank of India",
+    "w": 2.56,
+    "prev_w": 2.39,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Divi's Laboratories Limited",
+    "w": 2.21,
+    "prev_w": 2.0,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Infosys Limited",
+    "w": 2.06,
+    "prev_w": 2.33,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kotak Mahindra Bank Limited",
+    "w": 1.92,
+    "prev_w": 1.99,
+    "chg": -100000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Mahindra & Mahindra Limited",
+    "w": 1.85,
+    "prev_w": 2.29,
+    "chg": -268516.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "The Indian Hotels Company Limited",
+    "w": 1.65,
+    "prev_w": 1.8,
+    "chg": -175454.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Max Healthcare Institute Limited",
+    "w": 1.52,
+    "prev_w": 1.37,
+    "chg": 35000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Torrent Pharmaceuticals Limited",
+    "w": 1.48,
+    "prev_w": 1.49,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "JK Cement Limited",
+    "w": 1.41,
+    "prev_w": 1.32,
+    "chg": 17628.0,
+    "note": "Increased"
+   },
+   {
+    "name": "InterGlobe Aviation Limited",
+    "w": 1.41,
+    "prev_w": 1.38,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "TVS Motor Company Limited",
+    "w": 1.37,
+    "prev_w": 1.71,
+    "chg": -90901.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "TATA CONSUMER PRODUCTS LIMITED",
+    "w": 1.36,
+    "prev_w": 1.42,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cholamandalam Investment and Finance Company Limited",
+    "w": 1.36,
+    "prev_w": 1.44,
+    "chg": -77907.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Sun Pharmaceutical Industries Limited",
+    "w": 1.36,
+    "prev_w": 1.39,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "UltraTech Cement Limited",
+    "w": 1.28,
+    "prev_w": 1.25,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "UNO Minda Limited",
+    "w": 1.24,
+    "prev_w": 1.23,
+    "chg": -166923.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Samvardhana Motherson International Limited",
+    "w": 1.21,
+    "prev_w": 1.21,
+    "chg": 249999.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Lenskart Solutions Limited",
+    "w": 1.21,
+    "prev_w": 1.39,
+    "chg": -233980.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Tech Mahindra Limited",
+    "w": 1.14,
+    "prev_w": 1.21,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Affle 3i Limited",
+    "w": 1.12,
+    "prev_w": 0.99,
+    "chg": 38103.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Varun Beverages Limited",
+    "w": 1.08,
+    "prev_w": 1.09,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "ITC Limited",
+    "w": 1.06,
+    "prev_w": 0.56,
+    "chg": 2208606.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Hindustan Aeronautics Limited",
+    "w": 1.05,
+    "prev_w": 1.09,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Electronics Limited",
+    "w": 1.02,
+    "prev_w": 1.19,
+    "chg": -550000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "GE Vernova T&D India Limited",
+    "w": 1.01,
+    "prev_w": 1.04,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Vishal Mega Mart Limited",
+    "w": 0.99,
+    "prev_w": 0.94,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Max Financial Services Limited",
+    "w": 0.95,
+    "prev_w": 0.9,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Solar Industries India Limited",
+    "w": 0.93,
+    "prev_w": 0.98,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "FSN E-Commerce Ventures Limited",
+    "w": 0.93,
+    "prev_w": 1.02,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Billionbrains Garage Ventures Limited",
+    "w": 0.89,
+    "prev_w": 0.71,
+    "chg": 1000000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Multi Commodity Exchange of India Limited",
+    "w": 0.85,
+    "prev_w": 0.82,
+    "chg": -29096.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "NTPC Limited",
+    "w": 0.84,
+    "prev_w": 0.9,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Titan Company Limited",
+    "w": 0.81,
+    "prev_w": 0.86,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "KEI Industries Limited",
+    "w": 0.77,
+    "prev_w": 0.87,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Info Edge (India) Limited",
+    "w": 0.77,
+    "prev_w": 0.85,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hindustan Unilever Limited",
+    "w": 0.76,
+    "prev_w": 0.5,
+    "chg": 167645.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Biocon Limited",
+    "w": 0.75,
+    "prev_w": 0.76,
+    "chg": 200000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "HDFC Asset Management Company Limited",
+    "w": 0.72,
+    "prev_w": 0.9,
+    "chg": -98392.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Oberoi Realty Limited",
+    "w": 0.7,
+    "prev_w": 0.65,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Dixon Technologies (India) Limited",
+    "w": 0.69,
+    "prev_w": 0.65,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tata Consultancy Services Limited",
+    "w": 0.67,
+    "prev_w": 0.73,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "CG Power and Industrial Solutions Limited",
+    "w": 0.63,
+    "prev_w": 0.71,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Ather Energy Limited",
+    "w": 0.62,
+    "prev_w": 0.61,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Neuland Laboratories Limited",
+    "w": 0.61,
+    "prev_w": 0.0,
+    "chg": 41111.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Trent Limited",
+    "w": 0.6,
+    "prev_w": 0.62,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Meesho Limited",
+    "w": 0.6,
+    "prev_w": 0.58,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Vinati Organics Limited",
+    "w": 0.58,
+    "prev_w": 0.56,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Abbott India Limited",
+    "w": 0.57,
+    "prev_w": 0.59,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Delhivery Limited",
+    "w": 0.57,
+    "prev_w": 0.47,
+    "chg": 200000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Tata Steel Limited",
+    "w": 0.55,
+    "prev_w": 0.75,
+    "chg": -1000000.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "One 97 Communications Limited",
+    "w": 0.55,
+    "prev_w": 0.55,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Shriram Finance Limited",
+    "w": 0.53,
+    "prev_w": 0.74,
+    "chg": -331847.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Tata Motors Limited",
+    "w": 0.48,
+    "prev_w": 0.51,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Zetwerk Manufacturing Businesses Limited",
+    "w": 0.48,
+    "prev_w": 0.45,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Cummins India Limited",
+    "w": 0.47,
+    "prev_w": 0.55,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "WeWork India Management Limited",
+    "w": 0.45,
+    "prev_w": 0.46,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "MphasiS Limited",
+    "w": 0.43,
+    "prev_w": 0.41,
+    "chg": 51004.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Computer Age Management Services Limited",
+    "w": 0.41,
+    "prev_w": 0.53,
+    "chg": -234195.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Crompton Greaves Consumer Electricals Limited",
+    "w": 0.41,
+    "prev_w": 0.42,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Tata Power Company Limited",
+    "w": 0.4,
+    "prev_w": 0.48,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "K.P.R. Mill Limited",
+    "w": 0.4,
+    "prev_w": 0.41,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "PB Fintech Limited",
+    "w": 0.4,
+    "prev_w": 0.39,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Maruti Suzuki India Limited",
+    "w": 0.37,
+    "prev_w": 0.35,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "AU Small Finance Bank Limited",
+    "w": 0.35,
+    "prev_w": 0.33,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Radico Khaitan Limited",
+    "w": 0.31,
+    "prev_w": 0.3,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Jyothy Labs Limited",
+    "w": 0.3,
+    "prev_w": 0.31,
+    "chg": -118596.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "Mankind Pharma Limited",
+    "w": 0.3,
+    "prev_w": 0.31,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Piramal Pharma Limited",
+    "w": 0.27,
+    "prev_w": 0.09,
+    "chg": 1125000.0,
+    "note": "Increased"
+   },
+   {
+    "name": "Astral Limited",
+    "w": 0.22,
+    "prev_w": 0.26,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "SBI Life Insurance Company Limited",
+    "w": 0.22,
+    "prev_w": 0.22,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "APL Apollo Tubes Limited",
+    "w": 0.2,
+    "prev_w": 0.44,
+    "chg": -78138.0,
+    "note": "Decreased"
+   },
+   {
+    "name": "TBO Tek Limited",
+    "w": 0.2,
+    "prev_w": 0.0,
+    "chg": 185460.0,
+    "note": "New entry"
+   },
+   {
+    "name": "Aadhar Housing Finance Limited",
+    "w": 0.19,
+    "prev_w": 0.16,
+    "chg": 149789.0,
+    "note": "Increased"
+   },
+   {
+    "name": "PI Industries Limited",
+    "w": 0.15,
+    "prev_w": 0.22,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Persistent Systems Limited",
+    "w": 0.11,
+    "prev_w": 0.11,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Hindalco Industries Limited",
+    "w": 0.1,
+    "prev_w": 0.1,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Sona BLW Precision Forgings Limited",
+    "w": 0.1,
+    "prev_w": 0.1,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Shadowfax Technologies Limited",
+    "w": 0.09,
+    "prev_w": 0.09,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Bharat Forge Limited",
+    "w": 0.08,
+    "prev_w": 0.09,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "L&T Technology Services Limited",
+    "w": 0.07,
+    "prev_w": 0.08,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Premier Energies Limited",
+    "w": 0.07,
+    "prev_w": 0.08,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "KPIT Technologies Limited",
+    "w": 0.05,
+    "prev_w": 0.06,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   },
+   {
+    "name": "Kwality Wall's (India) Limited",
+    "w": 0.01,
+    "prev_w": 0.01,
+    "chg": 0.0,
+    "note": "Shares unchanged"
+   }
+  ]
+ }
+}

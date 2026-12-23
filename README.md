@@ -40,3 +40,12 @@ Growth estimates for the top holdings are our reading of management guidance, no
 
 ### Flexi Cap universe
 `data/raw/flexicap_universe.json` maps every direct-growth Flexi Cap fund (AMFI scheme code) to its name and multibagg.ai page. `scripts/nav.py` fetches NAVs for all of them; `scripts/multibagg.py` parses the saved pages in `data/raw/multibagg/`. To add a new fund: add it to the universe file, save its multibagg page as markdown, then run `nav.py`, `multibagg.py` and `build.py`.
+
+### Deep dive for every fund
+All 47 funds get the full holdings model (stage, normalized P/E, growth, street view, call signals, score, expected 3Y return):
+
+1. **Holdings**: `scripts/mb_holdings.py` parses the full portfolio and month activity embedded in each multibagg.ai fund page (raw HTML, fetched with Firecrawl) into `data/raw/holdings/<code>.json`.
+2. **Per-stock data**: TheWrap row-mode scans over every held stock (690 tickers, 8 figures per call). `scripts/thewrap_extract.py <session transcript.jsonl>` reads those answers back from the Claude Code session log into `data/raw/stocks_thewrap.csv`, and TheWrap's share-change tables into `data/raw/tw_portfolio_changes.json`.
+3. `scripts/build.py` scores each stock once, so the same stock gets the same numbers in every fund. HDFC's older StockScans pulls only fill fields the scan lacks, such as 52-week high, FII/DII flows, call tone and broker revisions. Concall guidance in `guidance_*.json` applies to that stock in every fund.
+
+Limits: share-by-share changes exist for HDFC plus 9 funds pulled from TheWrap (ICICI, Canara Robeco, Bandhan, Franklin, Taurus, DSP, Union, SBI, HSBC). Other funds show new entries only (activity `HELD` = change unknown). Foreign stocks, such as PPFAS's US holdings, are listed but not scored.

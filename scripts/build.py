@@ -2,18 +2,23 @@
 """Build the MF dashboard data model and the self-contained HTML page.
 
 Inputs (data/raw/):
-  portfolio_<fund>.csv  - holdings, weights and share changes (fund disclosure)
-  ratios_<fund>.csv     - per-stock metrics (StockScans getRatios)
-  guidance_<fund>.json  - condensed management guidance + our forward EPS growth estimate
-  funds.json            - fund registry (name, category, disclosure dates, exits)
-  thewrap_stage_street_<fund>.csv - TheWrap stage (weeks, confidence, momentum) + broker targets
-  thewrap_calls_<fund>.csv        - TheWrap earnings-call signals (tone, guidance, promises kept)
+  flexicap_universe.json - every Flexi Cap direct-growth fund (AMFI code -> name)
+  holdings/<code>.json   - full holdings + month activity from multibagg.ai (scripts/mb_holdings.py)
+  stocks_thewrap.csv     - TheWrap stage, valuation, growth, broker and call figures for every
+                           held stock (scripts/thewrap_extract.py)
+  tw_portfolio_changes.json - TheWrap share changes for the funds pulled stock by stock
+  funds.json             - hand-curated fund registry (HDFC: disclosure dates, exits)
+  portfolio_hdfc_flexi.csv, ratios_hdfc_flexi.csv, thewrap_*_hdfc_flexi.csv
+                         - the original HDFC pulls; they add fields (52w high, FII/DII flows,
+                           call tone, broker revisions) for stocks HDFC holds
+  guidance_*.json        - condensed management guidance + forward EPS growth estimate; applied
+                           to that stock in every fund that holds it
 
 Outputs:
   data/funds/<fund>.json - computed model per fund
   site/index.html        - dashboard with all fund models embedded
 """
-import csv, json, math, statistics, pathlib
+import csv, json, math, re, statistics, pathlib, datetime as dt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -23,9 +28,12 @@ SITE = ROOT / "site"
 NUM = ["mcap", "close", "sma10w", "sma30w", "sma40w", "gc", "crs26", "rs", "h52", "r6m", "r1y",
        "pe", "pe3", "pe5", "pe10", "indpe", "pb", "evebitda", "roe", "roce", "rev3", "pat3",
        "epsttm", "eps3", "patyoy", "de", "cfopat", "fii1y", "dii1y"]
-FIN_SECTORS = {"Banks", "Insurance", "Finance", "Financial Services"}
+FIN_SECTORS = {"Banks", "Insurance", "Finance", "Financial Services", "Stock/ Commodity Brokers"}
 # For cyclicals a low P/E vs history usually means peak earnings, not cheapness: no re-rating upside.
-CYCLICAL_SECTORS = {"Steel", "Refineries", "Cement", "Mining & Mineral products", "Trading"}
+CYCLICAL_SECTORS = {"Steel", "Refineries", "Cement", "Mining & Mineral products", "Trading",
+                    "Non Ferrous Metals", "Crude Oil & Natural Gas", "Sugar", "Paper"}
+HDFC = "hdfc_flexi"
+HDFC_CODE = "118955"
 
 
 def f(v):
@@ -92,32 +100,120 @@ def credibility_adjust(g, src, calls):
     return clamp(g, -5, 40), notes
 
 
-def build_fund(slug, meta):
-    port = list(csv.DictReader(open(RAW / f"portfolio_{slug}.csv")))
-    ratios = {row["tk"]: row for row in csv.DictReader(open(RAW / f"ratios_{slug}.csv"))}
-    guide = json.load(open(RAW / f"guidance_{slug}.json"))
-    tw = load_csv(RAW / f"thewrap_stage_street_{slug}.csv")
-    twc = load_csv(RAW / f"thewrap_calls_{slug}.csv")
-    total_w = sum(float(p["weight"]) for p in port)
+def norm_name(n):
+    n = (n or "").lower().replace("&", " and ")
+    n = re.sub(r"\b(limited|ltd|the|india|co|company|corporation|corp|inc)\b", " ", n)
+    return re.sub(r"[^a-z0-9]", "", n)
+
+
+def load_stocks():
+    """One record per NSE ticker, shared by every fund so the same stock scores the same.
+    TheWrap scan figures (Dec 22-23) win; the older HDFC pulls only fill fields the scan lacks."""
+    ratios = load_csv(RAW / f"ratios_{HDFC}.csv")
+    tw_old = load_csv(RAW / f"thewrap_stage_street_{HDFC}.csv")
+    calls_old = load_csv(RAW / f"thewrap_calls_{HDFC}.csv")
+    scan = load_csv(RAW / "stocks_thewrap.csv")
+    guide = {}
+    for gp in sorted(RAW.glob("guidance_*.json")):
+        guide.update(json.load(open(gp)))
+    sectors = {}
+    for hp in sorted((RAW / "holdings").glob("*.json")):
+        for h in json.load(open(hp))["holdings"]:
+            if h.get("nseSymbol") and h.get("industryName"):
+                sectors.setdefault(h["nseSymbol"], h["industryName"])
+    stocks = {}
+    for tk in set(ratios) | set(scan) | set(tw_old):
+        raw, sc, t, c = ratios.get(tk, {}), scan.get(tk, {}), dict(tw_old.get(tk, {})), dict(calls_old.get(tk, {}))
+        r = {k: f(raw.get(k)) for k in NUM}
+        for k in ("mcap", "rs", "pe", "pe3", "pe5", "roe", "eps3", "pat3", "rev3", "roce"):
+            if f(sc.get(k)) is not None:
+                r[k] = f(sc.get(k))
+        if sc:
+            t.update({k: sc.get(k, "") for k in ("tw_stage", "tw_weeks", "tw_conf", "brk_n", "brk_upside")})
+            c.update({k: sc.get(k, "") for k in ("growth_signal", "promises_kept")})
+        r["sector"] = sectors.get(tk) or raw.get("sector", "")
+        r["industry"] = raw.get("industry", "") or r["sector"]
+        r["tw_name"] = sc.get("name", "")
+        stocks[tk] = (r, t, c)
+    return stocks, guide
+
+
+def tw_changes_index(stocks, mb_hold):
+    """Name -> ticker index for TheWrap portfolio tables (which list company names only)."""
+    idx = {}
+    for tk, (r, _, _) in stocks.items():
+        if r["tw_name"]:
+            idx[norm_name(r["tw_name"])] = tk
+    for h in mb_hold:
+        if h.get("nseSymbol"):
+            for n in (h.get("companyName"), h.get("instrumentName")):
+                idx.setdefault(norm_name(n), h["nseSymbol"])
+    return idx
+
+
+def positions(slug, code, stocks):
+    """Holdings of one fund as dicts: tk, name, weight, value_cr, shares, chg_shares (None = unknown),
+    action, plus the exits list and a one-line month summary when TheWrap has one."""
+    if slug == HDFC:
+        out = []
+        for p in csv.DictReader(open(RAW / f"portfolio_{HDFC}.csv")):
+            chg, sh = int(p["chg_shares"]), int(p["shares"])
+            out.append({"tk": p["tk"], "name": p["name"], "weight": float(p["weight"]),
+                        "value_cr": float(p["value_cr"]), "shares": sh, "chg_shares": chg})
+        return out, None, None
+    d = json.load(open(RAW / "holdings" / f"{code}.json"))
+    merged = {}
+    for h in d["holdings"]:
+        if h["assetType"] not in ("Equity", "Foreign Equity") or not h.get("percHold"):
+            continue
+        tk = h.get("nseSymbol") or ("~" + (h.get("companyName") or h.get("instrumentName")))
+        m = merged.setdefault(tk, {"tk": tk, "name": h.get("companyName") or h.get("instrumentName"),
+                                   "weight": 0.0, "value_cr": 0.0, "shares": 0, "chg_shares": None,
+                                   "foreign": h["assetType"] == "Foreign Equity"})
+        m["weight"] += h["percHold"]
+        m["value_cr"] += h.get("mktValue") or 0
+        m["shares"] += int(h.get("noShares") or 0)
+    act_in = {a["tk"] for a in d["activity"] if a["act"] == "IN"}
+    exits = [{"tk": a["tk"], "name": a["name"], "value_cr": round(a.get("value") or 0)}
+             for a in d["activity"] if a["act"] == "OUT" and a.get("type") == "Equity"]
+    twc = json.load(open(RAW / "tw_portfolio_changes.json")).get(code, {})
+    if twc.get("rows"):
+        idx = tw_changes_index(stocks, d["holdings"])
+        for row in twc["rows"]:
+            tk = idx.get(norm_name(row["name"]))
+            if tk in merged and row["chg"] is not None and row["w"]:
+                merged[tk]["chg_shares"] = int(row["chg"])
+    for m in merged.values():
+        if m["chg_shares"] is None and m["tk"] in act_in:
+            m["chg_shares"] = m["shares"]  # new position: all shares bought this month
+    return list(merged.values()), exits, twc.get("summary")
+
+
+def build_fund(slug, meta, stocks, guide):
+    port, mb_exits, month_line = positions(slug, meta.get("code"), stocks)
+    total_w = sum(p["weight"] for p in port)
 
     holdings = []
     for p in port:
         tk = p["tk"]
-        raw = ratios.get(tk, {})
-        r = {k: f(raw.get(k)) for k in NUM}
-        r.update(tk=tk, name=p["name"], sector=raw.get("sector", ""), industry=raw.get("industry", ""))
-        r["weight"] = float(p["weight"])
-        r["value_cr"] = float(p["value_cr"])
-        r["shares"] = int(p["shares"])
-        r["chg_shares"] = int(p["chg_shares"])
-        prev = r["shares"] - r["chg_shares"]
-        r["chg_pct"] = None if prev <= 0 else round(100 * r["chg_shares"] / prev, 1)
-        r["action"] = ("NEW" if prev <= 0 else "ADD" if r["chg_shares"] > 0
-                       else "TRIM" if r["chg_shares"] < 0 else "HOLD")
+        base, t, c = stocks.get(tk, ({k: None for k in NUM}, {}, {}))
+        r = {k: base.get(k) for k in NUM}
+        r.update(tk=tk, name=p["name"], sector=base.get("sector") or ("Foreign equity" if p.get("foreign") else ""),
+                 industry=base.get("industry") or "")
+        r["weight"] = round(p["weight"], 3)
+        r["value_cr"] = round(p["value_cr"], 1)
+        r["shares"] = p["shares"]
+        r["chg_shares"] = p["chg_shares"]
+        if r["chg_shares"] is None:
+            r["chg_pct"], r["action"] = None, "HELD"  # disclosure gives no share change for this fund
+        else:
+            prev = r["shares"] - r["chg_shares"]
+            r["chg_pct"] = None if prev <= 0 else round(100 * r["chg_shares"] / prev, 1)
+            r["action"] = ("NEW" if prev <= 0 else "ADD" if r["chg_shares"] > 0
+                           else "TRIM" if r["chg_shares"] < 0 else "HOLD")
         # Stage: TheWrap's weekly Weinstein classification (NA where TheWrap has none)
-        t = tw.get(tk, {})
         r["stage"] = TW_STAGE.get(t.get("tw_stage", ""), "NA")
-        r["stage_weeks"] = int(t["tw_weeks"]) if t.get("tw_weeks") else None
+        r["stage_weeks"] = int(float(t["tw_weeks"])) if t.get("tw_weeks") else None
         r["stage_conf"] = t.get("tw_conf") or None
         r["momentum"] = t.get("tw_mom") or None
         # Street (sell-side) view from TheWrap broker-report digests
@@ -126,7 +222,6 @@ def build_fund(slug, meta):
         r["brk_target"] = f(t.get("brk_target"))
         r["brk_upside"] = f(t.get("brk_upside")) if r["brk_n"] else None
         r["brk_raised"] = int(f(t.get("brk_raised90")) or 0)
-        c = twc.get(tk, {})
         r["brk_cut"] = int(f(c.get("brk_cut90")) or 0)
         r["calls"] = {k: (c.get(k) or None) for k in ("tone", "guide_change", "margin_change", "growth_signal")}
         for k in ("guided_growth", "promises_kept", "profit_growth"):
@@ -172,7 +267,7 @@ def build_fund(slug, meta):
         rs = 10 * r["rs"] / 100 if r["rs"] is not None else 5
         val = (20 * clamp((50 - r["pe_gap"]) / 80, 0, 1)) if r["pe_gap"] is not None else 6
         gro = 20 * clamp(((r["g"] if r["g"] is not None else 5) + 5) / 35, 0, 1)
-        q = r["roe"] if r["fin"] else max(r["roe"] or -99, r["roce"] or -99)
+        q = (r["roe"] if r["roe"] is not None else -99) if r["fin"] else max(r["roe"] or -99, r["roce"] or -99)
         qual = 15 * clamp((q if q > -99 else 10) / 30, 0, 1)
         if r["brk_upside"] is not None:
             street = 11 * clamp((r["brk_upside"] + 10) / 40, 0, 1) + 4 * clamp((r["brk_raised"] - r["brk_cut"] + 4) / 8, 0, 1)
@@ -232,6 +327,9 @@ def build_fund(slug, meta):
     r1y, r1y_cov = wsum(lambda h: h["r1y"])
     ranked = sorted(holdings, key=lambda h: -h["weight"])
 
+    def rd(x, n=1):
+        return None if x is None else round(x, n)
+
     summary = {
         "listed_weight": round(total_w, 2),
         "n_stocks": len(holdings),
@@ -240,40 +338,67 @@ def build_fund(slug, meta):
         "stage_weights": stages,
         "stage2_share": round(100 * stages.get("S2", 0) / total_w, 1),
         "sector_weights": dict(sorted(sectors.items(), key=lambda kv: -kv[1])),
-        "pe": round(fund_pe, 1), "npe": round(fund_npe, 1), "pe_coverage": round(pe_cov, 1),
-        "pe_gap": round(100 * (fund_pe / fund_npe - 1), 1),
-        "g": round(g_avg, 1), "g_coverage": round(g_cov, 1),
-        "exp3y": round(exp_avg, 1), "exp_coverage": round(exp_cov, 1),
-        "roe": round(roe_avg, 1), "score": round(score_avg, 1),
-        "fii1y": round(fii, 2), "dii1y": round(dii, 2),
-        "near_high_share": round(near_high, 1),
-        "holdings_r1y": round(r1y, 1), "r1y_coverage": round(r1y_cov, 1),
+        "pe": rd(fund_pe), "npe": rd(fund_npe), "pe_coverage": round(pe_cov, 1),
+        "pe_gap": rd(100 * (fund_pe / fund_npe - 1)) if fund_pe and fund_npe else None,
+        "g": rd(g_avg), "g_coverage": round(g_cov, 1),
+        "exp3y": rd(exp_avg), "exp_coverage": round(exp_cov, 1),
+        "roe": rd(roe_avg), "score": rd(score_avg),
+        "fii1y": rd(fii, 2), "dii1y": rd(dii, 2),
+        "near_high_share": rd(near_high),
+        "holdings_r1y": rd(r1y), "r1y_coverage": round(r1y_cov, 1),
         "guidance_coverage": round(sum(h["weight"] for h in holdings if h["g_src"] == "guidance"), 1),
         "stage_src_coverage": round(tw_w, 1),
-        "s2_avg_weeks": round(s2_wk, 1) if s2_wk else None,
-        "street_upside": round(up_avg, 1) if up_avg is not None else None,
+        "s2_avg_weeks": rd(s2_wk),
+        "street_upside": rd(up_avg),
         "street_coverage": round(up_cov, 1),
-        "street_rev_net": round(rev_net, 2) if rev_net is not None else None,
+        "street_rev_net": rd(rev_net, 2),
         "tone_weights": tones,
-        "promises_kept": round(pk_avg, 1) if pk_avg is not None else None, "promises_coverage": round(pk_cov, 1),
+        "promises_kept": rd(pk_avg), "promises_coverage": round(pk_cov, 1),
+        "chg_known": round(sum(h["weight"] for h in holdings if h["action"] != "HELD"), 1),
     }
+    flow = lambda h: (h["chg_shares"] or 0) * (h["value_cr"] / h["shares"] if h["shares"] else 0)
     activity = {
         "new": [h["tk"] for h in holdings if h["action"] == "NEW"],
-        "adds": [h["tk"] for h in sorted(holdings, key=lambda h: -h["chg_shares"] * (h["close"] or 0)) if h["action"] == "ADD"][:10],
-        "trims": [h["tk"] for h in sorted(holdings, key=lambda h: h["chg_shares"] * (h["close"] or 0)) if h["action"] == "TRIM"][:10],
-        "exits": meta.get("exits", []),
+        "adds": [h["tk"] for h in sorted(holdings, key=lambda h: -flow(h)) if h["action"] == "ADD"][:10],
+        "trims": [h["tk"] for h in sorted(holdings, key=flow) if h["action"] == "TRIM"][:10],
+        "exits": meta.get("exits") if mb_exits is None else mb_exits,
+        "month": month_line,
     }
     return {"slug": slug, **{k: v for k, v in meta.items() if k != "exits"},
             "summary": summary, "activity": activity, "holdings": holdings}
 
 
+def registry():
+    """HDFC from funds.json, every other Flexi Cap fund from the universe + its holdings file."""
+    reg = json.load(open(RAW / "funds.json"))
+    reg[HDFC]["code"] = HDFC_CODE
+    uni = json.load(open(RAW / "flexicap_universe.json"))
+    for code, u in uni.items():
+        if code == HDFC_CODE or not (RAW / "holdings" / f"{code}.json").exists():
+            continue
+        d = json.load(open(RAW / "holdings" / f"{code}.json"))
+        # multibagg stores the IST month-end disclosure date as the previous day in UTC
+        as_of = (dt.date.fromisoformat(d["as_of"]) + dt.timedelta(days=1)).isoformat()
+        prev = (dt.date.fromisoformat(as_of).replace(day=1) - dt.timedelta(days=1)).isoformat()
+        eq = sum(h.get("mktValue") or 0 for h in d["holdings"] if h["assetType"] in ("Equity", "Foreign Equity"))
+        reg[f"mf{code}"] = {
+            "name": u["name"] + " Fund", "code": code, "amc": u["name"].split(" Flexi")[0],
+            "category": "Flexi Cap", "as_of": as_of, "prev_disclosure": prev,
+            "prices_as_of": "2026-12-22", "equity_value_cr": round(eq),
+            "sources": ["multibagg.ai fund page (full monthly holdings, new entries and exits)",
+                        "TheWrap stage, valuation, growth, broker and earnings-call figures"],
+        }
+    return reg
+
+
 def main():
-    registry = json.load(open(RAW / "funds.json"))
+    reg = registry()
+    stocks, guide = load_stocks()
     OUT.mkdir(parents=True, exist_ok=True)
     SITE.mkdir(parents=True, exist_ok=True)
     funds = []
-    for slug, meta in registry.items():
-        model = build_fund(slug, meta)
+    for slug, meta in reg.items():
+        model = build_fund(slug, meta, stocks, guide)
         json.dump(model, open(OUT / f"{slug}.json", "w"), indent=1, ensure_ascii=False)
         funds.append(model)
         s = model["summary"]
@@ -288,6 +413,7 @@ def main():
     if nav and mgrp.exists():
         mgr = json.load(open(mgrp))
         for code, fd in nav["funds"].items():
+            fd["slug"] = next((s for s, m in reg.items() if m.get("code") == code), None)
             if code in mgr:
                 fd["mgr"] = mgr[code]
     mbp = RAW / "multibagg.json"

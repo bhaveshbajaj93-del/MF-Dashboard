@@ -132,7 +132,7 @@ const STAGES = {
   NA:{label:"No TheWrap stage", short:"n/a", c:"var(--neutral)"}
 };
 const STAGE_ORDER = ["S2","S1","S3","S4","NA"];
-const CMP = {minHist: 3, t1: [7, -1], t2: [7, -1]};
+const CMP = {minHist: 3, t1: [7, -1], t2: [7, -1], t3: [8, -1]};
 let F = FUNDS[0], sortKey = "weight", sortDir = -1, selTk = null;
 
 const $ = (s,el=document)=>el.querySelector(s);
@@ -153,34 +153,44 @@ document.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]")
 /* ---------------- Overview ---------------- */
 function insights(){
   const s=F.summary, H=F.holdings, out=[];
-  const banks=H.filter(h=>h.sector==="Banks");
-  const bw=banks.reduce((a,h)=>a+h.weight,0);
-  const bS2=banks.filter(h=>h.stage==="S2");
-  out.push(`<b>Bank-heavy core:</b> banks are ${fmt(bw)}% of the fund (${banks.length} names). ${bS2.map(h=>h.name).join(", ")} are in Stage 2; ${banks.filter(h=>h.stage!=="S2").map(h=>h.name+" ("+STAGES[h.stage].short+")").join(", ")} are not.`);
-  const trims=F.activity.trims.slice(0,5).map(byTk).filter(Boolean);
-  const bankTrims=trims.filter(h=>h.sector==="Banks");
-  const bankAdd=F.activity.adds.map(byTk).find(h=>h&&h.sector==="Banks");
-  if(bankTrims.length>=2&&bankAdd) out.push(`<b>Rotation inside banks:</b> the manager trimmed ${bankTrims.map(h=>`${h.name} (1Y ${sgn(h.r1y,0)})`).join(", ")} and added ${(bankAdd.chg_shares/1e6).toFixed(1)}M shares of ${bankAdd.name} (1Y ${sgn(bankAdd.r1y,0)}, ${STAGES[bankAdd.stage].short}, P/E ${sgn(bankAdd.pe_gap,0)} vs normalized). That is a contrarian, valuation-led move toward the laggard${bankAdd.guidance?": "+esc(bankAdd.guidance.points[0])+".":"."}`);
+  const names=(l,f)=>l.map(f||(h=>h.name)).join(", ");
+  const rank=(key,dir=-1)=>{const v=FUNDS.map(f=>f.summary[key]).filter(x=>x!=null).sort((a,b)=>dir*(a-b));return s[key]==null?null:1+v.indexOf(s[key])};
+  out.push(`<b>Where it ranks among ${FUNDS.length} Flexi Cap funds (same model):</b> #${rank("exp3y")} on expected 3Y return (${fmt(s.exp3y)}% p.a.), #${rank("score")} on composite score (${fmt(s.score,0)}), #${rank("stage2_share")} on Stage 2 share, and #${rank("pe_gap",1)} on cheapness vs normalized P/E (gap ${sgn(s.pe_gap)}).`);
+  const [sec,sw]=Object.entries(s.sector_weights)[0]||[];
+  if(sec){const L=H.filter(h=>h.sector===sec).sort((a,b)=>b.weight-a.weight),y=L.filter(h=>h.stage==="S2"),n=L.filter(h=>h.stage!=="S2");
+    out.push(`<b>Largest sector: ${esc(sec)}</b> at ${fmt(sw)}% (${L.length} names). ${y.length?`In Stage 2: ${names(y.slice(0,6))}${y.length>6?" …":""}.`:"None of them is in Stage 2."} ${n.length?`Not in Stage 2: ${names(n.slice(0,5),h=>h.name+" ("+STAGES[h.stage].short+")")}.`:""}`)}
+  const known=s.chg_known||0;
+  if(known>=50){
+    const add=F.activity.adds.slice(0,4).map(byTk).filter(Boolean), trim=F.activity.trims.slice(0,4).map(byTk).filter(Boolean);
+    out.push(`<b>Last month's trades:</b> biggest adds by value ${names(add,h=>`${h.name} (${sgn(h.chg_pct,0)}, ${STAGES[h.stage].short})`)||"none"}; biggest trims ${names(trim,h=>`${h.name} (${sgn(h.chg_pct,0)}, ${STAGES[h.stage].short})`)||"none"}.${F.activity.month?` TheWrap summary: ${esc(F.activity.month)}`:""}`);
+  } else {
+    out.push(`<b>Last month's trades:</b> share-by-share changes are not in our sources for this fund, so the Activity column only flags new entries.${F.activity.month?` TheWrap summary: ${esc(F.activity.month)}`:""}`);
+  }
   const s4=H.filter(h=>h.stage==="S4").sort((a,b)=>b.weight-a.weight);
-  out.push(`<b>Stage 4 is a large block:</b> ${fmt(s.stage_weights.S4||0)}% of the fund is in Stage 4 on TheWrap, led by ${s4.slice(0,4).map(h=>`${h.name} (${h.stage_weeks}w${h.momentum?", momentum "+h.momentum.toLowerCase():""})`).join(", ")}. Several of these have strong recent momentum, so watch for them to move into Stage 1/2.`);
+  if((s.stage_weights.S4||0)>=10) out.push(`<b>Stage 4 block:</b> ${fmt(s.stage_weights.S4)}% of the fund is in Stage 4 on TheWrap, led by ${names(s4.slice(0,4),h=>`${h.name} (${h.stage_weeks}w)`)}. Stage 4 names have tended to lag until they base out (Stage 1).`);
   const fresh=H.filter(h=>h.stage==="S2"&&h.stage_weeks!=null&&h.stage_weeks<=3&&h.weight>=1).sort((a,b)=>b.weight-a.weight);
-  if(fresh.length) out.push(`<b>Young Stage 2 moves:</b> the average Stage 2 holding is only ${fmt(s.s2_avg_weeks,0)} weeks into its advance. Fresh breakouts (≤3 weeks): ${fresh.map(h=>`${h.name} (${h.stage_weeks}w)`).join(", ")}. Early-stage advances leave more runway than mature ones, but they are also the most likely to fail.`);
+  if(fresh.length) out.push(`<b>Young Stage 2 moves:</b> the average Stage 2 holding is ${fmt(s.s2_avg_weeks,0)} weeks into its advance. Fresh breakouts (≤3 weeks): ${names(fresh,h=>`${h.name} (${h.stage_weeks}w)`)}. Early advances leave more runway but fail more often.`);
   const up=H.filter(h=>h.brk_upside!=null&&h.weight>=1);
-  const hiUp=[...up].sort((a,b)=>b.brk_upside-a.brk_upside).slice(0,4), loUp=[...up].sort((a,b)=>a.brk_upside-b.brk_upside).slice(0,4);
-  out.push(`<b>Street targets imply ${sgn(s.street_upside)} over 12 months</b> (weighted median broker target, ${fmt(s.street_coverage,0)}% covered). Most upside: ${hiUp.map(h=>`${h.name} ${sgn(h.brk_upside,0)}`).join(", ")}. Already at or above target: ${loUp.map(h=>`${h.name} ${sgn(h.brk_upside,0)}`).join(", ")}. ${hiUp.filter(h=>h.stage==="S4").length>=2?"The high-upside names are mostly in Stage 4, so analysts and the tape disagree there.":""}`);
-  const neg=H.filter(h=>h.calls&&(h.calls.tone==="Negative"||h.calls.guide_change==="Cut")).sort((a,b)=>b.weight-a.weight);
-  const lowPk=H.filter(h=>h.calls&&h.calls.promises_kept!=null&&h.calls.promises_kept<60&&h.weight>=1).sort((a,b)=>b.weight-a.weight);
-  out.push(`<b>Management calls are upbeat:</b> ${fmt(s.tone_weights.Positive||0,0)}% of the fund had a positive tone on the latest call, and weighted promises kept is ${fmt(s.promises_kept,0)}%. Negative tone or guidance cuts: ${neg.slice(0,5).map(h=>h.name).join(", ")||"none"}. Low follow-through (&lt;60% of due promises kept): ${lowPk.map(h=>`${h.name} ${fmt(h.calls.promises_kept,0)}%`).join(", ")||"none"}. Their growth is haircut.`);
+  if(up.length>=4){const hi=[...up].sort((a,b)=>b.brk_upside-a.brk_upside).slice(0,4), lo=[...up].sort((a,b)=>a.brk_upside-b.brk_upside).slice(0,4);
+    out.push(`<b>Street targets imply ${sgn(s.street_upside)} over 12 months</b> (weighted median broker target, ${fmt(s.street_coverage,0)}% covered). Most upside: ${names(hi,h=>`${h.name} ${sgn(h.brk_upside,0)}`)}. Least: ${names(lo,h=>`${h.name} ${sgn(h.brk_upside,0)}`)}. ${hi.filter(h=>h.stage==="S4").length>=2?"Most high-upside names are in Stage 4, so analysts and price trend disagree there.":""}`)}
+  const sig=k=>H.filter(h=>h.calls?.growth_signal===k).reduce((a,h)=>a+h.weight,0);
+  const upW=sig("Accelerating")+sig("Turning up"), dnW=sig("Slowing")+sig("Turning down");
+  const lowPk=H.filter(h=>h.calls?.promises_kept!=null&&h.calls.promises_kept<60&&h.weight>=1).sort((a,b)=>b.weight-a.weight);
+  out.push(`<b>Earnings calls:</b> ${fmt(upW,0)}% of the fund sits in companies whose growth trend on the latest call is accelerating or turning up, ${fmt(dnW,0)}% slowing or turning down. Weighted promises kept: ${fmt(s.promises_kept,0)}%. Low follow-through (&lt;60%): ${names(lowPk,h=>`${h.name} ${fmt(h.calls.promises_kept,0)}%`)||"none"}; their growth estimate is haircut.`);
   const mb=navOf(F)?.mb;
-  if(mb){const vb=mb.vs_benchmark||{},ca=mb.cat_avg||{},fr=mb.fund_ret||{};const oth=Object.entries(mb.alloc||{}).filter(([k,v])=>!/^Equity$|Repo|Net CA|T Bills|Cash|Govt/.test(k)&&v>=0.3);
-    out.push(`<b>Benchmark-relative record (multibagg.ai):</b> vs ${esc(mb.benchmark||"its benchmark")} the fund is ${["1Y","3Y","5Y"].filter(p=>vb[p]).map(p=>`${sgn(vb[p].diff)} over ${p}`).join(", ")}; vs the mean of all ${Object.keys(NAV.funds).length} Flexi Cap funds it is ${[["1Y","r1y"],["3Y","r3y"],["5Y","r5y"]].map(([p,k])=>{const n=navOf(F),v=Object.values(NAV.funds).map(x=>x[k]).filter(x=>x!=null);if(n[k]==null||!v.length)return"";const m=v.reduce((a,b)=>a+b,0)/v.length,r=1+v.filter(x=>x>n[k]).length;return `${sgn(100*(n[k]-m))} (${p}, #${r} of ${v.length})`}).filter(Boolean).join(", ")} a year. Portfolio turnover is ${fmt(mb.turnover,1)}%, so the manager mostly holds, and R² ${fmt(mb.r2,2)} means returns still track the index closely. ${oth.length?`Outside listed equity: ${oth.map(([k,v])=>`${esc(k)} ${fmt(v,2)}%`).join(", ")} (not in the stock model).`:""} Managers: ${fmt(mb.n_mgr,0)}, longest tenure ${fmt(mb.ten_long,1)} yrs, so most of the 3Y/5Y record predates the current team.`)}
-  out.push(`<b>Valuation is neutral, not cheap:</b> weighted P/E ${fmt(s.pe)} vs normalized ${fmt(s.npe)} (gap ${sgn(s.pe_gap)}), covering ${fmt(s.pe_coverage,0)}% of the fund. Banks at 15-20x offset expensive pharma/healthcare.`);
-  out.push(`<b>Trend health:</b> ${fmt(s.stage2_share,0)}% of equity is in Stage 2 (TheWrap) and ${fmt(s.near_high_share,0)}% sits within 10% of its 52-week high.`);
+  if(mb){const vb=mb.vs_benchmark||{};const oth=Object.entries(mb.alloc||{}).filter(([k,v])=>!/^Equity$|Repo|Net CA|T Bills|Cash|Govt/.test(k)&&v>=0.3);
+    const vc=[["1Y","r1y"],["3Y","r3y"],["5Y","r5y"]].map(([p,k])=>{const n=navOf(F),v=Object.values(NAV.funds).map(x=>x[k]).filter(x=>x!=null);if(n[k]==null||!v.length)return"";const m=v.reduce((a,b)=>a+b,0)/v.length,r=1+v.filter(x=>x>n[k]).length;return `${sgn(100*(n[k]-m))} (${p}, #${r} of ${v.length})`}).filter(Boolean).join(", ");
+    const vbs=["1Y","3Y","5Y"].filter(p=>vb[p]).map(p=>`${sgn(vb[p].diff)} over ${p}`).join(", ");
+    out.push(`<b>Track record:</b> ${vbs?`vs ${esc(mb.benchmark||"its benchmark")} the fund is ${vbs}; `:""}${vc?`vs the Flexi Cap mean it is ${vc} a year. `:""}${mb.turnover!=null?`Turnover ${fmt(mb.turnover,1)}% (${mb.turnover<30?"mostly buy-and-hold":mb.turnover<80?"moderate trading":"active trading"}). `:""}${mb.r2!=null?`R² ${fmt(mb.r2,2)} (${mb.r2>=0.85?"tracks the index closely":"differs meaningfully from the index"}). `:""}${oth.length?`Outside listed Indian equity: ${oth.map(([k,v])=>`${esc(k)} ${fmt(v,2)}%`).join(", ")}. `:""}${mb.ten_long!=null&&mb.ten_long<5?`Longest tenure on the current team is ${fmt(mb.ten_long,1)} yrs, so much of the 5Y record predates it.`:""}`)}
+  const vword=s.pe_gap==null?"":s.pe_gap<-10?"cheap against its own history":s.pe_gap>10?"rich against its own history":"close to its own history";
+  out.push(`<b>Valuation is ${vword}:</b> weighted P/E ${fmt(s.pe)} vs normalized ${fmt(s.npe)} (gap ${sgn(s.pe_gap)}), covering ${fmt(s.pe_coverage,0)}% of the fund.`);
   const rich=H.filter(h=>h.pe_gap!=null&&h.weight>=0.5).sort((a,b)=>b.pe_gap-a.pe_gap).slice(0,3);
   const cheap=H.filter(h=>h.pe_gap!=null&&h.weight>=0.5).sort((a,b)=>a.pe_gap-b.pe_gap).slice(0,3);
-  out.push(`<b>Richest vs own history:</b> ${rich.map(h=>`${h.name} (${sgn(h.pe_gap,0)})`).join(", ")}. <b>Cheapest:</b> ${cheap.map(h=>`${h.name} (${sgn(h.pe_gap,0)}${h.cyclical?", cyclical":""})`).join(", ")}.`);
-  out.push(`<b>Smart-money flows:</b> over the last year, FIIs cut their stake in this fund's stocks by ${fmt(Math.abs(s.fii1y),1)} pp (weighted) while DIIs added ${fmt(s.dii1y,1)} pp, so domestic flows are carrying these names.`);
-  out.push(`<b>New bets:</b> ${F.activity.new.map(t=>byTk(t)?.name).filter(Boolean).join(", ")}. <b>Exited:</b> ${F.activity.exits.map(x=>x.name).join(", ")||"none"}.`);
+  if(rich.length) out.push(`<b>Richest vs own history:</b> ${names(rich,h=>`${h.name} (${sgn(h.pe_gap,0)})`)}. <b>Cheapest:</b> ${names(cheap,h=>`${h.name} (${sgn(h.pe_gap,0)}${h.cyclical?", cyclical":""})`)}.`);
+  if(s.fii1y!=null&&s.near_high_share!=null&&F.slug==="hdfc_flexi") out.push(`<b>Flows and highs:</b> FII stake change ${sgn(s.fii1y,1," pp")}, DII ${sgn(s.dii1y,1," pp")} over a year (weighted); ${fmt(s.near_high_share,0)}% of equity is within 10% of its 52-week high.`);
+  const fx=H.filter(h=>h.sector==="Foreign equity");
+  if(fx.length) out.push(`<b>Foreign stocks:</b> ${names(fx,h=>`${h.name} ${fmt(h.weight,2)}%`)}. TheWrap covers Indian listings only, so these are unscored and excluded from P/E and growth.`);
+  out.push(`<b>New bets:</b> ${F.activity.new.map(t=>byTk(t)?.name).filter(Boolean).join(", ")||"none"}. <b>Exited:</b> ${F.activity.exits.map(x=>x.name).join(", ")||(known>=50||F.slug==="hdfc_flexi"?"none":"not listed in our sources")}.`);
   return out;
 }
 function renderOverview(){
@@ -193,7 +203,7 @@ function renderOverview(){
     ["Composite score",fmt(s.score,0)+" / 100","trend, RS, valuation, growth, quality, street"],
     ["Concentration",fmt(s.top10,0)+"%",`top 10 · top 20 = ${fmt(s.top20,0)}% · ${s.n_stocks} stocks`],
     ["Street upside (12M)",sgn(s.street_upside),`median broker targets · ${fmt(s.street_coverage,0)}% covered · net revisions ${sgn(s.street_rev_net,1,"")}/stock`],
-    ["Earnings-call tone",fmt(s.tone_weights.Positive||0,0)+"% positive",`promises kept ${fmt(s.promises_kept,0)}% (weighted) · ROE ${fmt(s.roe)}%`],
+    ["Earnings-call trend",fmt(F.holdings.filter(h=>["Accelerating","Turning up"].includes(h.calls?.growth_signal)).reduce((a,h)=>a+h.weight,0),0)+"% improving",`growth accelerating or turning up on the latest call · promises kept ${fmt(s.promises_kept,0)}% · ROE ${fmt(s.roe)}%`],
   ];
   const sw=Object.entries(s.sector_weights);
   const maxS=sw[0][1];
@@ -214,10 +224,10 @@ function renderOverview(){
   </div>
   ${trackRecord()}
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h2>Biggest adds &amp; new entries</h2><div class="hint">vs ${F.prev_disclosure} disclosure · % change in shares held</div>
+    <div class="card"><h2>Biggest adds &amp; new entries</h2><div class="hint">vs ${F.prev_disclosure} disclosure · % change in shares held${(F.summary.chg_known||0)<50?" · share changes not disclosed in our sources for this fund; new entries only":""}</div>
       <table><thead><tr><th>Stock</th><th>Δ shares</th><th>Weight</th><th>Stage</th></tr></thead><tbody>${act(F.activity.new,"new")}${act(F.activity.adds,"add")}</tbody></table></div>
     <div class="card"><h2>Biggest trims &amp; exits</h2><div class="hint">Ranked by ₹ value sold</div>
-      <table><thead><tr><th>Stock</th><th>Δ shares</th><th>Weight</th><th>Stage</th></tr></thead><tbody>${act(F.activity.trims,"trim")}${F.activity.exits.map(x=>`<tr><td>${esc(x.name)}</td><td>EXIT</td><td>0%</td><td class="muted">sold ≈ ₹${x.value_cr} cr</td></tr>`).join("")}</tbody></table></div>
+      <table><thead><tr><th>Stock</th><th>Δ shares</th><th>Weight</th><th>Stage</th></tr></thead><tbody>${act(F.activity.trims,"trim")}${!F.activity.trims.length&&!F.activity.exits.length?`<tr style="cursor:default"><td colspan="4" class="muted">${(F.summary.chg_known||0)<50?"Trims and exits are not in our sources for this fund."+(F.activity.month?" TheWrap: "+esc(F.activity.month):""):"No trims or exits last month."}</td></tr>`:""}${F.activity.exits.map(x=>`<tr><td>${esc(x.name)}</td><td>EXIT</td><td>0%</td><td class="muted">sold ≈ ₹${x.value_cr} cr</td></tr>`).join("")}</tbody></table></div>
   </div>`;
   bindRows("#t-overview");
   bindNav();
@@ -293,7 +303,7 @@ function trackRecord(){
 
 /* ---------------- Holdings table ---------------- */
 const COLS=[
- ["name","Stock",h=>esc(h.name)],["weight","Wt %",h=>fmt(h.weight,2)],["action","Activity",h=>h.action==="HOLD"?'<span class="muted">hold</span>':h.action==="NEW"?"NEW":`<span class="${cls(h.chg_shares)}">${sgn(h.chg_pct,0)}</span>`],
+ ["name","Stock",h=>esc(h.name)],["weight","Wt %",h=>fmt(h.weight,2)],["action","Activity",h=>h.action==="HOLD"?'<span class="muted">hold</span>':h.action==="HELD"?'<span class="muted" data-tip="Share change not in our sources for this fund">—</span>':h.action==="NEW"?"NEW":`<span class="${cls(h.chg_shares)}">${sgn(h.chg_pct,0)}</span>`],
  ["stage","Stage",h=>hchip(h)],["rs","RS",h=>fmt(h.rs,0)],["h52","Off 52W high",h=>fmt(h.h52,1,"%")],["r1y","1Y",h=>`<span class="${cls(h.r1y)}">${sgn(h.r1y,0)}</span>`],
  ["pe","P/E",h=>fmt(h.pe)],["npe","Norm. P/E",h=>fmt(h.npe)],["pe_gap","vs norm.",h=>`<span class="${cls(h.pe_gap==null?null:-h.pe_gap)}">${sgn(h.pe_gap,0)}</span>`],
  ["roe","ROE",h=>fmt(h.roe,1,"%")],["g","Est. g",h=>fmt(h.g,0,"%")+(h.g_src==="guidance"?" ●":"")],["exp3y","Exp. 3Y",h=>`<span class="${cls(h.exp3y)}">${fmt(h.exp3y,1,"%")}</span>`],["brk_upside","Street ↑",h=>h.brk_upside==null?"—":`<span class="${cls(h.brk_upside)}" data-tip="${h.brk_n} brokers · median target ₹${h.brk_target}<br>targets raised ${h.brk_raised} / cut ${h.brk_cut} in 90 days">${sgn(h.brk_upside,0)}</span>`],["tone","Call tone",h=>h.calls&&h.calls.tone?`<span class="${h.calls.tone==="Positive"?"pos":h.calls.tone==="Negative"?"neg":"muted"}">${h.calls.tone}</span>`:"—"],["score","Score",h=>fmt(h.score,0)]
@@ -305,7 +315,7 @@ function renderHoldings(){
      <input id="q" placeholder="Search stock…" style="width:200px">
      <select id="fSector"><option value="">All sectors</option>${sectors.map(s=>`<option>${esc(s)}</option>`).join("")}</select>
      <select id="fStage"><option value="">All stages</option>${STAGE_ORDER.map(k=>`<option value="${k}">${STAGES[k].label}</option>`).join("")}</select>
-     <select id="fAct"><option value="">All activity</option><option>NEW</option><option>ADD</option><option>TRIM</option><option>HOLD</option></select>
+     <select id="fAct"><option value="">All activity</option><option>NEW</option><option>ADD</option><option>TRIM</option><option>HOLD</option><option value="HELD">HELD (change unknown)</option></select>
      <span class="sub" id="hCount"></span>
    </div>
    <div class="tbl-wrap"><table><thead><tr>${COLS.map(c=>`<th data-k="${c[0]}">${c[1]}</th>`).join("")}</tr></thead><tbody id="hBody"></tbody></table></div>
@@ -342,7 +352,7 @@ function renderDeep(){
   <div class="filters"><select id="stockSel">${opts.map(o=>`<option value="${o.tk}" ${o.tk===selTk?"selected":""}>${esc(o.name)} · ${fmt(o.weight,2)}%</option>`).join("")}</select>
    <span class="sub">${esc(h.sector)} · ${esc(h.industry)} · NSE:${h.tk}</span></div>
   <div class="grid g4">
-   <div class="card tile"><div class="lbl">Weight in fund</div><div class="val">${fmt(h.weight,2)}%</div><div class="ctx">₹${h.value_cr.toLocaleString("en-IN")} cr · ${h.action==="HOLD"?"unchanged":h.action+" "+sgn(h.chg_pct,0)} last month</div></div>
+   <div class="card tile"><div class="lbl">Weight in fund</div><div class="val">${fmt(h.weight,2)}%</div><div class="ctx">₹${h.value_cr.toLocaleString("en-IN")} cr · ${h.action==="HOLD"?"unchanged last month":h.action==="HELD"?"share change not disclosed in our sources":h.action==="NEW"?"new last month":h.action+" "+sgn(h.chg_pct,0)+" last month"}</div></div>
    <div class="card tile"><div class="lbl">Trend stage</div><div class="val" style="font-size:20px">${chip(h.stage)}</div><div class="ctx">${h.stage_weeks!=null?`${h.stage_weeks} wks · ${esc(h.stage_conf||"")}`:"no TheWrap stage"}${h.momentum?" · momentum "+esc(h.momentum):""}<br>RS ${fmt(h.rs,0)}/100</div></div>
    <div class="card tile"><div class="lbl">P/E vs normalized</div><div class="val">${fmt(h.pe)} <span class="muted" style="font-size:16px">/ ${fmt(h.npe)}</span></div><div class="ctx">${h.pe_gap==null?"not meaningful (loss or extreme P/E)":sgn(h.pe_gap,0)+" vs own history"}${h.cyclical?" · cyclical: no re-rating credit":""}</div></div>
    <div class="card tile"><div class="lbl">Expected 3Y return</div><div class="val ${cls(h.exp3y)}">${fmt(h.exp3y,1,"%")}</div><div class="ctx">g ${fmt(h.g,1)}% (${h.g_src}) ${h.rerate!=null?"· P/E drift "+sgn(h.rerate,1)+"/yr":""}${h.brk_upside!=null?`<br>Street 12M: ${sgn(h.brk_upside,0)} (${h.brk_n} brokers)`:""}</div></div>
@@ -437,7 +447,7 @@ function renderCompare(){
   const short=x=>x.months!=null&&x.months<60;
   const rs=(x,txt)=>short(x)&&txt!=="—"?`<span class="muted" data-tip="Based on ${x.months} months, not 5 years: not comparable with older funds">${txt}†</span>`:txt;
   const diffC=d=>d==null?'<span class="muted">—</span>':`<span style="color:${d>=0?"var(--good-text)":"var(--critical-text)"}">${sgn(d)}</span>`;
-  const T1=[["Fund",x=>`${esc(x.name)}${x.slug?' <span class="pill">loaded</span>':""}`,x=>x.name],
+  const T1=[["Fund",x=>`${esc(x.name)}${x.slug===F.slug?' <span class="pill">selected</span>':""}`,x=>x.name],
     ["History",x=>`${fmt(x.hist,1)} yrs`,x=>x.hist],
     ["AUM ₹cr",x=>{const v=x.mgr?.aum_cr??x.mb?.aum;return v!=null?Math.round(v).toLocaleString("en-IN"):"—"},x=>x.mgr?.aum_cr??x.mb?.aum],
     ["TER",x=>{const v=x.mgr?.ter??x.mb?.ter;return v!=null?v.toFixed(2)+"%":"—"},x=>x.mgr?.ter??x.mb?.ter],
@@ -461,8 +471,8 @@ function renderCompare(){
     ["Cash & debt",x=>x.mb?fmt(grp(x,CASH),1)+"%":"—",x=>x.mb?grp(x,CASH):null],
     ["Managers",x=>fmt(x.mb?.n_mgr,0),x=>x.mb?.n_mgr],["Longest tenure",x=>x.mb?.ten_long!=null?fmt(x.mb.ten_long,1)+" yrs":"—",x=>x.mb?.ten_long],
     ["Other assets",otherA,x=>x.mb?Object.entries(x.mb.alloc||{}).filter(([k])=>k!=="Equity"&&!CASH.test(k)).reduce((a,[,v])=>a+v,0):null]];
-  const sortRows=(cols,st)=>{const f=cols[st[0]][2];return [...peers].sort((a,b)=>{const x=f(a),y=f(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*st[1]})};
-  const tbl=(id,cols,st,extra="")=>`<div class="tbl-wrap"><table id="${id}"><thead><tr>${cols.map((c,i)=>`<th data-i="${i}" class="${st[0]===i?"sorted":""}" style="cursor:pointer" title="Sort">${c[0]}${st[0]===i?(st[1]<0?" ↓":" ↑"):""}</th>`).join("")}</tr></thead><tbody>${sortRows(cols,st).map(x=>`<tr style="cursor:default${x.slug?";background:var(--surface-2,rgba(51,140,237,.06))":""}">${cols.map(c=>`<td>${c[1](x)}</td>`).join("")}</tr>`).join("")}${extra}</tbody></table></div>`;
+  const sortRows=(cols,st,rows=peers)=>{const f=cols[st[0]][2];return [...rows].sort((a,b)=>{const x=f(a),y=f(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*st[1]})};
+  const tbl=(id,cols,st,extra="",rows=peers)=>`<div class="tbl-wrap"><table id="${id}"><thead><tr>${cols.map((c,i)=>`<th data-i="${i}" class="${st[0]===i?"sorted":""}" style="cursor:pointer" title="Sort">${c[0]}${st[0]===i?(st[1]<0?" ↓":" ↑"):""}</th>`).join("")}</tr></thead><tbody>${sortRows(cols,st,rows).map(x=>`<tr ${x.slug?`data-fund="${x.slug}" `:""}style="cursor:${x.slug?"pointer":"default"}${x.slug===F.slug?";background:var(--surface-2,rgba(51,140,237,.10))":""}">${cols.map(c=>`<td>${c[1](x)}</td>`).join("")}</tr>`).join("")}${extra}</tbody></table></div>`;
   const filt=`<div class="hint" style="margin:6px 0 8px">Show funds with at least <select id="cmpHist">${[[0,"any history (all "+all.length+")"],[1,"1 year"],[3,"3 years"],[5,"5 years"]].map(([v,l])=>`<option value="${v}"${CMP.minHist===v?" selected":""}>${l}</option>`).join("")}</select> of history · showing ${peers.length} · click a column to sort</div>`;
   const catRow=`<tr style="cursor:default"><td class="muted">Category mean (all ${all.length} funds with that history)</td><td colspan="5"></td>${["r1y","r3y","r5y"].map(k=>`<td class="muted" data-tip="${cat[k]?cat[k].n+" funds":""}">${cat[k]?pct(cat[k].v):"—"}</td>`).join("")}<td colspan="8"></td></tr><tr style="cursor:default"><td class="muted">${esc(NAV?.benchmark.name||"")}</td><td colspan="5"></td><td>${pct(NAV?.benchmark.r1y)}</td><td>${pct(NAV?.benchmark.r3y)}</td><td>${pct(NAV?.benchmark.r5y)}</td><td colspan="8"></td></tr>`;
   const peerHtml=NAV?`<div class="card" style="margin-bottom:16px"><h2>Flexi Cap category · track record · ${all.length} funds</h2><div class="hint">Every direct-growth Flexi Cap fund on AMFI (via mfapi.in), NAVs to ${all[0].nav_date}; risk stats use up to 5 years of monthly returns vs the Nifty 500 index fund proxy; risk-free ${(NAV.rf*100).toFixed(1)}%. Green = top quartile of the category, red = bottom quartile.</div>${filt}
@@ -471,11 +481,28 @@ function renderCompare(){
   const mbHtml=NAV?`<div class="card" style="margin-bottom:16px"><h2>Style, benchmark-relative returns & asset mix</h2><div class="hint">Turnover, R², asset mix, team size and benchmark-relative returns from multibagg.ai fund pages (Dec 22-23, 2026). "vs bench" = fund minus its own benchmark TRI (multibagg). "vs category" = fund minus the mean of all Flexi Cap funds with that much history, both from the same-day AMFI NAVs (1Y ${pct(cat.r1y?.v)}, 3Y ${pct(cat.r3y?.v)}, 5Y ${pct(cat.r5y?.v)}). Annualised for 3Y/5Y, percentage points.</div>
    ${tbl("cmpT2",T2,CMP.t2)}
    <p class="note" style="margin-top:10px">"vs bench" is blank for the funds benchmarked to the BSE 500 TRI, because multibagg does not publish that index's returns; use "vs category" for those. Turnover is a portfolio-churn ratio: low means a buy-and-hold book; very high values usually mean arbitrage or a fund that is still investing its launch money. "Other assets" (foreign stocks, REITs, InvITs, stock futures) are not modelled by the stock-level score. Cash & debt includes net current assets, which can be negative.</p></div>`:"";
-  $("#t-compare").innerHTML=peerHtml+mbHtml+`<div class="card"><h2>Holdings-model comparison</h2><div class="hint">Every fund is scored with the same holdings-based model, so funds in a category compare like for like</div>
-   <div class="tbl-wrap"><table><thead><tr><th>Metric</th>${FUNDS.map(f=>`<th>${esc(f.name)}</th>`).join("")}</tr></thead><tbody>${met.map(([k,fn])=>`<tr style="cursor:default"><td>${k}</td>${FUNDS.map(f=>`<td>${fn(f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-   <p class="note" style="margin-top:12px">${FUNDS.length<2?"Only one fund is loaded so far. Adding peers (e.g. Parag Parikh Flexi Cap, Kotak Flexicap, ICICI Pru Flexicap) takes three files each in <code>data/raw/</code>: a portfolio, a ratios pull, and optional guidance. Then run <code>python3 scripts/build.py</code>.":""}</p></div>`;
+  const S=f=>f.summary;
+  const T3=[["Fund",f=>`${esc(f.name)}${f.slug===F.slug?' <span class="pill">selected</span>':""}`,f=>f.name],
+    ["Stocks",f=>S(f).n_stocks,f=>S(f).n_stocks],
+    ["Top 10 %",f=>fmt(S(f).top10),f=>S(f).top10],
+    ["Stage 2",f=>fmt(S(f).stage2_share,0)+"%",f=>S(f).stage2_share],
+    ["Stage 4",f=>fmt(S(f).stage_weights.S4||0,0)+"%",f=>S(f).stage_weights.S4||0],
+    ["P/E · norm.",f=>`${fmt(S(f).pe)} · ${fmt(S(f).npe)}`,f=>S(f).pe],
+    ["P/E gap",f=>`<span class="${cls(-S(f).pe_gap)}">${sgn(S(f).pe_gap)}</span>`,f=>S(f).pe_gap],
+    ["EPS growth",f=>fmt(S(f).g)+"%",f=>S(f).g],
+    ["Exp. 3Y p.a.",f=>`<b>${fmt(S(f).exp3y)}%</b>`,f=>S(f).exp3y],
+    ["Score",f=>fmt(S(f).score,0),f=>S(f).score],
+    ["ROE",f=>fmt(S(f).roe)+"%",f=>S(f).roe],
+    ["Street 12M",f=>sgn(S(f).street_upside),f=>S(f).street_upside],
+    ["Promises kept",f=>fmt(S(f).promises_kept,0)+"%",f=>S(f).promises_kept],
+    ["Top sector",f=>{const [k,v]=Object.entries(S(f).sector_weights)[0]||[];return k?`${esc(k)} ${fmt(v,0)}%`:"—"},f=>Object.keys(S(f).sector_weights)[0]],
+    ["As of",f=>f.as_of,f=>f.as_of]];
+  $("#t-compare").innerHTML=peerHtml+mbHtml+`<div class="card"><h2>Holdings-model comparison · ${FUNDS.length} funds</h2><div class="hint">Every fund is scored with the same holdings-based model and the same per-stock data, so funds compare like for like. Click a column to sort, a fund to open its deep dive.</div>
+   ${tbl("cmpT3",T3,CMP.t3,"",FUNDS)}
+   <p class="note" style="margin-top:12px">Model outputs describe today's holdings, not a forecast of NAV. Foreign stocks (e.g. in Parag Parikh) and unlisted or unmatched names are unscored; the P/E and growth columns cover only the scored part of each fund.</p></div>`;
   const sel=$("#cmpHist"); if(sel) sel.onchange=()=>{CMP.minHist=+sel.value;renderCompare()};
-  [["cmpT1","t1"],["cmpT2","t2"]].forEach(([id,key])=>{const t=$("#"+id);if(t)t.querySelector("thead").onclick=e=>{const th=e.target.closest("th");if(!th)return;const i=+th.dataset.i;CMP[key]=[i,CMP[key][0]===i?-CMP[key][1]:(i===0?1:-1)];renderCompare()}});
+  document.querySelectorAll("#t-compare tr[data-fund]").forEach(tr=>tr.onclick=()=>{const i=FUNDS.findIndex(f=>f.slug===tr.dataset.fund);if(i<0)return;F=FUNDS[i];$("#fundSel").value=i;selTk=null;head();go("overview")});
+  [["cmpT1","t1"],["cmpT2","t2"],["cmpT3","t3"]].forEach(([id,key])=>{const t=$("#"+id);if(t)t.querySelector("thead").onclick=e=>{const th=e.target.closest("th");if(!th)return;const i=+th.dataset.i;CMP[key]=[i,CMP[key][0]===i?-CMP[key][1]:(i===0?1:-1)];renderCompare()}});
 }
 
 /* ---------------- Method ---------------- */
@@ -499,7 +526,7 @@ function renderMethod(){
 const R={overview:renderOverview,holdings:renderHoldings,deep:renderDeep,forecast:renderForecast,compare:renderCompare,method:renderMethod};
 function go(t){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));Object.keys(R).forEach(k=>$("#t-"+k).classList.toggle("hide",k!==t));R[t]();scrollTo(0,0)}
 $("#tabs").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
-$("#fundSel").innerHTML=FUNDS.map((f,i)=>`<option value="${i}">${esc(f.name)}</option>`).join("");
+$("#fundSel").innerHTML=FUNDS.map((f,i)=>[f,i]).sort((a,b)=>a[0].name.localeCompare(b[0].name)).map(([f,i])=>`<option value="${i}"${f===F?" selected":""}>${esc(f.name)}</option>`).join("");
 $("#fundSel").onchange=e=>{F=FUNDS[+e.target.value];selTk=null;head();go("overview")};
 function head(){$("#fundName").textContent=F.name;$("#fundSub").textContent=`${F.category} · ${F.amc} · portfolio as of ${F.as_of} · ₹${F.equity_value_cr.toLocaleString("en-IN")} cr in ${F.summary.n_stocks} listed stocks · prices to ${F.prices_as_of}`}
 head();go("overview");

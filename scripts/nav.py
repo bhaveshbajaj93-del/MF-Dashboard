@@ -92,8 +92,20 @@ def metrics(series, bench_m, years=5):
     out.update(ann=ann, vol=vol, sharpe=(ann - RF) / vol, sortino=(ann - RF) / dd if dd else None,
                beta=beta, alpha=alpha, info_ratio=(ann - bann) / te if te else None,
                up_capture=cap(up), down_capture=cap(dn), max_dd=mdd, bench_ann=bann,
-               hit_rate=100 * sum(1 for x, y in zip(f, b) if x > y) / len(f))
+               hit_rate=100 * sum(1 for x, y in zip(f, b) if x > y) / len(f),
+               calmar=ann / -mdd if mdd < 0 else None)
     return out
+
+
+WKEYS = ("ann", "vol", "sharpe", "sortino", "calmar", "beta", "alpha", "max_dd", "up_capture", "down_capture", "months")
+
+
+def window(series, bench_m, years):
+    """Risk/return stats over exactly the last `years` (None if the fund is younger)."""
+    if (series[-1][0] - series[0][0]).days < 365.25 * years - 20:
+        return None
+    m = metrics(series, bench_m, years)
+    return {k: m.get(k) for k in WKEYS} if "vol" in m else None
 
 
 def rolling(series, years=3, step_days=30):
@@ -121,6 +133,8 @@ def main():
             "nav": s[-1][1], "nav_date": s[-1][0].isoformat(), "inception": s[0][0].isoformat(),
             "r1y": cagr(s, 1), "r3y": cagr(s, 3), "r5y": cagr(s, 5), "r10y": cagr(s, 10),
             **{k: v for k, v in m.items()},
+            # fixed windows for the risk-return view: only filled when the fund has the full window
+            "w3": window(s, bench_m, 3), "w5": window(s, bench_m, 5),
             "roll3y_median": statistics.median(rv) if rv else None,
             "roll3y_min": min(rv) if rv else None,
             "roll3y_pct_above12": 100 * sum(v > 0.12 for v in rv) / len(rv) if rv else None,
@@ -131,6 +145,7 @@ def main():
         print(f"{name:30} 1Y {fx['r1y'] or 0:6.1%}  3Y {fx['r3y'] or 0:6.1%}  5Y {fx['r5y'] or 0:6.1%}  "
               f"Sharpe {m.get('sharpe') or 0:5.2f}  since {fx['inception']}")
     bm = {"name": BENCH[1], "r1y": cagr(bench, 1), "r3y": cagr(bench, 3), "r5y": cagr(bench, 5),
+          "w3": window(bench, bench_m, 3), "w5": window(bench, bench_m, 5),
           "nav_series": [(d.isoformat(), v) for d, v in bench if d >= bench[-1][0] - dt.timedelta(days=round(365.25 * 5))][::5]}
     json.dump({"rf": RF, "benchmark": bm, "funds": funds, "fetched": dt.date.today().isoformat()},
               open(OUT, "w"), indent=1)

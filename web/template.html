@@ -108,6 +108,7 @@ ul.ins{margin:0;padding-left:18px} ul.ins li{margin:6px 0}
     <button data-t="holdings">Holdings</button>
     <button data-t="deep">Stock deep dive</button>
     <button data-t="forecast">Forward view</button>
+    <button data-t="risk">Risk &amp; return</button>
     <button data-t="compare">Compare funds</button>
     <button data-t="method">Method</button>
   </nav>
@@ -117,6 +118,7 @@ ul.ins{margin:0;padding-left:18px} ul.ins li{margin:6px 0}
   <section id="t-holdings" class="hide"></section>
   <section id="t-deep" class="hide"></section>
   <section id="t-forecast" class="hide"></section>
+  <section id="t-risk" class="hide"></section>
   <section id="t-compare" class="hide"></section>
   <section id="t-method" class="hide"></section>
 </main>
@@ -432,6 +434,98 @@ function renderForecast(){
   bindRows("#t-forecast");
 }
 
+
+/* ---------------- Risk & return ---------------- */
+const RK={win:"w3", risk:"vol", ret:"ann", sort:"score", dir:-1};
+const RISKS={vol:["Volatility","annualised std. dev. of monthly returns",x=>x.vol],
+  max_dd:["Max drawdown","deepest peak-to-trough fall in the window",x=>x.max_dd==null?null:-x.max_dd],
+  down_capture:["Downside capture","% of the Nifty 500's down months the fund took; 100 = same as index",x=>x.down_capture==null?null:x.down_capture/100],
+  beta:["Beta","sensitivity to the Nifty 500; 1 = moves with it",x=>x.beta]};
+const RETS={ann:["Return (annualised)","CAGR over the window, from direct-plan NAV",(w,x)=>w.ann],
+  alpha:["Alpha","return above what its beta to the Nifty 500 explains",(w,x)=>w.alpha],
+  exp3y:["Model expected 3Y","forward-looking holdings model (not history)",(w,x)=>{const f=FUNDS.find(f=>f.slug===x.slug);return f?.summary.exp3y!=null?f.summary.exp3y/100:null}]};
+const QUAD={best:["Higher return · lower risk","var(--series-3)"],hh:["Higher return · higher risk","var(--series-1)"],ll:["Lower return · lower risk","var(--neutral)"],worst:["Lower return · higher risk","var(--series-2)"]};
+function renderRisk(){
+  if(!NAV){$("#t-risk").innerHTML='<div class="card">NAV data not loaded.</div>';return}
+  const yrs=RK.win==="w3"?3:5, rk=RISKS[RK.risk], rt=RETS[RK.ret];
+  const med=a=>{const v=[...a].sort((x,y)=>x-y),n=v.length;return n?(n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2):null};
+  let rows=Object.entries(NAV.funds).filter(([,x])=>x[RK.win]).map(([code,x])=>{const w=x[RK.win];return {code,name:x.name,slug:x.slug,w,risk:rk[2](w),ret:rt[2](w,x)}}).filter(r=>r.risk!=null&&r.ret!=null);
+  const n=rows.length, pr=(v,arr,hi)=>100*arr.filter(a=>hi?a<v:a>v).length/Math.max(1,arr.length-1);
+  const RA=rows.map(r=>r.ret), RI=rows.map(r=>r.risk), mRet=med(RA), mRisk=med(RI);
+  rows.forEach(r=>{r.score=(pr(r.ret,RA,true)+pr(r.risk,RI,false))/2;r.rr=r.risk>0?r.ret/r.risk:null;
+    r.q=r.ret>=mRet?(r.risk<=mRisk?"best":"hh"):(r.risk<=mRisk?"ll":"worst")});
+  const bw=NAV.benchmark[RK.win], bm=bw&&RK.ret!=="exp3y"?{risk:rk[2](bw),ret:rt[2](bw,{})}:null;
+  // ---- scatter ----
+  const W=920,Hh=470,L=60,Rm=24,T=20,B=48;
+  const xs=[...RI,bm?.risk].filter(v=>v!=null), ys=[...RA,bm?.ret].filter(v=>v!=null);
+  const pad=(a,b)=>{const d=(b-a)||Math.abs(a)||1;return [a-d*.08,b+d*.08]};
+  const [x0,x1]=pad(Math.min(...xs),Math.max(...xs)), [y0,y1]=pad(Math.min(...ys),Math.max(...ys));
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-Rm), Y=v=>T+(1-(v-y0)/(y1-y0))*(Hh-T-B);
+  const isPct=RK.risk!=="beta", fx=v=>isPct?(v*100).toFixed(0)+"%":v.toFixed(2), fy=v=>(v*100).toFixed(0)+"%";
+  const ticks=(a,b,k=6)=>{const st=(b-a)/k,p=Math.pow(10,Math.floor(Math.log10(st))),m=[1,2,2.5,5,10].find(m=>m*p>=st)*p,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(v);return o};
+  const top=new Set([...rows].sort((a,b)=>b.score-a.score).slice(0,5).map(r=>r.code));
+  const short=nm=>nm.replace(/ Flexi ?[Cc]ap( Fund)?/,"").replace("Aditya Birla SL","ABSL");
+  const dots=rows.map(r=>{const sel=r.slug===F.slug,lab=sel||top.has(r.code);
+    return `<g data-code="${r.code}" style="cursor:pointer" data-tip="${esc(`<b>${r.name}</b><br>${rt[0]}: ${fy(r.ret)}<br>${rk[0]}: ${fx(r.risk)}<br>Sharpe ${fmt(r.w.sharpe,2)} · Sortino ${fmt(r.w.sortino,2)}<br>${QUAD[r.q][0]}<br>Risk-return score ${r.score.toFixed(0)}`)}">
+      <circle cx="${X(r.risk)}" cy="${Y(r.ret)}" r="${sel?8:6}" fill="${QUAD[r.q][1]}" fill-opacity=".85" stroke="${sel?"var(--text-primary)":"var(--surface-1)"}" stroke-width="${sel?2.5:1}"/>
+      ${lab?`<text x="${X(r.risk)+10}" y="${Y(r.ret)+4}" font-size="11.5" fill="var(--text-primary)" ${sel?'font-weight="600"':""}>${esc(short(r.name))}</text>`:""}</g>`}).join("");
+  const bmDot=bm?`<g data-tip="${esc(`<b>${NAV.benchmark.name}</b><br>${rt[0]}: ${fy(bm.ret)}<br>${rk[0]}: ${fx(bm.risk)}`)}"><rect x="${X(bm.risk)-6}" y="${Y(bm.ret)-6}" width="12" height="12" transform="rotate(45 ${X(bm.risk)} ${Y(bm.ret)})" fill="var(--text-secondary)"/><text x="${X(bm.risk)+11}" y="${Y(bm.ret)+4}" font-size="11.5" fill="var(--text-secondary)">Nifty 500</text></g>`:"";
+  const svg=`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto">
+    ${ticks(y0,y1).map(v=>`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${fy(v)}</text>`).join("")}
+    ${ticks(x0,x1).map(v=>`<text x="${X(v)}" y="${Hh-B+18}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${fx(v)}</text>`).join("")}
+    <line x1="${X(mRisk)}" x2="${X(mRisk)}" y1="${T}" y2="${Hh-B}" stroke="var(--text-muted)" stroke-dasharray="4 4"/>
+    <line x1="${L}" x2="${W-Rm}" y1="${Y(mRet)}" y2="${Y(mRet)}" stroke="var(--text-muted)" stroke-dasharray="4 4"/>
+    <text x="${L+6}" y="${T+12}" font-size="11.5" fill="var(--good-text)">↖ higher return, lower risk</text>
+    <text x="${W-Rm-6}" y="${Hh-B-8}" text-anchor="end" font-size="11.5" fill="var(--critical-text)">lower return, higher risk ↘</text>
+    <text x="${(L+W-Rm)/2}" y="${Hh-8}" text-anchor="middle" font-size="12" fill="var(--text-secondary)">${rk[0]} → more risk</text>
+    <text transform="translate(14 ${(T+Hh-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text-secondary)">${rt[0]} → more return</text>
+    ${bmDot}${dots}</svg>`;
+  // ---- table ----
+  const C=[["#",null,null],["Fund",r=>`<span style="display:block;text-align:left">${esc(r.name)}${r.slug===F.slug?' <span class="pill">selected</span>':""}</span>`,r=>r.name],
+    ["Risk-return score",r=>`<b>${r.score.toFixed(0)}</b>`,r=>r.score],
+    [rt[0],r=>`<b>${pct(r.ret)}</b>`,r=>r.ret],
+    ["Volatility",r=>pct(r.w.vol),r=>r.w.vol],["Max DD",r=>`<span class="neg">${pct(r.w.max_dd)}</span>`,r=>-r.w.max_dd],
+    ["Down capture",r=>fmt(r.w.down_capture,0),r=>r.w.down_capture],["Beta",r=>fmt(r.w.beta,2),r=>r.w.beta],
+    ["Sharpe",r=>fmt(r.w.sharpe,2),r=>r.w.sharpe],["Sortino",r=>fmt(r.w.sortino,2),r=>r.w.sortino],["Calmar",r=>fmt(r.w.calmar,2),r=>r.w.calmar],
+    ["Return / risk",r=>fmt(r.rr,2),r=>r.rr],
+    ["Quadrant",r=>`<span class="chip"><i style="background:${QUAD[r.q][1]}"></i>${QUAD[r.q][0]}</span>`,r=>({best:0,hh:1,ll:2,worst:3})[r.q]]];
+  const keyOf={score:2,ret:3,sharpe:8,sortino:9,calmar:10,rr:11,risk:null};
+  const sortCol=RK.sort==="risk"?null:RK.sort.startsWith("col")?+RK.sort.slice(3):keyOf[RK.sort];
+  const SORTS={score:"Risk-return score",sharpe:"Sharpe",sortino:"Sortino",calmar:"Calmar (return / drawdown)",rr:"Return / chosen risk",ret:"Return",risk:"Lowest risk"};
+  rows.sort((a,b)=>{let x,y;if(RK.sort==="risk"){x=a.risk;y=b.risk}else{const f=C[sortCol][2];x=f(a);y=f(b)}
+    if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*RK.dir});
+  const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${l}</option>`).join("")}</select>`;
+  const best=rows.filter(r=>r.q==="best").sort((a,b)=>b.score-a.score);
+  $("#t-risk").innerHTML=`
+  <div class="card"><h2>Risk vs return · Flexi Cap funds with a full ${yrs}-year record (${n} funds)</h2>
+   <div class="hint">Dashed lines are the category medians. Top-left = more return for less risk. Hover for detail; click a dot or row to open that fund.</div>
+   <div class="filters" style="margin:10px 0">
+     <label class="sub">Window ${sel("rkWin",[["w3","3 years"],["w5","5 years"]],RK.win)}</label>
+     <label class="sub">Risk ${sel("rkRisk",Object.entries(RISKS).map(([k,v])=>[k,v[0]]),RK.risk)}</label>
+     <label class="sub">Return ${sel("rkRet",Object.entries(RETS).map(([k,v])=>[k,v[0]]),RK.ret)}</label>
+     <label class="sub">Sort by ${sel("rkSort",[...Object.entries(SORTS),...(SORTS[RK.sort]?[]:[[RK.sort,C[sortCol][0]]])],RK.sort)}</label>
+   </div>
+   ${svg}
+   <div class="legend">${Object.values(QUAD).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join("")}<span><i style="background:var(--text-secondary);transform:rotate(45deg)"></i>Nifty 500 index fund</span></div>
+   <p class="note"><b>${rk[0]}:</b> ${rk[1]}. <b>${rt[0]}:</b> ${rt[1]}. ${best.length?`In the top-left quadrant on these settings: ${best.slice(0,6).map(r=>esc(r.name)).join(", ")}${best.length>6?` and ${best.length-6} more`:""}.`:""}</p>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Ranked by ${esc(SORTS[RK.sort]||C[sortCol][0])}${RK.dir>0&&RK.sort!=="risk"?" (ascending)":""}</h2>
+   <div class="hint">Risk-return score = average of the fund's percentile on return (higher is better) and on the chosen risk measure (lower is better), within these ${n} funds. Sharpe = excess return / volatility; Sortino = excess return / downside deviation; Calmar = return / max drawdown. Risk-free ${(NAV.rf*100).toFixed(1)}%. Click a column to sort.</div>
+   <div class="tbl-wrap"><table id="rkT"><thead><tr>${C.map((c,i)=>`<th data-i="${i}" class="${i===sortCol?"sorted":""}" style="cursor:${c[2]?"pointer":"default"}">${c[0]}${i===sortCol?(RK.dir<0?" ↓":" ↑"):""}</th>`).join("")}</tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr ${r.slug?`data-fund="${r.slug}"`:""} style="cursor:pointer${r.slug===F.slug?";background:var(--surface-2,rgba(51,140,237,.10))":""}"><td class="muted">${i+1}</td>${C.slice(1).map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}
+   ${bw?`<tr style="cursor:default"><td></td><td class="muted" style="text-align:left">${esc(NAV.benchmark.name)}</td><td></td><td class="muted">${RK.ret==="exp3y"?"—":pct(rt[2](bw,{}))}</td><td class="muted">${pct(bw.vol)}</td><td class="muted">${pct(bw.max_dd)}</td><td class="muted">100</td><td class="muted">1.00</td><td class="muted">${fmt(bw.sharpe,2)}</td><td class="muted">${fmt(bw.sortino,2)}</td><td class="muted">${fmt(bw.calmar,2)}</td><td colspan="2"></td></tr>`:""}
+   </tbody></table></div>
+   <p class="note" style="margin-top:10px">Past risk and return are measured from AMFI direct-plan NAVs; they describe what happened, not what will. ${RK.win==="w5"?"Only funds with five full years are shown; switch to 3 years to include younger funds.":"Funds younger than three years are left out."}</p></div>`;
+  [["rkWin","win"],["rkRisk","risk"],["rkRet","ret"],["rkSort","sort"]].forEach(([id,k])=>$("#"+id).onchange=e=>{RK[k]=e.target.value;if(k==="sort")RK.dir=e.target.value==="risk"?1:-1;renderRisk()});
+  $("#rkT thead").onclick=e=>{const th=e.target.closest("th");if(!th)return;const i=+th.dataset.i;if(!C[i][2])return;
+    const map=Object.entries(keyOf).find(([,v])=>v===i);
+    const key=map?map[0]:"col"+i;RK.dir=RK.sort===key?-RK.dir:(i===1?1:-1);RK.sort=key;
+    renderRisk()};
+  const open=slug=>{const i=FUNDS.findIndex(f=>f.slug===slug);if(i<0)return;F=FUNDS[i];$("#fundSel").value=i;selTk=null;head();go("overview")};
+  document.querySelectorAll("#t-risk g[data-code]").forEach(g=>g.onclick=()=>open(NAV.funds[g.dataset.code].slug));
+  document.querySelectorAll("#rkT tr[data-fund]").forEach(tr=>tr.onclick=()=>open(tr.dataset.fund));
+}
+
 /* ---------------- Compare ---------------- */
 function renderCompare(){
   const met=[["Category",f=>f.category],["Stocks",f=>f.summary.n_stocks],["Top 10 %",f=>fmt(f.summary.top10)],["Stage 2 share",f=>fmt(f.summary.stage2_share,0)+"%"],["Avg weeks in Stage 2",f=>fmt(f.summary.s2_avg_weeks,0)],["Street 12M upside",f=>sgn(f.summary.street_upside)],["Positive call tone",f=>fmt(f.summary.tone_weights?.Positive,0)+"%"],["Promises kept",f=>fmt(f.summary.promises_kept,0)+"%"],["Stage 4 share",f=>fmt((f.summary.stage_weights.S4||0),1)+"%"],["P/E",f=>fmt(f.summary.pe)],["Normalized P/E",f=>fmt(f.summary.npe)],["P/E gap",f=>sgn(f.summary.pe_gap)],["Est. EPS growth",f=>fmt(f.summary.g)+"%"],["Expected 3Y return",f=>fmt(f.summary.exp3y)+"%"],["Weighted ROE",f=>fmt(f.summary.roe)+"%"],["Composite score",f=>fmt(f.summary.score,0)],["Within 10% of 52W high",f=>fmt(f.summary.near_high_share,0)+"%"],["FII Δ 1Y (pp)",f=>sgn(f.summary.fii1y,2,"")],["DII Δ 1Y (pp)",f=>sgn(f.summary.dii1y,2,"")],["Top sector",f=>Object.keys(f.summary.sector_weights)[0]+" "+fmt(Object.values(f.summary.sector_weights)[0])+"%"]];
@@ -523,7 +617,7 @@ function renderMethod(){
 }
 
 /* ---------------- shell ---------------- */
-const R={overview:renderOverview,holdings:renderHoldings,deep:renderDeep,forecast:renderForecast,compare:renderCompare,method:renderMethod};
+const R={risk:renderRisk,overview:renderOverview,holdings:renderHoldings,deep:renderDeep,forecast:renderForecast,compare:renderCompare,method:renderMethod};
 function go(t){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));Object.keys(R).forEach(k=>$("#t-"+k).classList.toggle("hide",k!==t));R[t]();scrollTo(0,0)}
 $("#tabs").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
 $("#fundSel").innerHTML=FUNDS.map((f,i)=>[f,i]).sort((a,b)=>a[0].name.localeCompare(b[0].name)).map(([f,i])=>`<option value="${i}"${f===F?" selected":""}>${esc(f.name)}</option>`).join("");

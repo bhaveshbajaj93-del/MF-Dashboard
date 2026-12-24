@@ -41,6 +41,9 @@ Growth estimates for the top holdings are our reading of management guidance, no
 ### Flexi Cap universe
 `data/raw/flexicap_universe.json` maps every direct-growth Flexi Cap fund (AMFI scheme code) to its name and multibagg.ai page. `scripts/nav.py` fetches NAVs for all of them; `scripts/multibagg.py` parses the saved pages in `data/raw/multibagg/`. To add a new fund: add it to the universe file, save its multibagg page as markdown, then run `nav.py`, `multibagg.py` and `build.py`.
 
+### Risk & return tab
+`scripts/nav.py` also stores fixed 3-year and 5-year windows per fund (`w3`, `w5`: return, volatility, max drawdown, downside capture, beta, alpha, Sharpe, Sortino, Calmar), filled only when the fund has the full window. The tab plots return against a chosen risk measure, with quadrants split at the category medians, and ranks funds by a risk-return score (average of the return percentile and the inverse risk percentile) or by Sharpe, Sortino or Calmar.
+
 ### Deep dive for every fund
 All 47 funds get the full holdings model (stage, normalized P/E, growth, street view, call signals, score, expected 3Y return):
 

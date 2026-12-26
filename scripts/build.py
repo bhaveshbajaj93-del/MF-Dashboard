@@ -113,6 +113,7 @@ def load_stocks():
     tw_old = load_csv(RAW / f"thewrap_stage_street_{HDFC}.csv")
     calls_old = load_csv(RAW / f"thewrap_calls_{HDFC}.csv")
     scan = load_csv(RAW / "stocks_thewrap.csv")
+    wtt = load_csv(RAW / "stocks_guidance_wtt.csv")
     guide = {}
     for gp in sorted(RAW.glob("guidance_*.json")):
         guide.update(json.load(open(gp)))
@@ -134,6 +135,15 @@ def load_stocks():
         r["sector"] = sectors.get(tk) or raw.get("sector", "")
         r["industry"] = raw.get("industry", "") or r["sector"]
         r["tw_name"] = sc.get("name", "")
+        # Walk-the-talk: StockScans guidance verdicts where we have them, else TheWrap promises kept.
+        w = wtt.get(tk, {})
+        if f(w.get("wtt")) is not None:
+            r["wtt"], r["wtt_src"] = f(w["wtt"]), "StockScans"
+            r["wtt_detail"] = {k: int(w[k]) for k in ("delivered", "partial", "missed", "on_track", "pending")}
+        elif f(c.get("promises_kept")) is not None:
+            r["wtt"], r["wtt_src"], r["wtt_detail"] = f(c["promises_kept"]), "TheWrap", None
+        else:
+            r["wtt"] = r["wtt_src"] = r["wtt_detail"] = None
         stocks[tk] = (r, t, c)
     return stocks, guide
 
@@ -200,6 +210,7 @@ def build_fund(slug, meta, stocks, guide):
         r = {k: base.get(k) for k in NUM}
         r.update(tk=tk, name=p["name"], sector=base.get("sector") or ("Foreign equity" if p.get("foreign") else ""),
                  industry=base.get("industry") or "")
+        r.update({k: base.get(k) for k in ("wtt", "wtt_src", "wtt_detail")})
         r["weight"] = round(p["weight"], 3)
         r["value_cr"] = round(p["value_cr"], 1)
         r["shares"] = p["shares"]
@@ -257,8 +268,19 @@ def build_fund(slug, meta, stocks, guide):
             r["cyclical"] = r["sector"] in CYCLICAL_SECTORS
             r["exp3y"] = round(100 * ((1 + r["g"] / 100) * rerate - 1), 1)
             r["rerate"] = round(100 * (rerate - 1), 1)
+            # Probability-weighted: p = walk-the-talk share. Hit = growth as estimated (before the
+            # promises haircut, which p replaces); miss = half that growth. Re-rating is the same.
+            g_full = r["g"] / 0.85 if any(n.startswith("promises kept") for n in r["g_notes"]) else r["g"]
+            if r.get("wtt") is not None:
+                p = r["wtt"] / 100
+                g_miss = g_full / 2 if g_full > 0 else g_full
+                hit, miss = 100 * ((1 + g_full / 100) * rerate - 1), 100 * ((1 + g_miss / 100) * rerate - 1)
+                r["exp_hit"], r["exp_miss"] = round(hit, 1), round(miss, 1)
+                r["exp_pw"] = round(p * hit + (1 - p) * miss, 1)
+            else:
+                r["exp_hit"] = r["exp_miss"] = r["exp_pw"] = None
         else:
-            r["exp3y"] = r["rerate"] = None
+            r["exp3y"] = r["rerate"] = r["exp_hit"] = r["exp_miss"] = r["exp_pw"] = None
 
         # Composite score (0-100): trend 20, RS 10, valuation 20, growth 20, quality 15, street 15
         trend = {"S2": 20, "S1": 10, "S3": 5, "S4": 0, "NA": 8}[r["stage"]]
@@ -321,6 +343,11 @@ def build_fund(slug, meta, stocks, guide):
     exp_avg, exp_cov = wsum(lambda h: h["exp3y"])
     roe_avg, _ = wsum(lambda h: h["roe"])
     score_avg, _ = wsum(lambda h: h["score"])
+    wtt_avg, wtt_cov = wsum(lambda h: h.get("wtt"))
+    _, wtt_ss_cov = wsum(lambda h: h["wtt"] if h.get("wtt_src") == "StockScans" else None)
+    pw_avg, pw_cov = wsum(lambda h: h.get("exp_pw"))
+    hit_avg, _ = wsum(lambda h: h.get("exp_hit"))
+    miss_avg, _ = wsum(lambda h: h.get("exp_miss"))
     fii, _ = wsum(lambda h: h["fii1y"])
     dii, _ = wsum(lambda h: h["dii1y"])
     near_high, _ = wsum(lambda h: None if h["h52"] is None else (100.0 if h["h52"] <= 10 else 0.0))
@@ -342,6 +369,8 @@ def build_fund(slug, meta, stocks, guide):
         "pe_gap": rd(100 * (fund_pe / fund_npe - 1)) if fund_pe and fund_npe else None,
         "g": rd(g_avg), "g_coverage": round(g_cov, 1),
         "exp3y": rd(exp_avg), "exp_coverage": round(exp_cov, 1),
+        "wtt": rd(wtt_avg), "wtt_coverage": round(wtt_cov, 1), "wtt_ss_coverage": round(wtt_ss_cov, 1),
+        "exp_pw": rd(pw_avg), "exp_pw_coverage": round(pw_cov, 1), "exp_hit": rd(hit_avg), "exp_miss": rd(miss_avg),
         "roe": rd(roe_avg), "score": rd(score_avg),
         "fii1y": rd(fii, 2), "dii1y": rd(dii, 2),
         "near_high_share": rd(near_high),

@@ -41,6 +41,9 @@ Growth estimates for the top holdings are our reading of management guidance, no
 ### Flexi Cap universe
 `data/raw/flexicap_universe.json` maps every direct-growth Flexi Cap fund (AMFI scheme code) to its name and multibagg.ai page. `scripts/nav.py` fetches NAVs for all of them; `scripts/multibagg.py` parses the saved pages in `data/raw/multibagg/`. To add a new fund: add it to the universe file, save its multibagg page as markdown, then run `nav.py`, `multibagg.py` and `build.py`.
 
+### Walk the talk & probability-weighted return
+`scripts/stockscans_guidance_extract.py <session transcript.jsonl>` reads StockScans guidance reports (each past promise marked Delivered / Partial / Missed / On track / Pending) into `data/raw/stocks_guidance_wtt.csv`. Walk-the-talk = (delivered + ½ partial) ÷ promises with a known outcome, with at least 6 needed. Pulled for 21 of the most widely held stocks. Other stocks fall back to TheWrap's promises-kept share. `build.py` uses it as the probability that a stock's growth estimate is delivered: probability-weighted 3Y = p × return on full growth + (1 − p) × return on half the growth.
+
 ### Risk & return tab
 `scripts/nav.py` also stores fixed 3-year and 5-year windows per fund (`w3`, `w5`: return, volatility, max drawdown, downside capture, beta, alpha, Sharpe, Sortino, Calmar), filled only when the fund has the full window. The tab plots return against a chosen risk measure, with quadrants split at the category medians, and ranks funds by a risk-return score (average of the return percentile and the inverse risk percentile) or by Sharpe, Sortino or Calmar.
 

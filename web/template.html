@@ -179,6 +179,9 @@ function insights(){
   const upW=sig("Accelerating")+sig("Turning up"), dnW=sig("Slowing")+sig("Turning down");
   const lowPk=H.filter(h=>h.calls?.promises_kept!=null&&h.calls.promises_kept<60&&h.weight>=1).sort((a,b)=>b.weight-a.weight);
   out.push(`<b>Earnings calls:</b> ${fmt(upW,0)}% of the fund sits in companies whose growth trend on the latest call is accelerating or turning up, ${fmt(dnW,0)}% slowing or turning down. Weighted promises kept: ${fmt(s.promises_kept,0)}%. Low follow-through (&lt;60%): ${names(lowPk,h=>`${h.name} ${fmt(h.calls.promises_kept,0)}%`)||"none"}; their growth estimate is haircut.`);
+  {const ss=H.filter(h=>h.wtt_src==="StockScans"&&h.weight>=1).sort((a,b)=>b.weight-a.weight);
+   const low=H.filter(h=>h.wtt!=null&&h.wtt<70&&h.weight>=1).sort((a,b)=>b.weight-a.weight);
+   if(s.wtt!=null) out.push(`<b>Walk the talk:</b> weighted by holding, management has delivered ${fmt(s.wtt,0)}% of its past promises (StockScans verdicts on ${fmt(s.wtt_ss_coverage,0)}% of the fund, TheWrap for the rest). Weighting each stock's growth by that record gives <b>${fmt(s.exp_pw)}% a year</b>, between ${fmt(s.exp_hit)}% if every estimate is delivered and ${fmt(s.exp_miss)}% if only half the growth comes through (${fmt(s.exp_pw_coverage,0)}% of the fund covered).${ss.length?` Largest scored holdings: ${ss.slice(0,4).map(h=>`${esc(h.name)} ${fmt(h.wtt,0)}%`).join(", ")}.`:""}${low.length?` Weaker records: ${low.slice(0,3).map(h=>`${esc(h.name)} ${fmt(h.wtt,0)}%`).join(", ")}.`:""}`);}
   const mb=navOf(F)?.mb;
   if(mb){const vb=mb.vs_benchmark||{};const oth=Object.entries(mb.alloc||{}).filter(([k,v])=>!/^Equity$|Repo|Net CA|T Bills|Cash|Govt/.test(k)&&v>=0.3);
     const vc=[["1Y","r1y"],["3Y","r3y"],["5Y","r5y"]].map(([p,k])=>{const n=navOf(F),v=Object.values(NAV.funds).map(x=>x[k]).filter(x=>x!=null);if(n[k]==null||!v.length)return"";const m=v.reduce((a,b)=>a+b,0)/v.length,r=1+v.filter(x=>x>n[k]).length;return `${sgn(100*(n[k]-m))} (${p}, #${r} of ${v.length})`}).filter(Boolean).join(", ");
@@ -202,6 +205,8 @@ function renderOverview(){
     ["P/E vs normalized",`${fmt(s.pe)} / ${fmt(s.npe)}`,`gap ${sgn(s.pe_gap)} · harmonic, ${fmt(s.pe_coverage,0)}% covered`],
     ["Est. earnings growth",fmt(s.g)+"%","weighted forward EPS CAGR (FY27-29)"],
     ["Expected return (3Y)",fmt(s.exp3y)+"% p.a.",`growth × P/E reversion · ${fmt(s.exp_coverage,0)}% covered`],
+    ["Probability-weighted 3Y",fmt(s.exp_pw)+"% p.a.",`if guidance is hit ${fmt(s.exp_hit)}% · if half the growth ${fmt(s.exp_miss)}% · ${fmt(s.exp_pw_coverage,0)}% covered`],
+    ["Management walk-the-talk",fmt(s.wtt,0)+"%",`weighted share of past promises delivered · StockScans ${fmt(s.wtt_ss_coverage,0)}% of fund, TheWrap ${fmt(s.wtt_coverage-s.wtt_ss_coverage,0)}%`],
     ["Composite score",fmt(s.score,0)+" / 100","trend, RS, valuation, growth, quality, street"],
     ["Concentration",fmt(s.top10,0)+"%",`top 10 · top 20 = ${fmt(s.top20,0)}% · ${s.n_stocks} stocks`],
     ["Street upside (12M)",sgn(s.street_upside),`median broker targets · ${fmt(s.street_coverage,0)}% covered · net revisions ${sgn(s.street_rev_net,1,"")}/stock`],
@@ -308,7 +313,7 @@ const COLS=[
  ["name","Stock",h=>esc(h.name)],["weight","Wt %",h=>fmt(h.weight,2)],["action","Activity",h=>h.action==="HOLD"?'<span class="muted">hold</span>':h.action==="HELD"?'<span class="muted" data-tip="Share change not in our sources for this fund">—</span>':h.action==="NEW"?"NEW":`<span class="${cls(h.chg_shares)}">${sgn(h.chg_pct,0)}</span>`],
  ["stage","Stage",h=>hchip(h)],["rs","RS",h=>fmt(h.rs,0)],["h52","Off 52W high",h=>fmt(h.h52,1,"%")],["r1y","1Y",h=>`<span class="${cls(h.r1y)}">${sgn(h.r1y,0)}</span>`],
  ["pe","P/E",h=>fmt(h.pe)],["npe","Norm. P/E",h=>fmt(h.npe)],["pe_gap","vs norm.",h=>`<span class="${cls(h.pe_gap==null?null:-h.pe_gap)}">${sgn(h.pe_gap,0)}</span>`],
- ["roe","ROE",h=>fmt(h.roe,1,"%")],["g","Est. g",h=>fmt(h.g,0,"%")+(h.g_src==="guidance"?" ●":"")],["exp3y","Exp. 3Y",h=>`<span class="${cls(h.exp3y)}">${fmt(h.exp3y,1,"%")}</span>`],["brk_upside","Street ↑",h=>h.brk_upside==null?"—":`<span class="${cls(h.brk_upside)}" data-tip="${h.brk_n} brokers · median target ₹${h.brk_target}<br>targets raised ${h.brk_raised} / cut ${h.brk_cut} in 90 days">${sgn(h.brk_upside,0)}</span>`],["tone","Call tone",h=>h.calls&&h.calls.tone?`<span class="${h.calls.tone==="Positive"?"pos":h.calls.tone==="Negative"?"neg":"muted"}">${h.calls.tone}</span>`:"—"],["score","Score",h=>fmt(h.score,0)]
+ ["roe","ROE",h=>fmt(h.roe,1,"%")],["g","Est. g",h=>fmt(h.g,0,"%")+(h.g_src==="guidance"?" ●":"")],["exp3y","Exp. 3Y",h=>`<span class="${cls(h.exp3y)}">${fmt(h.exp3y,1,"%")}</span>`],["wtt","Walk-talk",h=>h.wtt==null?"—":`<span data-tip="${h.wtt_src==="StockScans"?`StockScans guidance verdicts: ${h.wtt_detail.delivered} delivered, ${h.wtt_detail.partial} partial, ${h.wtt_detail.missed} missed (${h.wtt_detail.on_track} on track, ${h.wtt_detail.pending} pending)`:"TheWrap: share of due promises kept"}">${fmt(h.wtt,0)}%${h.wtt_src==="StockScans"?" ◆":""}</span>`],["exp_pw","Prob-wtd 3Y",h=>`<span class="${cls(h.exp_pw)}">${fmt(h.exp_pw,1,"%")}</span>`],["brk_upside","Street ↑",h=>h.brk_upside==null?"—":`<span class="${cls(h.brk_upside)}" data-tip="${h.brk_n} brokers · median target ₹${h.brk_target}<br>targets raised ${h.brk_raised} / cut ${h.brk_cut} in 90 days">${sgn(h.brk_upside,0)}</span>`],["tone","Call tone",h=>h.calls&&h.calls.tone?`<span class="${h.calls.tone==="Positive"?"pos":h.calls.tone==="Negative"?"neg":"muted"}">${h.calls.tone}</span>`:"—"],["score","Score",h=>fmt(h.score,0)]
 ];
 function renderHoldings(){
   const sectors=[...new Set(F.holdings.map(h=>h.sector))].sort();
@@ -321,7 +326,7 @@ function renderHoldings(){
      <span class="sub" id="hCount"></span>
    </div>
    <div class="tbl-wrap"><table><thead><tr>${COLS.map(c=>`<th data-k="${c[0]}">${c[1]}</th>`).join("")}</tr></thead><tbody id="hBody"></tbody></table></div>
-   <div class="note" style="margin-top:10px">Stage from TheWrap (weeks in stage shown). Street ↑ = upside to the median broker target. ● = growth estimate read from management guidance; otherwise extrapolated from history (haircut). Click a row to open the deep dive. Normalized P/E = average of the stock's own 3- and 5-year median P/E.</div></div>`;
+   <div class="note" style="margin-top:10px">Stage from TheWrap (weeks in stage shown). Street ↑ = upside to the median broker target. ◆ = walk-the-talk from StockScans guidance verdicts (else TheWrap promises kept). Prob-wtd 3Y = walk-the-talk × expected return if growth is delivered + the rest × expected return on half that growth. ● = growth estimate read from management guidance; otherwise extrapolated from history (haircut). Click a row to open the deep dive. Normalized P/E = average of the stock's own 3- and 5-year median P/E.</div></div>`;
   ["q","fSector","fStage","fAct"].forEach(id=>$("#"+id).addEventListener("input",fillHoldings));
   $("#t-holdings thead").addEventListener("click",e=>{const k=e.target.dataset.k;if(!k)return;sortDir=(sortKey===k)?-sortDir:-1;sortKey=k;fillHoldings()});
   fillHoldings();
@@ -371,6 +376,8 @@ function renderDeep(){
   </div>
   <div class="card" style="margin-top:16px"><h2>Street view &amp; latest earnings call</h2><div class="hint">TheWrap: broker-report digests (last 90 days) and the latest call's structured read-out. Descriptive only.</div>
    <div class="kv">${kv("Brokers covering",h.brk_n||"—")}${kv("Median target",h.brk_target?"₹"+h.brk_target.toLocaleString("en-IN"):"—")}${kv("Upside to median",`<span class="${cls(h.brk_upside)}">${sgn(h.brk_upside)}</span>`)}${kv("Targets raised / cut (90d)",`${h.brk_raised} / ${h.brk_cut}`)}${kv("Call tone",esc(C.tone||"—"))}${kv("Growth trend on call",esc(C.growth_signal||"—"))}${kv("Revenue growth guided",C.guided_growth!=null?sgn(C.guided_growth):"—")}${kv("Revenue guide change",esc(C.guide_change||"—"))}${kv("Margin guide change",esc(C.margin_change||"—"))}${kv("Profit growth told",sgn(C.profit_growth))}${kv("Promises kept",C.promises_kept!=null?fmt(C.promises_kept,0)+"%":"—")}${kv("Growth estimate",`${fmt(h.g_base,1)}% → ${fmt(h.g,1)}%`)}</div>
+   <h2 style="margin-top:16px">Management walk-the-talk</h2><div class="hint">${h.wtt_src==="StockScans"?"StockScans guidance report: each past promise checked against what happened":h.wtt_src==="TheWrap"?"TheWrap: share of due promises kept (StockScans report not pulled for this stock)":"No promise track record in our sources"}</div>
+   <div class="kv">${kv("Walk-the-talk",h.wtt==null?"—":fmt(h.wtt,0)+"%")}${h.wtt_detail?kv("Delivered / partial / missed",`${h.wtt_detail.delivered} / ${h.wtt_detail.partial} / ${h.wtt_detail.missed}`)+kv("Still open (on track / pending)",`${h.wtt_detail.on_track} / ${h.wtt_detail.pending}`):""}${kv("Exp. 3Y if delivered",fmt(h.exp_hit,1,"%"))}${kv("Exp. 3Y on half the growth",fmt(h.exp_miss,1,"%"))}${kv("Probability-weighted 3Y",h.exp_pw==null?"—":`<b>${fmt(h.exp_pw,1,"%")}</b>`)}</div>
    ${h.g_notes&&h.g_notes.length?`<p class="note">Growth adjusted for the call: ${h.g_notes.map(esc).join("; ")}.</p>`:""}
   </div>
   <div class="grid g2" style="margin-top:16px">
@@ -443,7 +450,8 @@ const RISKS={vol:["Volatility","annualised std. dev. of monthly returns",x=>x.vo
   beta:["Beta","sensitivity to the Nifty 500; 1 = moves with it",x=>x.beta]};
 const RETS={ann:["Return (annualised)","CAGR over the window, from direct-plan NAV",(w,x)=>w.ann],
   alpha:["Alpha","return above what its beta to the Nifty 500 explains",(w,x)=>w.alpha],
-  exp3y:["Model expected 3Y","forward-looking holdings model (not history)",(w,x)=>{const f=FUNDS.find(f=>f.slug===x.slug);return f?.summary.exp3y!=null?f.summary.exp3y/100:null}]};
+  exp3y:["Model expected 3Y","forward-looking holdings model (not history)",(w,x)=>{const f=FUNDS.find(f=>f.slug===x.slug);return f?.summary.exp3y!=null?f.summary.exp3y/100:null}],
+  exp_pw:["Probability-weighted 3Y","model expected 3Y with each stock's growth weighted by management's walk-the-talk record",(w,x)=>{const f=FUNDS.find(f=>f.slug===x.slug);return f?.summary.exp_pw!=null?f.summary.exp_pw/100:null}]};
 const QUAD={best:["Higher return · lower risk","var(--series-3)"],hh:["Higher return · higher risk","var(--series-1)"],ll:["Lower return · lower risk","var(--neutral)"],worst:["Lower return · higher risk","var(--series-2)"]};
 function renderRisk(){
   if(!NAV){$("#t-risk").innerHTML='<div class="card">NAV data not loaded.</div>';return}
@@ -454,7 +462,7 @@ function renderRisk(){
   const RA=rows.map(r=>r.ret), RI=rows.map(r=>r.risk), mRet=med(RA), mRisk=med(RI);
   rows.forEach(r=>{r.score=(pr(r.ret,RA,true)+pr(r.risk,RI,false))/2;r.rr=r.risk>0?r.ret/r.risk:null;
     r.q=r.ret>=mRet?(r.risk<=mRisk?"best":"hh"):(r.risk<=mRisk?"ll":"worst")});
-  const bw=NAV.benchmark[RK.win], bm=bw&&RK.ret!=="exp3y"?{risk:rk[2](bw),ret:rt[2](bw,{})}:null;
+  const bw=NAV.benchmark[RK.win], bm=bw&&!RK.ret.startsWith("exp")?{risk:rk[2](bw),ret:rt[2](bw,{})}:null;
   // ---- scatter ----
   const W=920,Hh=470,L=60,Rm=24,T=20,B=48;
   const xs=[...RI,bm?.risk].filter(v=>v!=null), ys=[...RA,bm?.ret].filter(v=>v!=null);
@@ -513,7 +521,7 @@ function renderRisk(){
    <div class="hint">Risk-return score = average of the fund's percentile on return (higher is better) and on the chosen risk measure (lower is better), within these ${n} funds. Sharpe = excess return / volatility; Sortino = excess return / downside deviation; Calmar = return / max drawdown. Risk-free ${(NAV.rf*100).toFixed(1)}%. Click a column to sort.</div>
    <div class="tbl-wrap"><table id="rkT"><thead><tr>${C.map((c,i)=>`<th data-i="${i}" class="${i===sortCol?"sorted":""}" style="cursor:${c[2]?"pointer":"default"}">${c[0]}${i===sortCol?(RK.dir<0?" ↓":" ↑"):""}</th>`).join("")}</tr></thead><tbody>
    ${rows.map((r,i)=>`<tr ${r.slug?`data-fund="${r.slug}"`:""} style="cursor:pointer${r.slug===F.slug?";background:var(--surface-2,rgba(51,140,237,.10))":""}"><td class="muted">${i+1}</td>${C.slice(1).map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}
-   ${bw?`<tr style="cursor:default"><td></td><td class="muted" style="text-align:left">${esc(NAV.benchmark.name)}</td><td></td><td class="muted">${RK.ret==="exp3y"?"—":pct(rt[2](bw,{}))}</td><td class="muted">${pct(bw.vol)}</td><td class="muted">${pct(bw.max_dd)}</td><td class="muted">100</td><td class="muted">1.00</td><td class="muted">${fmt(bw.sharpe,2)}</td><td class="muted">${fmt(bw.sortino,2)}</td><td class="muted">${fmt(bw.calmar,2)}</td><td colspan="2"></td></tr>`:""}
+   ${bw?`<tr style="cursor:default"><td></td><td class="muted" style="text-align:left">${esc(NAV.benchmark.name)}</td><td></td><td class="muted">${RK.ret.startsWith("exp")?"—":pct(rt[2](bw,{}))}</td><td class="muted">${pct(bw.vol)}</td><td class="muted">${pct(bw.max_dd)}</td><td class="muted">100</td><td class="muted">1.00</td><td class="muted">${fmt(bw.sharpe,2)}</td><td class="muted">${fmt(bw.sortino,2)}</td><td class="muted">${fmt(bw.calmar,2)}</td><td colspan="2"></td></tr>`:""}
    </tbody></table></div>
    <p class="note" style="margin-top:10px">Past risk and return are measured from AMFI direct-plan NAVs; they describe what happened, not what will. ${RK.win==="w5"?"Only funds with five full years are shown; switch to 3 years to include younger funds.":"Funds younger than three years are left out."}</p></div>`;
   [["rkWin","win"],["rkRisk","risk"],["rkRet","ret"],["rkSort","sort"]].forEach(([id,k])=>$("#"+id).onchange=e=>{RK[k]=e.target.value;if(k==="sort")RK.dir=e.target.value==="risk"?1:-1;renderRisk()});
@@ -585,6 +593,8 @@ function renderCompare(){
     ["P/E gap",f=>`<span class="${cls(-S(f).pe_gap)}">${sgn(S(f).pe_gap)}</span>`,f=>S(f).pe_gap],
     ["EPS growth",f=>fmt(S(f).g)+"%",f=>S(f).g],
     ["Exp. 3Y p.a.",f=>`<b>${fmt(S(f).exp3y)}%</b>`,f=>S(f).exp3y],
+    ["Prob-wtd 3Y",f=>`<b>${fmt(S(f).exp_pw)}%</b>`,f=>S(f).exp_pw],
+    ["Walk-talk",f=>fmt(S(f).wtt,0)+"%",f=>S(f).wtt],
     ["Score",f=>fmt(S(f).score,0),f=>S(f).score],
     ["ROE",f=>fmt(S(f).roe)+"%",f=>S(f).roe],
     ["Street 12M",f=>sgn(S(f).street_upside),f=>S(f).street_upside],
@@ -606,6 +616,7 @@ function renderMethod(){
   <p><b>Data.</b> Holdings from the fund's monthly disclosure (as of ${F.as_of}, vs ${F.prev_disclosure}). Prices, technicals, ratios, concall summaries and growth catalysts from StockScans (prices to ${F.prices_as_of}). Stage classification, broker targets and earnings-call signals from TheWrap (as of 18 Dec 2026). Only listed equity is modelled (${fmt(F.summary.listed_weight)}% of the fund); cash, debt and overseas stocks are excluded.</p>
   <p><b>Stage (Weinstein).</b> TheWrap's weekly stage classification: Basing / Advancing / Topping / Declining = Stage 1-4, with weeks in stage, a confidence label (New, Developing, Established, Mature) and a momentum band. It covers ${fmt(F.summary.stage_src_coverage,0)}% of the fund; the rest shows as "n/a". The weekly moving averages in the deep dive are context only.</p>
   <p><b>Normalized P/E.</b> The average of the stock's own 3- and 5-year median P/E (falls back to the 10-year). Recent regimes get the weight because mergers, demergers and business-mix changes make older multiples less comparable. The fund P/E is weight-harmonic (earnings yield averaged, then inverted). Loss-makers and P/Es above 200 are "not meaningful" and left out.</p>
+  <p><b>Walk the talk &amp; probability-weighted return.</b> StockScans' guidance report checks each past management promise against what happened (Delivered, Partial, Missed, On track, Pending). Walk-the-talk = (delivered + ½ partial) ÷ promises with a known outcome; at least 6 are needed. We pulled it for the most widely held stocks across the 47 funds; other stocks use TheWrap's "promises kept" share. Each stock's walk-the-talk is used as the probability that its growth estimate is delivered: probability-weighted 3Y = p × expected return on full growth + (1 − p) × expected return on half the growth, with the P/E re-rating unchanged. It replaces the ×0.85 promises haircut. The fund figure is the holding-weighted average over stocks that have both numbers, so it can differ from the plain expected return through coverage as well as the weighting.</p>
   <p><b>Earnings growth (g).</b> For the largest holdings (${fmt(F.summary.guidance_coverage,0)}% of the fund), g is our reading of management's guidance and catalysts from the latest concall. For the rest it is the median of 3Y EPS CAGR, 3Y PAT CAGR and TTM EPS growth, capped by revenue growth, haircut 20% and capped at 25%. <b>These are not sell-side consensus estimates.</b></p>
   <p><b>Earnings-call adjustment.</b> TheWrap scores each company's latest call: tone, growth trend, revenue/margin guidance changes, and the share of past promises that came due and were kept. History-based growth estimates get +1.5pp for an accelerating trend, +1pp for turning up, −1.5pp for slowing, −2.5pp for turning down, −2pp for a negative tone, −2pp for a guidance cut and +1pp for a raise. Any estimate is cut by 15% when management kept fewer than 60% of its due promises.</p>
   <p><b>Street view.</b> Median broker target, broker count and the number of targets raised or cut in the last 90 days come from TheWrap's broker-report digests. The fund figure is the weight-averaged upside, with each stock clipped to −30% / +60%. It is shown next to our model rather than blended into it, because it covers a different (12-month) horizon.</p>
